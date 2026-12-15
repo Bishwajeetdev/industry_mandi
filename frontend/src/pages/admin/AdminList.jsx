@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState, useMemo } from "react";
 import { Link, useSearchParams, useParams } from "react-router-dom";
 import { api } from "../../api/api";
@@ -212,11 +213,11 @@ function AdminList() {
         <div className="d-flex gap-2">
           {resource === "products" && (
             <Link to="/admin/products/add" className="db-btn db-btn-primary db-btn-sm">
-              <i className="bi bi-plus-lg me-1" /> Add Product
+              <SymbolIcon className="bi bi-plus-lg me-1" /> Add Product
             </Link>
           )}
           <button type="button" className="db-btn db-btn-outline db-btn-sm" onClick={load}>
-            <i className="bi bi-arrow-clockwise me-1" /> Refresh
+            <SymbolIcon className="bi bi-arrow-clockwise me-1" /> Refresh
           </button>
         </div>
       }
@@ -238,7 +239,7 @@ function AdminList() {
             <div className="db-modal-header">
               <h3 className="db-modal-title">Edit {editor.name || editor.product?.name || editor.orderNumber || "Record"}</h3>
               <button type="button" className="db-modal-close" onClick={() => setEditor(null)}>
-                <i className="bi bi-x-lg" />
+                <SymbolIcon className="bi bi-x-lg" />
               </button>
             </div>
             <div className="db-modal-body">
@@ -254,7 +255,7 @@ function AdminList() {
                             <img src={img.url} alt={`Product image ${idx + 1}`} />
                             <div className="pim-thumb-overlay">
                               <button type="button" className="pim-thumb-del" onClick={() => removeAdminRetained(idx)} title="Remove image" aria-label="Remove image">
-                                <i className="bi bi-x" />
+                                <SymbolIcon className="bi bi-x" />
                               </button>
                             </div>
                             {idx === adminPrimaryIdx
@@ -273,7 +274,7 @@ function AdminList() {
                           <div key={preview} className="pim-new-thumb">
                             <img src={preview} alt={`New image ${idx + 1}`} />
                             <button type="button" className="pim-new-thumb-del" onClick={() => removeAdminNew(idx)} title="Remove" aria-label="Remove new image">
-                              <i className="bi bi-x" />
+                              <SymbolIcon className="bi bi-x" />
                             </button>
                           </div>
                         ))}
@@ -283,7 +284,7 @@ function AdminList() {
                   {(adminRetained.length + adminImageFiles.length) < 8 && (
                     <label className="pim-upload-zone">
                       <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseAdminFiles} />
-                      <i className="bi bi-cloud-upload" />
+                      <SymbolIcon className="bi bi-cloud-upload" />
                       <span><strong>Click to upload</strong> or drag images here</span>
                     </label>
                   )}
@@ -355,14 +356,14 @@ function AdminList() {
           <div className="d-flex gap-2">
             {resource === "orders" ? <div className="position-relative">
               <button type="button" className={`db-btn db-btn-outline db-btn-sm ${status || source ? "active" : ""}`} onClick={() => setFilterOpen((open) => !open)} aria-expanded={filterOpen}>
-                <i className="bi bi-sliders me-1" /> Filters{source === "admin" && <span className="ms-1">(Admin catalog)</span>}{status && <span className="ms-1">({status})</span>}
+                <SymbolIcon className="bi bi-sliders me-1" /> Filters{source === "admin" && <span className="ms-1">(Admin catalog)</span>}{status && <span className="ms-1">({status})</span>}
               </button>
               {filterOpen && <div className="db-filter-menu">
                 <form onSubmit={(event) => { event.preventDefault(); setOrderFilter("q", orderSearch.trim()); }}>
                   <label className="db-form-label" htmlFor="admin-order-search">Search order ID</label>
                   <div className="d-flex gap-2">
                     <input id="admin-order-search" className="db-form-input" value={orderSearch} onChange={(event) => setOrderSearch(event.target.value)} placeholder="ORD-... or Mongo ID" />
-                    <button type="submit" className="db-btn db-btn-primary db-btn-sm" title="Search orders"><i className="bi bi-search" /></button>
+                    <button type="submit" className="db-btn db-btn-primary db-btn-sm" title="Search orders"><SymbolIcon className="bi bi-search" /></button>
                   </div>
                 </form>
                 <label className="db-form-label mt-3" htmlFor="admin-order-status-filter">Order status</label>
@@ -378,10 +379,10 @@ function AdminList() {
                 {(status || source || search) && <button type="button" className="db-btn db-btn-outline db-btn-sm mt-2 w-100" onClick={() => { setOrderSearch(""); setParams({}); setFilterOpen(false); }}>Clear filters</button>}
               </div>}
             </div> : <button type="button" className="db-btn db-btn-outline db-btn-sm">
-              <i className="bi bi-sliders me-1" /> Filters
+              <SymbolIcon className="bi bi-sliders me-1" /> Filters
             </button>}
             <button type="button" className="db-btn db-btn-outline db-btn-sm">
-              <i className="bi bi-download me-1" /> Download all
+              <SymbolIcon className="bi bi-download me-1" /> Download all
             </button>
           </div>
         </div>
@@ -412,7 +413,7 @@ function AdminList() {
                   <td className="db-cell-bold">{fmt(x.total)}</td>
                   <td><span className={`db-badge ${x.status === "Delivered" ? "success" : x.status === "Cancelled" ? "danger" : "warning"}`}>{x.status || "Pending"}</span>{x.returnStatus && x.returnStatus !== "Not requested" && <small className="db-cell-muted d-block mt-1">Return: {x.returnStatus}</small>}</td>
                   <td className="db-cell-muted">{x.createdAt ? new Date(x.createdAt).toLocaleDateString() : "—"}</td>
-                  <td style={{ textAlign: "right" }}><div className="d-inline-flex gap-1"><button type="button" className="db-btn db-btn-outline db-btn-sm" onClick={() => openEditor(x)} title="Edit"><i className="bi bi-pencil" /></button><button type="button" className="db-btn db-btn-danger db-btn-sm" onClick={() => setConfirmDelete(x)} title="Delete"><i className="bi bi-trash" /></button></div></td>
+                  <td style={{ textAlign: "right" }}><div className="d-inline-flex gap-1"><button type="button" className="db-btn db-btn-outline db-btn-sm" onClick={() => openEditor(x)} title="Edit"><SymbolIcon className="bi bi-pencil" /></button><button type="button" className="db-btn db-btn-danger db-btn-sm" onClick={() => setConfirmDelete(x)} title="Delete"><SymbolIcon className="bi bi-trash" /></button></div></td>
                 </tr>
               ) : (
                 <tr key={x._id}>
@@ -451,7 +452,7 @@ function AdminList() {
                         onClick={() => openEditor(x)}
                         title="Edit"
                       >
-                        <i className="bi bi-pencil" />
+                        <SymbolIcon className="bi bi-pencil" />
                       </button>
                       <button
                         type="button"
@@ -459,7 +460,7 @@ function AdminList() {
                         onClick={() => setConfirmDelete(x)}
                         title="Delete"
                       >
-                        <i className="bi bi-trash" />
+                        <SymbolIcon className="bi bi-trash" />
                       </button>
                     </div>
                   </td>

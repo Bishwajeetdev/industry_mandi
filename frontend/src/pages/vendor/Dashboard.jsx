@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api/api";
@@ -150,7 +151,7 @@ function Dashboard() {
           <div className="db-overview-cols">
             <div className="db-overview-item">
               <div className="db-overview-icon blue">
-                <i className="bi bi-percent" />
+                <SymbolIcon className="bi bi-percent" />
               </div>
               <div className="db-overview-data">
                 <strong>{isAdmin ? (d.orders ?? 0) : details.orders.length}</strong>
@@ -160,7 +161,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon purple">
-                <i className="bi bi-currency-rupee" />
+                <SymbolIcon className="bi bi-currency-rupee" />
               </div>
               <div className="db-overview-data">
                 <strong>{fmt(isVendor ? vendorRevenue : isBuyer ? buyerSpend : 0)}</strong>
@@ -170,7 +171,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon orange">
-                <i className="bi bi-graph-up-arrow" />
+                <SymbolIcon className="bi bi-graph-up-arrow" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorCompletedOrders : isBuyer ? buyerDeliveredOrders : (d.offers ?? 0)}</strong>
@@ -180,7 +181,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon green">
-                <i className="bi bi-house-door" />
+                <SymbolIcon className="bi bi-house-door" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorOpenOrders : isBuyer ? buyerOpenOrders.length : (d.products ?? 0)}</strong>
@@ -197,7 +198,7 @@ function Dashboard() {
           <div className="db-overview-cols" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="db-overview-item">
               <div className="db-overview-icon orange">
-                <i className="bi bi-box-seam" />
+                <SymbolIcon className="bi bi-box-seam" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorStockUnits : isBuyer ? buyerItemCount : (d.products ?? 0)}</strong>
@@ -207,7 +208,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon purple">
-                <i className="bi bi-geo-alt" />
+                <SymbolIcon className="bi bi-geo-alt" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorPendingProducts : isBuyer ? buyerOpenItems : (d.pendingProducts ?? 0)}</strong>
@@ -227,7 +228,7 @@ function Dashboard() {
           <div className="db-overview-cols">
             <div className="db-overview-item">
               <div className="db-overview-icon blue">
-                <i className="bi bi-bag-check" />
+                <SymbolIcon className="bi bi-bag-check" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor || isBuyer ? details.orders.length : (d.orders ?? 0)}</strong>
@@ -237,7 +238,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon green">
-                <i className="bi bi-cash-stack" />
+                <SymbolIcon className="bi bi-cash-stack" />
               </div>
               <div className="db-overview-data">
                 <strong>{fmt(isVendor ? vendorRevenue : isBuyer ? buyerSpend : 0)}</strong>
@@ -247,7 +248,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon purple">
-                <i className="bi bi-x-circle" />
+                <SymbolIcon className="bi bi-x-circle" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorCancelledOrders : isBuyer ? buyerCancelledOrders : (d.pendingProducts ?? 0)}</strong>
@@ -257,7 +258,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon orange">
-                <i className="bi bi-arrow-return-left" />
+                <SymbolIcon className="bi bi-arrow-return-left" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorReturns : isBuyer ? buyerReturns : 0}</strong>
@@ -274,7 +275,7 @@ function Dashboard() {
           <div className="db-overview-cols" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="db-overview-item">
               <div className="db-overview-icon blue">
-                <i className="bi bi-person-badge" />
+                <SymbolIcon className="bi bi-person-badge" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? (d.offers ?? 0) : isBuyer ? (d.wishlist ?? 0) : (d.vendors ?? 0)}</strong>
@@ -284,7 +285,7 @@ function Dashboard() {
 
             <div className="db-overview-item">
               <div className="db-overview-icon purple">
-                <i className="bi bi-tags" />
+                <SymbolIcon className="bi bi-tags" />
               </div>
               <div className="db-overview-data">
                 <strong>{isVendor ? vendorCategoryCount : isBuyer ? (d.comparisons ?? 0) : (d.offers ?? 0)}</strong>
@@ -307,7 +308,7 @@ function Dashboard() {
                 className="db-btn db-btn-outline db-btn-sm"
                 onClick={() => setPeriod(period === "Weekly" ? "Monthly" : "Weekly")}
               >
-                <i className="bi bi-calendar3 me-1" /> {period}
+                <SymbolIcon className="bi bi-calendar3 me-1" /> {period}
               </button>
             </div>
           </div>
@@ -315,20 +316,20 @@ function Dashboard() {
           <div className="db-chart-box">
             <svg viewBox="0 0 540 180" style={{ width: "100%", height: "100%", overflow: "visible" }}>
               {/* Horizontal grid lines */}
-              <line x1="45" y1="20" x2="520" y2="20" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="35" y="24" fontSize="10" fill="#98a2b3" textAnchor="end">60,000</text>
+              <line x1="45" y1="20" x2="520" y2="20" stroke="var(--line)" strokeWidth="1" />
+              <text x="35" y="24" fontSize="10" fill="var(--slate-600)" textAnchor="end">60,000</text>
 
-              <line x1="45" y1="50" x2="520" y2="50" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="35" y="54" fontSize="10" fill="#98a2b3" textAnchor="end">50,000</text>
+              <line x1="45" y1="50" x2="520" y2="50" stroke="var(--line)" strokeWidth="1" />
+              <text x="35" y="54" fontSize="10" fill="var(--slate-600)" textAnchor="end">50,000</text>
 
-              <line x1="45" y1="80" x2="520" y2="80" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="35" y="84" fontSize="10" fill="#98a2b3" textAnchor="end">40,000</text>
+              <line x1="45" y1="80" x2="520" y2="80" stroke="var(--line)" strokeWidth="1" />
+              <text x="35" y="84" fontSize="10" fill="var(--slate-600)" textAnchor="end">40,000</text>
 
-              <line x1="45" y1="110" x2="520" y2="110" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="35" y="114" fontSize="10" fill="#98a2b3" textAnchor="end">30,000</text>
+              <line x1="45" y1="110" x2="520" y2="110" stroke="var(--line)" strokeWidth="1" />
+              <text x="35" y="114" fontSize="10" fill="var(--slate-600)" textAnchor="end">30,000</text>
 
-              <line x1="45" y1="140" x2="520" y2="140" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="35" y="144" fontSize="10" fill="#98a2b3" textAnchor="end">20,000</text>
+              <line x1="45" y1="140" x2="520" y2="140" stroke="var(--line)" strokeWidth="1" />
+              <text x="35" y="144" fontSize="10" fill="var(--slate-600)" textAnchor="end">20,000</text>
 
               {/* Bar columns: [Month, purchaseHeight, salesHeight, x] */}
               {[
@@ -359,10 +360,10 @@ function Dashboard() {
                     width="8"
                     height={bar.s}
                     rx="4"
-                    fill="#22c55e"
+                    fill="var(--orange-deep)"
                   />
                   {/* Month label */}
-                  <text x={bar.x + 9} y="174" fontSize="11" fill="#667085" textAnchor="middle">
+                  <text x={bar.x + 9} y="174" fontSize="11" fill="var(--slate-600)" textAnchor="middle">
                     {bar.m}
                   </text>
                 </g>
@@ -370,8 +371,8 @@ function Dashboard() {
 
               <defs>
                 <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#38bdf8" />
-                  <stop offset="100%" stopColor="#6366f1" />
+                  <stop offset="0%" stopColor="var(--slate-400)" />
+                  <stop offset="100%" stopColor="var(--charcoal)" />
                 </linearGradient>
               </defs>
             </svg>
@@ -395,23 +396,23 @@ function Dashboard() {
 
           <div className="db-chart-box">
             <svg viewBox="0 0 360 180" style={{ width: "100%", height: "100%", overflow: "visible" }}>
-              <line x1="30" y1="30" x2="340" y2="30" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="25" y="34" fontSize="10" fill="#98a2b3" textAnchor="end">4000</text>
+              <line x1="30" y1="30" x2="340" y2="30" stroke="var(--line)" strokeWidth="1" />
+              <text x="25" y="34" fontSize="10" fill="var(--slate-600)" textAnchor="end">4000</text>
 
-              <line x1="30" y1="65" x2="340" y2="65" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="25" y="69" fontSize="10" fill="#98a2b3" textAnchor="end">3000</text>
+              <line x1="30" y1="65" x2="340" y2="65" stroke="var(--line)" strokeWidth="1" />
+              <text x="25" y="69" fontSize="10" fill="var(--slate-600)" textAnchor="end">3000</text>
 
-              <line x1="30" y1="100" x2="340" y2="100" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="25" y="104" fontSize="10" fill="#98a2b3" textAnchor="end">2000</text>
+              <line x1="30" y1="100" x2="340" y2="100" stroke="var(--line)" strokeWidth="1" />
+              <text x="25" y="104" fontSize="10" fill="var(--slate-600)" textAnchor="end">2000</text>
 
-              <line x1="30" y1="135" x2="340" y2="135" stroke="#f1f3f5" strokeWidth="1" />
-              <text x="25" y="139" fontSize="10" fill="#98a2b3" textAnchor="end">0</text>
+              <line x1="30" y1="135" x2="340" y2="135" stroke="var(--line)" strokeWidth="1" />
+              <text x="25" y="139" fontSize="10" fill="var(--slate-600)" textAnchor="end">0</text>
 
               {/* Delivered curve (Blue) */}
               <path
                 d="M 40 55 Q 85 105, 120 40 T 195 48 T 265 42 T 330 35"
                 fill="none"
-                stroke="#60a5fa"
+                stroke="var(--slate-600)"
                 strokeWidth="2.5"
               />
 
@@ -419,13 +420,13 @@ function Dashboard() {
               <path
                 d="M 40 40 Q 65 98, 105 70 T 175 60 T 245 95 T 330 65"
                 fill="none"
-                stroke="#f97316"
+                stroke="var(--orange)"
                 strokeWidth="2.5"
               />
 
               {/* Labels */}
               {["Jan", "Feb", "Mar", "Apr", "May"].map((m, i) => (
-                <text key={m} x={45 + i * 68} y="156" fontSize="10" fill="#667085" textAnchor="middle">
+                <text key={m} x={45 + i * 68} y="156" fontSize="10" fill="var(--slate-600)" textAnchor="middle">
                   {m}
                 </text>
               ))}
@@ -497,7 +498,7 @@ function Dashboard() {
                   {item.images?.[0]?.url ? (
                     <img src={item.images[0].url} alt={item.name} />
                   ) : (
-                    <i className="bi bi-box-seam" />
+                    <SymbolIcon className="bi bi-box-seam" />
                   )}
                 </div>
                 <div className="db-stock-meta">

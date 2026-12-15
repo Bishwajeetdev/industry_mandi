@@ -2,9 +2,21 @@ import React, { useEffect, useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../../api/api";
 import { fmt, getDisplayPrice, haveSameProductCategory } from "../../utils/helpers";
-import { removeFromCompareQueue, addToCompareQueue } from "../../utils/compareStorage";
+import { removeFromCompareQueue, addToCompareQueue, clearCompareQueue } from "../../utils/compareStorage";
 import { INDUSTRIAL_CATALOG } from "../../utils/catalogData";
 import Loading from "./Loading";
+import {
+  SlidersHorizontal,
+  X,
+  Plus,
+  ArrowRight,
+  Search,
+  Trash2,
+  ImageOff,
+  Box,
+  Layers,
+  AlertCircle
+} from "lucide-react";
 
 function CompareQueue() {
   const navigate = useNavigate();
@@ -26,7 +38,9 @@ function CompareQueue() {
   const compareNow = () => {
     if (products.length >= 2) {
       if (!haveSameProductCategory(products)) {
-        alert("Cannot compare products from different or unspecified categories. Remove products until all selected items share one category.");
+        alert(
+          "Cannot compare products from different or unspecified categories. Remove products until all selected items share one category."
+        );
         return;
       }
       const selectedIds = products.map((product) => product._id).join(",");
@@ -79,7 +93,12 @@ function CompareQueue() {
     }
     return combined.filter((p) => {
       if (currentIds.includes(String(p._id))) return false;
-      if (currentCategory && p.category && p.category.trim().toLowerCase() !== currentCategory.trim().toLowerCase()) return false;
+      if (
+        currentCategory &&
+        p.category &&
+        p.category.trim().toLowerCase() !== currentCategory.trim().toLowerCase()
+      )
+        return false;
       if (!pickerSearch.trim()) return true;
       const term = pickerSearch.toLowerCase();
       return (
@@ -110,223 +129,145 @@ function CompareQueue() {
     }
   };
 
+  const handleClearAll = () => {
+    clearCompareQueue();
+    setProducts([]);
+    setOpen(false);
+    setShowPicker(false);
+  };
+
   const openPicker = () => {
     if (products.length >= 4) return;
     setPickerSearch("");
     setShowPicker(true);
   };
 
-  if (!open) return null;
+  if (!open || products.length === 0) return null;
 
   return (
     <>
-      <div
-        className="compare-queue-layer"
-        role="presentation"
-        onMouseDown={() => {
-          setOpen(false);
-          setShowPicker(false);
-        }}
-      >
-        <section
-          className="compare-queue"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Compare products"
-          onMouseDown={(event) => event.stopPropagation()}
-        >
-          <div className="compare-queue-header">
-            <div className="d-flex align-items-center gap-2">
-              <span>
-                {products.length} product{products.length === 1 ? "" : "s"} in your <b>compare queue</b>
-              </span>
-              {currentCategory && (
-                <span className="badge bg-secondary text-light">
-                  {currentCategory}
-                </span>
-              )}
-            </div>
-            <button
-              onClick={() => {
-                setOpen(false);
-                setShowPicker(false);
-              }}
-              aria-label="Close comparison queue"
-              className="btn-modal-close"
-            >
-              <i className="bi bi-x-circle-fill fs-5" />
+      <aside className="compare-dock" aria-label="SpecMatrix comparison" data-lenis-prevent="">
+        <div className="dock-heading">
+          <strong>SpecMatrix comparison</strong>
+          <span aria-live="polite">{products.length} / 4</span>
+          {currentCategory && <span className="dock-category">{currentCategory}</span>}
+          <button type="button" onClick={handleClearAll} aria-label="Clear all" title="Clear all">
+            <Trash2 size={16} /><span>Clear all</span>
+          </button>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Minimize drawer">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="dock-slots">
+          {Array.from({ length: 4 }, (_, idx) => {
+            const item = products[idx];
+            if (!item) return (
+              <button key={idx} type="button" onClick={openPicker} className="dock-empty">
+                <Plus size={18} /> Add to compare
+              </button>
+            );
+            const image = item.image || item.images?.[0]?.url || item.images?.[0];
+            return (
+              <div key={item._id || idx} className="dock-item">
+                <div className="dock-thumb">
+                  {image && <img key={image} src={image} alt="" onError={e => e.currentTarget.hidden = true} />}
+                  <ImageOff size={18} aria-hidden="true" />
+                </div>
+                <div>
+                  <strong title={item.name}>{item.name}</strong>
+                  <span>{fmt(getDisplayPrice(item))}</span>
+                </div>
+                <button type="button" onClick={() => handleRemoveProduct(item._id)}
+                  title={`Remove ${item.name}`} aria-label={`Remove ${item.name}`}>
+                  <X size={16} />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="dock-actions">
+          {products.length === 4 ? <span>4 of 4 selected</span> : (
+            <button type="button" onClick={openPicker}>
+              <Plus size={16} /> {products.length === 1 ? "Add one more to compare" : "Browse more"}
             </button>
-          </div>
+          )}
+          <button type="button" onClick={compareNow} disabled={products.length < 2} className="dock-launch">
+            Launch SpecMatrix ({products.length}) <ArrowRight size={17} />
+          </button>
+        </div>
+      </aside>
 
-          <div className="compare-queue-slots">
-            {Array.from({ length: 4 }, (_, index) => {
-              const product = products[index];
-              return product ? (
-                <div className="compare-queue-slot compare-queue-slot-filled" key={product._id || index}>
-                  <button
-                    type="button"
-                    className="compare-queue-slot-remove"
-                    title={`Remove ${product.name} from queue`}
-                    aria-label={`Remove ${product.name} from queue`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleRemoveProduct(product._id);
-                    }}
-                  >
-                    <i className="bi bi-x" />
-                  </button>
-                  <div className="compare-queue-image">
-                    {(product.image || product.images?.[0]?.url || product.images?.[0]) ? (
-                      <img src={product.image || product.images?.[0]?.url || product.images?.[0]} alt={product.name || ""} />
-                    ) : (
-                      <i className="bi bi-box-seam" />
-                    )}
-                  </div>
-                  <strong>{product.name}</strong>
-                  <b>{fmt(getDisplayPrice(product))}</b>
-                </div>
-              ) : (
-                <div
-                  className="compare-queue-slot compare-queue-slot-empty"
-                  key={index}
-                  onClick={openPicker}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openPicker();
-                    }
-                  }}
-                  title="Click to add another product to compare"
-                >
-                  <i className="bi bi-plus-circle-fill text-primary" style={{ fontSize: "1.5rem" }} />
-                  <span className="fw-semibold">Add product</span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="compare-queue-footer">
-            <div className="d-flex align-items-center gap-2">
-              <button
-                type="button"
-                className="btn btn-outline-primary"
-                disabled={products.length >= 4}
-                onClick={openPicker}
-              >
-                <i className="bi bi-plus-lg me-1" />
-                {products.length >= 4 ? "Max 4 products added" : "Add more products"}
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline-secondary btn-sm"
-                onClick={() => {
-                  setOpen(false);
-                  setShowPicker(false);
-                  navigate(currentCategory ? `/products?category=${encodeURIComponent(currentCategory)}` : "/products");
-                }}
-              >
-                Browse catalog
-              </button>
-            </div>
-            <div className="d-flex align-items-center gap-3">
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={products.length < 2}
-                onClick={compareNow}
-              >
-                Compare now
-              </button>
-              <span className="text-secondary small">
-                {products.length < 2
-                  ? "Select 1 more product to compare"
-                  : `Compare ${products.length} products`}
-              </span>
-            </div>
-          </div>
-        </section>
-      </div>
-
+      {/* Product Search & Picker Modal */}
       {showPicker && (
-        <div
-          className="compare-modal-backdrop"
-          style={{ zIndex: 2100 }}
-          onClick={() => setShowPicker(false)}
-        >
-          <div className="compare-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="compare-modal-header">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fade-in">
+          <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-100 flex flex-col max-h-[85vh] overflow-hidden animate-slide-up">
+            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <span className="eyebrow dark">EXPAND COMPARISON</span>
-                <h3 className="h5 mb-0">Add Product to Compare</h3>
-                {currentCategory && (
-                  <small className="text-secondary">
-                    Category: <strong>{currentCategory}</strong>
-                  </small>
-                )}
+                <h3 className="text-base font-bold text-slate-900">Add Product to SpecMatrix</h3>
+                <p className="text-xs text-slate-500">
+                  {currentCategory ? `Filtering within category: ${currentCategory}` : "Search industrial catalog"}
+                </p>
               </div>
               <button
-                type="button"
-                className="btn-modal-close"
+                aria-label="Close dialog" type="button"
                 onClick={() => setShowPicker(false)}
-                aria-label="Close"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
               >
-                <i className="bi bi-x-lg" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="compare-modal-search">
-              <i className="bi bi-search" />
-              <input
-                type="text"
-                placeholder="Search products by model, brand, or name..."
-                value={pickerSearch}
-                onChange={(e) => setPickerSearch(e.target.value)}
-                autoFocus
-              />
+
+            <div className="p-4 border-b border-slate-100 bg-slate-50">
+              <div className="relative flex items-center">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5" />
+                <input
+                  type="text"
+                  value={pickerSearch}
+                  onChange={(e) => setPickerSearch(e.target.value)}
+                  placeholder="Search by name, brand, or model..."
+                  className="w-full h-10 pl-10 pr-4 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:border-north-orange-deep"
+                  autoFocus
+                />
+              </div>
             </div>
-            <div className="compare-modal-list">
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-2">
               {loadingCatalog ? (
-                <div className="text-center py-4 text-secondary">
-                  <div className="spinner-border spinner-border-sm me-2" />
-                  Loading available products...
+                <div className="p-8 text-center">
+                  <Loading label="Fetching compatible machinery..." />
                 </div>
-              ) : availablePickerProducts.length > 0 ? (
-                availablePickerProducts.map((p) => {
-                  const pImg = p.image || p.images?.[0]?.url || p.images?.[0] || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
-                  return (
-                    <div className="picker-product-item" key={p._id}>
-                      <img src={pImg} alt={p.name || ""} />
-                      <div className="picker-product-info">
-                        <strong className="picker-title">{p.name}</strong>
-                        <span className="picker-meta">{p.brand} · {p.category}</span>
-                        <span className="picker-price">{fmt(getDisplayPrice(p))}</span>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-primary"
-                        onClick={() => handleAddProduct(p)}
-                      >
-                        <i className="bi bi-plus-lg me-1" /> Add
-                      </button>
-                    </div>
-                  );
-                })
+              ) : !availablePickerProducts.length ? (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  No matching compatible machinery found. Try clearing your search term.
+                </div>
               ) : (
-                <div className="text-center py-4 text-secondary">
-                  <p className="mb-2">No other equipment found in this category.</p>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline-primary"
-                    onClick={() => {
-                      setOpen(false);
-                      setShowPicker(false);
-                      navigate("/products");
-                    }}
+                availablePickerProducts.slice(0, 20).map((prod) => (
+                  <div
+                    key={prod._id}
+                    className="p-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors"
                   >
-                    Browse full marketplace catalog
-                  </button>
-                </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={prod.image || prod.images?.[0]?.url || prod.images?.[0] || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=200&q=80"}
+                        alt={prod.name}
+                        className="w-10 h-10 rounded-lg object-cover bg-slate-100 shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 truncate">{prod.name}</div>
+                        <div className="text-[11px] text-slate-500">{prod.brand} • {fmt(getDisplayPrice(prod))}</div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleAddProduct(prod)}
+                      className="px-3 py-1.5 rounded-lg bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-semibold shrink-0 shadow-2xs"
+                    >
+                      Add
+                    </button>
+                  </div>
+                ))
               )}
             </div>
           </div>

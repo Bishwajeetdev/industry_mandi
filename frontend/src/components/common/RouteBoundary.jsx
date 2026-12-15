@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -17,7 +18,7 @@ class RouteErrorBoundary extends React.Component {
       return (
         <main className="container py-5">
           <div className="empty-state">
-            <i className="bi bi-arrow-clockwise" />
+            <SymbolIcon className="bi bi-arrow-clockwise" />
             <h2>This page needs to be reloaded</h2>
             <p>Something went wrong while changing pages.</p>
             <button className="btn btn-primary" onClick={() => window.location.reload()}>

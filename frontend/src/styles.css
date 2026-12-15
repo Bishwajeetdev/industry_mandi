@@ -1,3 +1,13 @@
+@config "../tailwind.config.js";
+
+/* Reset native button chrome before applying utility and component variants. */
+button {
+  background-color: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 @tailwind utilities;
 
 /* ==========================================================================
@@ -86,7 +96,7 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 
@@ -183,7 +193,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-dark:hover {
   background: var(--surface-container-highest);
   color: var(--on-surface-bright);
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: transparent;
 }
 
 .btn-outline-primary {
@@ -693,7 +703,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-orbit {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border: 1px dashed transparent;
 }
 
 .orbit-one {
@@ -1180,7 +1190,7 @@ h1, h2, h3, h4, h5, h6 {
 .wishlist-page > h1 { margin-bottom: 24px; }
 
 .wishlist-product-card {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
@@ -1312,7 +1322,7 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   margin-top: 5px;
   padding-top: 6px;
-  border-top: 1px solid var(--border-glass, rgba(255, 255, 255, 0.08));
+  border-top: 1px solid var(--border-glass, transparent);
 }
 
 .product-action-label-compact {
@@ -1367,7 +1377,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-wishlist {
   background: var(--surface-container-low, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-glass, transparent);
   color: var(--on-surface-muted, #94a3b8);
   width: 30px;
   height: 30px;
@@ -1409,7 +1419,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid transparent;
   background: rgba(11, 13, 16, 0.7);
   backdrop-filter: blur(6px);
   color: #cbd5e1;
@@ -1732,7 +1742,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: var(--radius-pill);
   background: rgba(11, 13, 16, 0.82);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
   color: #cbd5e1;
   display: inline-flex;
   align-items: center;
@@ -2138,7 +2148,7 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .market-footer {
   background: #0b0f17;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid transparent;
   padding: 68px 0 28px;
   color: #94a3b8;
   position: relative;
@@ -2237,7 +2247,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid transparent;
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
@@ -2454,7 +2464,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .product-pricing-box {
   background: #0b0f17;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
   border-radius: 12px;
   padding: 16px 20px;
 }
@@ -3381,7 +3391,7 @@ h1, h2, h3, h4, h5, h6 {
   background: rgba(13, 17, 23, 0.94);
   backdrop-filter: blur(12px);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   padding: 12px 28px;
   display: flex;
@@ -3608,7 +3618,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 4px 8px;
   border-radius: var(--radius-xs);
   letter-spacing: 0.05em;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
 }
 
 /* Card Title */
@@ -4658,7 +4668,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .metric:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
   box-shadow: var(--shadow-md);
 }
 
@@ -4785,7 +4795,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 20px;
   border: 1px dashed #cbd8e7;
   border-radius: 12px;
-  color: #718096;
+  color: var(--slate-600);
 }
 .approval-queues-empty > i { color: #23a269; font-size: 2rem; }
 .approval-queues-empty strong, .approval-queues-empty span { display: block; }
@@ -4856,8 +4866,8 @@ h1, h2, h3, h4, h5, h6 {
   --on-surface: #f1f5f9;
   --on-surface-muted: #94a3b8;
   --on-surface-variant: #cbd5e1;
-  --border-glass: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.1);
+  --border-glass: transparent;
+  border-color: transparent;
   background: linear-gradient(145deg, rgba(30, 33, 39, 0.94), rgba(15, 17, 21, 0.94));
   color: #f1f5f9;
 }
@@ -4901,7 +4911,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 16px;
   padding: 13px 2px;
   color: #f1f5f9;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid transparent;
 }
 
 .offer-row:last-child,
@@ -5963,7 +5973,7 @@ h1, h2, h3, h4, h5, h6 {
 .vendor-settings-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:24px; align-items:start; }
 .vendor-settings-tabs { position:sticky; top:96px; padding:12px; border:1px solid var(--border-glass); border-radius:var(--radius-xl); background:var(--surface-container); }
 .vendor-settings-intro { display:flex; align-items:center; gap:10px; padding:8px 8px 16px; border-bottom:1px solid var(--border-glass); margin-bottom:8px; }
-.vendor-settings-avatar { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,var(--brand-orange),#fb923c); color:#fff; font-weight:800; }
+.vendor-settings-avatar { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:var(--orange-deep); color:var(--surface); font-weight:800; }
 .vendor-settings-avatar img { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
 .db-logo-image { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
 .db-avatar-image { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
@@ -6067,7 +6077,7 @@ h1, h2, h3, h4, h5, h6 {
   top: 84px;
   background: rgba(15, 23, 42, 0.94);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid transparent;
   border-left: 4px solid var(--brand-orange);
   border-radius: var(--radius-md);
   padding: 12px 20px;
@@ -6232,14 +6242,14 @@ h1, h2, h3, h4, h5, h6 {
 .auth-brand-panel {
   position: relative;
   background: linear-gradient(160deg, #1e2230 0%, #252a3a 40%, #1a2030 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid transparent;
   overflow: hidden;
   /* Always force white text — this panel keeps a dark background regardless of theme */
   --on-surface-bright: #ffffff;
   --on-surface: #e2e6f0;
   --on-surface-muted: #8a93aa;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(255, 255, 255, 0.18);
+  --border-glass: transparent;
+  --border-glass-hover: transparent;
   color: #e2e6f0;
 }
 
@@ -7710,7 +7720,7 @@ h1, h2, h3, h4, h5, h6 {
   --db-amber-light: #fef3e2;
   --db-text: #202124;
   --db-text-muted: #5f6368;
-  --db-text-light: #9aa0a6;
+  --db-text-light: var(--slate-600);
   --db-border-focus: #1a73e8;
   --db-nav-active-bg: #fff0eb;
   --db-nav-active-color: #e63e17;
@@ -7976,7 +7986,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 7px;
   border-radius: 50%;
   background: var(--db-red);
-  border: 1.5px solid #fff;
+  border: 0;
 }
 .db-avatar {
   width: 36px;
@@ -8123,7 +8133,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: border-color .2s, box-shadow .2s;
 }
 .vendor-store-page .account-form-grid input::placeholder {
-  color: #8993a3;
+  color: var(--slate-600);
 }
 .vendor-store-page .account-form-grid input:focus {
   border-color: var(--db-primary);
@@ -8608,7 +8618,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.5rem;
   color: #fff;
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.3);
+  border: 1px solid transparent;
 }
 .db-auth-brand h2 {
   font-size: 1.6rem;

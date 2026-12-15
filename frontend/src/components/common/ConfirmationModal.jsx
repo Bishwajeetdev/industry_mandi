@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect } from "react";
 
 function ConfirmationModal({
@@ -37,7 +38,7 @@ function ConfirmationModal({
             <h3 id="confirmation-modal-title" className="db-modal-title">{title}</h3>
           </div>
           <button type="button" className="db-modal-close" onClick={onCancel} disabled={isLoading} aria-label="Close confirmation dialog">
-            <i className="bi bi-x-lg" />
+            <SymbolIcon className="bi bi-x-lg" />
           </button>
         </div>
         <div className="db-modal-body confirmation-modal-body">

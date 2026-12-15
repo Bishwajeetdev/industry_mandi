@@ -121,7 +121,7 @@ r.get("/products/:slug/recommendations", ah(products.productRecommendations));
 r.get("/products/:slug", ah(products.detail));
 
 // Price Finder (public — no auth required)
-r.post("/price-finder", ah(priceFinder.findByUrl));
+r.post("/price-finder", compareLimiter, ah(priceFinder.findByUrl));
 r.post("/price-finder/requests", optionalProtect, ah(priceFinder.requestProduct));
 
 // Contact (public)

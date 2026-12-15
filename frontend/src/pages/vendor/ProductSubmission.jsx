@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../../api/api";
@@ -7,6 +8,10 @@ import Loading from "../../components/common/Loading";
 import ErrorState from "../../components/common/ErrorState";
 
 function ProductSubmission() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const showModal = pathname === "/vendor/products/add";
+  const closeCreation = () => navigate("/vendor/products", { replace: true });
   const [state, setState] = useState({
     items: [],
     loading: true,
@@ -14,7 +19,6 @@ function ProductSubmission() {
     error: "",
     message: "",
   }),
-    [showModal, setShowModal] = useState(false),
     [editingProduct, setEditingProduct] = useState(null),
     [editForm, setEditForm] = useState({}),
     [editImages, setEditImages] = useState([]),        // existing saved images to retain
@@ -127,7 +131,7 @@ function ProductSubmission() {
       setSpecPairs([{ name: "", value: "" }]);
       setTechPairs([{ name: "", value: "" }]);
       setImages([]);
-      setShowModal(false);
+      closeCreation();
       if (!submittedProduct) load();
     } catch (e) {
       setState((s) => ({
@@ -250,7 +254,7 @@ function ProductSubmission() {
         <div className="db-overview-cols">
           <div className="db-overview-item">
             <div className="db-overview-icon blue">
-              <i className="bi bi-grid-3x3-gap" />
+              <SymbolIcon className="bi bi-grid-3x3-gap" />
             </div>
             <div className="db-overview-data">
               <strong>{productCategoryCount}</strong>
@@ -260,7 +264,7 @@ function ProductSubmission() {
 
           <div className="db-overview-item">
             <div className="db-overview-icon orange">
-              <i className="bi bi-box-seam" />
+              <SymbolIcon className="bi bi-box-seam" />
             </div>
             <div className="db-overview-data">
               <strong>{state.items.length}</strong>
@@ -270,7 +274,7 @@ function ProductSubmission() {
 
           <div className="db-overview-item">
             <div className="db-overview-icon purple">
-              <i className="bi bi-star" />
+              <SymbolIcon className="bi bi-star" />
             </div>
             <div className="db-overview-data">
               <strong>{approvedProductCount}</strong>
@@ -280,7 +284,7 @@ function ProductSubmission() {
 
           <div className="db-overview-item">
             <div className="db-overview-icon red">
-              <i className="bi bi-exclamation-triangle" />
+              <SymbolIcon className="bi bi-exclamation-triangle" />
             </div>
             <div className="db-overview-data">
               <strong>{lowStockCount}</strong>
@@ -301,7 +305,7 @@ function ProductSubmission() {
             <button
               type="button"
               className="db-btn db-btn-primary db-btn-sm"
-              onClick={() => setShowModal(true)}
+              onClick={() => navigate("/vendor/products/add")}
             >
               Add Product
             </button>
@@ -310,7 +314,7 @@ function ProductSubmission() {
               className="db-btn db-btn-outline db-btn-sm"
               onClick={() => setSearchQuery(searchQuery ? "" : " ")}
             >
-              <i className="bi bi-sliders me-1" /> Filters
+              <SymbolIcon className="bi bi-sliders me-1" /> Filters
             </button>
             <button
               type="button"
@@ -416,7 +420,7 @@ function ProductSubmission() {
                       <td><span className={`db-badge ${approvalBadge}`}>{approvalStatus}</span></td>
                       <td>
                         {["draft", "rejected", "changes_requested", "approved", "published"].includes(status)
-                          ? <button type="button" className="db-btn db-btn-outline db-btn-sm" onClick={() => openEdit(p)}><i className="bi bi-pencil" /> Edit</button>
+                          ? <button type="button" className="db-btn db-btn-outline db-btn-sm" onClick={() => openEdit(p)}><SymbolIcon className="bi bi-pencil" /> Edit</button>
                           : <span className="text-muted">Under review</span>}
                       </td>
                     </tr>
@@ -449,10 +453,10 @@ function ProductSubmission() {
 
       {editingProduct && (
         <div className="db-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget && !state.saving) setEditingProduct(null); }}>
-          <form className="db-modal" onSubmit={saveEdit} style={{ maxWidth: 660 }}>
+          <form role="dialog" aria-modal="true" className="db-modal" onSubmit={saveEdit} style={{ maxWidth: 660 }}>
             <div className="db-modal-header">
               <h3 className="db-modal-title">Edit product</h3>
-              <button type="button" className="db-modal-close" onClick={() => setEditingProduct(null)} disabled={state.saving} aria-label="Close edit product"><i className="bi bi-x-lg" /></button>
+              <button type="button" className="db-modal-close" onClick={() => setEditingProduct(null)} disabled={state.saving} aria-label="Close edit product"><SymbolIcon className="bi bi-x-lg" /></button>
             </div>
             <div className="db-modal-body">
               <p className="text-secondary" style={{ marginBottom: 18 }}>Saving changes will send this product back for approval.</p>
@@ -467,7 +471,7 @@ function ProductSubmission() {
                         <img src={img.url} alt={`Product image ${idx + 1}`} />
                         <div className="pim-thumb-overlay">
                           <button type="button" className="pim-thumb-del" onClick={() => removeEditExisting(idx)} title="Remove image" aria-label="Remove image">
-                            <i className="bi bi-x" />
+                            <SymbolIcon className="bi bi-x" />
                           </button>
                         </div>
                         {idx === editPrimaryIdx
@@ -488,7 +492,7 @@ function ProductSubmission() {
                       <div key={preview} className="pim-new-thumb">
                         <img src={preview} alt={`New image ${idx + 1}`} />
                         <button type="button" className="pim-new-thumb-del" onClick={() => removeEditNew(idx)} title="Remove" aria-label="Remove new image">
-                          <i className="bi bi-x" />
+                          <SymbolIcon className="bi bi-x" />
                         </button>
                       </div>
                     ))}
@@ -500,7 +504,7 @@ function ProductSubmission() {
               {(editImages.length + editImageFiles.length) < 8 && (
                 <label className="pim-upload-zone">
                   <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseEditFiles} />
-                  <i className="bi bi-cloud-upload" />
+                  <SymbolIcon className="bi bi-cloud-upload" />
                   <span><strong>Click to upload</strong> or drag images here</span>
                 </label>
               )}
@@ -531,12 +535,12 @@ function ProductSubmission() {
 
       {/* ── Modal matching Image 3 (media_1790321358880.jpg) ── */}
       {showModal && (
-        <div className="db-modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setShowModal(false); }}>
-          <form className="db-modal" onSubmit={submit} style={{ maxWidth: 540 }}>
+        <div className="db-modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) closeCreation(); }}>
+          <form role="dialog" aria-modal="true" className="db-modal" onSubmit={submit} style={{ maxWidth: 540 }}>
             <div className="db-modal-header">
               <h3 className="db-modal-title">New Product</h3>
-              <button type="button" className="db-modal-close" onClick={() => setShowModal(false)}>
-                <i className="bi bi-x-lg" />
+              <button type="button" className="db-modal-close" aria-label="Close product form" onClick={closeCreation}>
+                <SymbolIcon className="bi bi-x-lg" />
               </button>
             </div>
             <div className="db-modal-body">
@@ -550,7 +554,7 @@ function ProductSubmission() {
                   onChange={choose}
                 />
                 <div className="db-dropzone-icon">
-                  <i className="bi bi-image" />
+                  <SymbolIcon className="bi bi-image" />
                 </div>
                 <div className="db-dropzone-text">
                   Drag image here<br />
@@ -638,7 +642,7 @@ function ProductSubmission() {
               <button
                 type="button"
                 className="db-btn db-btn-outline"
-                onClick={() => setShowModal(false)}
+                onClick={() => closeCreation()}
               >
                 Discard
               </button>

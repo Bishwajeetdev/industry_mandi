@@ -1,0 +1,87 @@
+.compare-dock {
+  position: fixed;
+  inset: auto 12px max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 1140px;
+  margin: auto;
+  max-height: 80dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--charcoal);
+  color: white;
+  border-top: 3px solid var(--orange);
+  padding: 10px 18px 16px;
+  font: 500 14px/1.35 var(--copy);
+}
+.dock-heading, .dock-actions, .compare-dock button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.compare-dock button {
+  justify-content: center;
+  min-height: 40px;
+  min-width: 36px;
+  color: #e0e6eb;
+  background: transparent;
+  font: inherit;
+  border: 0;
+  padding: 0;
+}
+.compare-dock button:enabled:hover { color: white; background: #364049 }
+.dock-heading strong { font-size: 17px; font-family: var(--display) }
+.dock-heading > span { color: #ffac80; font-weight: 700; white-space: nowrap }
+.dock-heading .dock-category { color: #cad3da; padding-left: 10px; border-left: 1px solid #505960; overflow: hidden; text-overflow: ellipsis }
+.dock-heading button:first-of-type { margin-left: auto; padding-inline: 8px; white-space: nowrap }
+.dock-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.dock-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0,1fr) 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 10px 10px;
+  background: #272e34;
+  min-height: 80px;
+  overflow-wrap: anywhere;
+}
+.dock-thumb { display: grid; place-items: center; background: white; color: #515b65; aspect-ratio: 1 }
+.dock-thumb img { width: 100%; height: 52px; object-fit: contain }
+.dock-thumb img:not([hidden]) + svg, .dock-thumb img[hidden] { display: none }
+.dock-item strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px }
+.dock-item span { color: #ffac80; font-weight: 700 }
+.dock-item button { align-self: start }
+.compare-dock .dock-empty { border: 1px dashed #687680; flex-wrap: wrap }
+.dock-actions { justify-content: space-between; color: #cbd5df }
+.compare-dock .dock-launch { background: var(--orange-deep); color: white; font-weight: 700; padding: 10px 20px; min-height: 44px }
+.compare-dock .dock-launch:enabled:hover { background: #a72b06 }
+#root .compare-dock .dock-launch:disabled { background: #37414b; opacity: 1; color: #ced6df }
+@media (max-width: 940px) {
+  .dock-slots { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 580px) {
+  .compare-dock { inset-inline: 0; bottom: 0; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); font-size: 12px }
+  .dock-heading { gap: 4px }
+  .dock-heading strong { font-size: 14px }
+  .dock-heading .dock-category, .dock-heading button span, .dock-actions svg { display: none }
+  .dock-slots { gap: 6px; margin: 4px 0 10px }
+  .dock-item { grid-template-columns: minmax(0,1fr) 36px; padding: 0 0 8px 8px; gap: 2px; min-height: 86px }
+  .dock-thumb { width: 32px; margin-top: 6px }
+  .dock-thumb img { height: 32px }
+  .dock-item button { grid-area: 1/2 }
+  .dock-item div:nth-child(2) { grid-column: 1/-1; padding-right: 6px }
+  .dock-item strong { -webkit-line-clamp: 1; font-size: 12px }
+  .compare-dock .dock-launch { padding-inline: 10px; flex-shrink: 0 }
+}
+
+/* Keep the compact catalog shortcut available when the full dock is minimized. */
+#root:has(.compare-dock) .catalog-compare-bar { display: none }
+.catalog-compare-bar { background: var(--charcoal); padding: 10px }
+@media (max-width: 580px) {
+  .catalog-compare-bar > div:first-child > div { display: none }
+  .catalog-compare-bar a { padding: 10px; white-space: nowrap }
+}

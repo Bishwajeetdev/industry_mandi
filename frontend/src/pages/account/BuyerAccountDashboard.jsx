@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { api } from "../../api/api";
@@ -83,7 +84,7 @@ function BuyerAccountDashboard() {
         <section className="buyer-account-content">
           <div className="buyer-account-heading">
             <div><span className="eyebrow dark">ACCOUNT WORKSPACE</span><h1>{section[1]}</h1><p>Manage your buyer information and marketplace activity in one place.</p></div>
-            <span className="db-badge success"><i className="bi bi-shield-check me-1" />Protected</span>
+            <span className="db-badge success"><SymbolIcon className="bi bi-shield-check me-1" />Protected</span>
           </div>
           <BuyerAccountSection
             section={activeSection}
@@ -165,7 +166,7 @@ function BuyerAccountSection({ section, profile, orders, wishlist, notifications
   const address = form.businessAddress || {};
   return (
     <div className="buyer-account-panel buyer-account-panel-rich">
-      <div className="buyer-account-panel-icon"><i className={`bi ${buyerAccountSections.find(([key]) => key === section)?.[2] || "bi-grid"}`} /></div>
+      <div className="buyer-account-panel-icon"><SymbolIcon className={`bi ${buyerAccountSections.find(([key]) => key === section)?.[2] || "bi-grid"}`} /></div>
       <div><h2>{content[0]}</h2><p>{content[1]}</p></div>
       {feedback && <div className="alert alert-info buyer-account-feedback">{feedback}</div>}
       {section === "profile" && <form className="buyer-account-form" onSubmit={saveProfile}><input required placeholder="Full name" value={form.name || ""} onChange={(event) => update("name", event.target.value)} /><input disabled placeholder="Email" value={form.email || ""} /><input placeholder="Phone number" value={form.phone || ""} onChange={(event) => update("phone", event.target.value)} /><input type="date" placeholder="Date of birth" value={form.dateOfBirth ? String(form.dateOfBirth).slice(0, 10) : ""} onChange={(event) => update("dateOfBirth", event.target.value)} /><select value={form.gender || ""} onChange={(event) => update("gender", event.target.value)}><option value="">Gender</option><option value="female">Female</option><option value="male">Male</option><option value="non-binary">Non-binary</option><option value="prefer-not-to-say">Prefer not to say</option></select><button className="btn btn-primary" disabled={saving}>{saving ? "Saving…" : "Save profile"}</button></form>}

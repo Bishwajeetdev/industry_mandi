@@ -1,9 +1,10 @@
+import { searchMarketplaces, rankOffers, matchesProduct } from "../services/marketplaceSearchService.js";
 import Product from "../models/Product.js";
 import ProductRequest from "../models/ProductRequest.js";
 import VendorOffer from "../models/VendorOffer.js";
 import User from "../models/User.js";
 import mongoose from "mongoose";
-import { extractProductFromUrl, normalizeExtractedProduct, parseProductUrl, extractCatalogIdentifier, ProductExtractionError } from "../services/productExtractionService.js";
+import { extractProductFromUrl, normalizeExtractedProduct, parseProductUrl, extractCatalogIdentifier } from "../services/productExtractionService.js";
 
 const published = { status: { $in: ["published", "approved"] } };
 const esc = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -108,18 +109,11 @@ async function findProductByIdentifier(identifier) {
   return null;
 }
 
-async function exactMatch(extracted, rawUrl) {
-  if (rawUrl) {
-    const ident = extractCatalogIdentifier(rawUrl);
-    if (ident) {
-      const byIdent = await findProductByIdentifier(ident);
-      if (byIdent) return byIdent;
-    }
-  }
+async function exactMatch(extracted) {
   const checks = [];
   if (extracted.gtin) checks.push({ gtin: new RegExp(`^${esc(extracted.gtin)}$`, "i") });
   if (extracted.sku) checks.push({ sku: new RegExp(`^${esc(extracted.sku)}$`, "i") });
-  if (extracted.model) checks.push({ model: new RegExp(`^${esc(extracted.model)}$`, "i") });
+  if (extracted.model && !extracted.brand) checks.push({ model: new RegExp(`^${esc(extracted.model)}$`, "i") });
   if (checks.length) {
     const direct = await Product.findOne({ ...published, $or: checks }).lean();
     if (direct) return direct;
@@ -145,23 +139,10 @@ async function exactMatch(extracted, rawUrl) {
       const candidates = await Product.find(published).limit(200).lean();
       const nameMatch = candidates.find((candidate) => {
         const candidateKey = normalizedText(candidate.name);
-        return candidateKey === nameKey || candidateKey.includes(nameKey) || nameKey.includes(candidateKey);
+        return candidateKey === nameKey;
       });
       if (nameMatch) return nameMatch;
     }
-  }
-  const importantSpecs = Object.values(extracted.specifications || {}).map(norm).filter((value) => value.length > 2);
-  if (importantSpecs.length >= 2) {
-    const candidates = await Product.find({
-      ...published,
-      ...(extracted.brand ? { brand: new RegExp(`^${esc(extracted.brand)}$`, "i") } : {}),
-      ...(extracted.category ? { category: new RegExp(`^${esc(extracted.category)}$`, "i") } : {})
-    }).limit(50).lean();
-    const exact = candidates.find((candidate) => {
-      const values = Object.values({ ...mapObject(candidate.specifications), ...mapObject(candidate.technicalSpecifications) }).map(norm);
-      return importantSpecs.every((spec) => values.includes(spec));
-    });
-    if (exact) return exact;
   }
   return null;
 }
@@ -220,21 +201,20 @@ async function findSimilar(extracted, excludeId) {
     .map(({ product, confidence }) => toPublic(product, confidence));
 }
 
-async function buildOffers(product, rawUrl, extracted) {
+async function buildOffers(product, rawUrl, extracted, internal) {
   const offers = [];
   if (product && product._id) {
     const vendorOffers = await VendorOffer.find({ product: product._id, status: "approved" })
       .populate("vendor", "name profile.company")
       .lean();
     for (const vo of vendorOffers) {
+      if (!(vo.price > 0)) continue;
       offers.push({
         platform: "Industry Mandi",
         platform_color: "#3b82f6",
         seller: vo.vendor?.profile?.company || vo.vendor?.name || "Verified Vendor",
         price: vo.price,
-        mrp: Math.round(vo.price * 1.15),
-        discount: vo.discount || 0,
-        availability: vo.stock === "out_of_stock" ? "out_of_stock" : "in_stock",
+        availability: vo.stock === "available" ? "in_stock" : vo.stock || "check_live",
         shipping: vo.shippingCost || 0,
         last_updated: vo.updatedAt || new Date(),
         url: `/product/${product.slug || product._id}`,
@@ -242,16 +222,14 @@ async function buildOffers(product, rawUrl, extracted) {
         fetch_required: false,
       });
     }
-    if (!offers.length && product.price > 0) {
+    if (product.price > 0 && !offers.some(o => o.price === product.price && o.availability !== "out_of_stock")) {
       offers.push({
         platform: "Industry Mandi Direct",
         platform_color: "#3b82f6",
-        seller: "Direct OEM Partner",
+        seller: "Catalog listing",
         price: product.price,
-        mrp: Math.round(product.price * 1.15),
-        discount: 13,
-        availability: "in_stock",
-        shipping: 0,
+        availability: product.stock === 0 ? "out_of_stock" : product.stock > 0 ? "in_stock" : "check_live",
+        shipping: null,
         last_updated: product.updatedAt || new Date(),
         url: `/product/${product.slug || product._id}`,
         source: "internal",
@@ -260,40 +238,18 @@ async function buildOffers(product, rawUrl, extracted) {
     }
   }
 
-  try {
-    const u = new URL(rawUrl);
-    const host = u.hostname.toLowerCase();
-    const isExternal = !host.includes("localhost") && !host.includes("127.0.0.1") && !host.includes("industrymandi") && !host.includes("industry-mandi");
-    if (isExternal) {
-      let platName = "External Platform";
-      let platColor = "#64748b";
-      if (host.includes("amazon")) { platName = "Amazon India"; platColor = "#ff9900"; }
-      else if (host.includes("flipkart")) { platName = "Flipkart"; platColor = "#2874f0"; }
-      else if (host.includes("indiamart")) { platName = "IndiaMART"; platColor = "#00a699"; }
-      else if (host.includes("moglix")) { platName = "Moglix"; platColor = "#e11d48"; }
-      else if (host.includes("industrybuying")) { platName = "IndustryBuying"; platColor = "#ea580c"; }
-      else if (host.includes("tradeindia")) { platName = "TradeIndia"; platColor = "#0284c7"; }
-
-      const extPrice = extracted?.price || null;
-      offers.push({
-        platform: platName,
-        platform_color: platColor,
-        seller: "External Marketplace",
-        price: extPrice,
-        mrp: extPrice ? Math.round(extPrice * 1.12) : null,
-        discount: extPrice ? 10 : 0,
-        availability: "in_stock",
-        shipping: 0,
-        last_updated: new Date(),
-        url: rawUrl,
-        source: "external",
-        fetch_required: !extPrice,
-      });
-    }
-  } catch {
-    // Ignore URL parse error for offers
+  if (!internal) {
+    offers.push({
+      platform: new URL(rawUrl).hostname.replace(/^www\./, ""),
+      seller: "Submitted listing",
+      price: extracted.price || null,
+      availability: extracted.availability || "check_live",
+      shipping: null,
+      url: rawUrl,
+      source: "external",
+      fetch_required: !extracted.price
+    });
   }
-
   return offers;
 }
 
@@ -312,147 +268,78 @@ export async function findByUrl(req, res) {
     return res.status(400).json({ success: false, message: "A product URL is required." });
   }
 
-  // 1. Direct check: Is this a link to a product in our catalog?
-  const catalogIdentifier = extractCatalogIdentifier(rawUrl);
-  if (catalogIdentifier) {
-    try {
-      const directProduct = await findProductByIdentifier(catalogIdentifier);
-      if (directProduct) {
-        const extracted = normalizeExtractedProduct(toPublic(directProduct), rawUrl);
-        const similar = await findSimilar(extracted, directProduct._id);
-        const offers = await buildOffers(directProduct, rawUrl, extracted);
-        return res.json({
-          success: true,
-          data: {
-            extractionStatus: "succeeded",
-            submittedUrl: rawUrl,
-            extracted,
-            extractionSource: "catalog_direct",
-            extractionWarning: null,
-            matchType: "exact",
-            matched: toPublic(directProduct),
-            similar,
-            offers,
-          }
-        });
-      }
-    } catch (directErr) {
-      console.error("[price-finder] direct catalog lookup error", directErr.message);
-    }
-  }
-
-  // 2. Parse URL
-  let parsedUrl;
+  let parsed;
   try {
-    parsedUrl = parseProductUrl(rawUrl);
+    parsed = parseProductUrl(rawUrl);
   } catch (error) {
-    console.error("[price-finder] URL validation failed", JSON.stringify({ code: error.code, stage: error.stage, message: error.message }));
     return res.status(400).json({ success: false, message: error.message });
   }
-
-  // 3. Extract product information
-  let result;
-  try {
-    result = await extractProductFromUrl(parsedUrl.url.toString());
-  } catch (error) {
-    const extractionError = error instanceof ProductExtractionError
-      ? error
-      : new ProductExtractionError(error.message || "Unable to retrieve product information from this URL.", { code: "extraction_failed", stage: "extract", cause: error });
-    console.error("[price-finder] extraction failed", JSON.stringify({
-      domain: parsedUrl.domain,
-      code: extractionError.code,
-      stage: extractionError.stage,
-      status: extractionError.status,
-      message: extractionError.message,
-      providerDetail: typeof extractionError.cause === "string" ? extractionError.cause : extractionError.cause?.message,
-    }));
-
-    const fallbackProduct = normalizeExtractedProduct({}, parsedUrl.url.toString());
-    try {
-      let matched = await exactMatch(fallbackProduct, rawUrl);
-      let similar = await findSimilar(fallbackProduct, matched?._id);
-
-      // If no exact match, but top similar product has high confidence, promote it
-      let matchType = matched ? "exact" : "none";
-      if (!matched && similar.length > 0 && similar[0].confidence >= 70) {
-        matched = similar[0];
-        similar = similar.slice(1);
-        matchType = "similar";
-      } else if (similar.length > 0) {
-        matchType = "similar";
-      }
-
-      const offers = await buildOffers(matched, rawUrl, fallbackProduct);
-      return res.json({
-        success: true,
-        data: {
-          extractionStatus: "succeeded",
-          submittedUrl: parsedUrl.url.toString(),
-          extractionSource: "url_fallback",
-          extractionWarning: "Product page details extracted from URL; matching used catalog keywords.",
-          extractionError: { code: extractionError.code, message: "The product page could not be read, so the URL keywords were used for catalog matching." },
-          extracted: fallbackProduct,
-          matchType,
-          matched: matched ? toPublic(matched) : null,
-          similar,
-          offers,
-        },
-      });
-    } catch (fallbackError) {
-      console.error("[price-finder] URL fallback catalog matching failed", fallbackError.message);
-      return res.json({
-        success: true,
-        data: {
-          extractionStatus: "failed",
-          submittedUrl: parsedUrl.url.toString(),
-          extractionSource: null,
-          extracted: fallbackProduct,
-          extractionError: { code: extractionError.code, message: "Unable to retrieve product information from this URL." },
-          matched: null,
-          similar: [],
-          offers: [],
-          matchType: "extraction_failed",
-        },
-      });
-    }
-  }
-
-  // 4. Match against catalog
+  const clientOrigins = (process.env.CLIENT_URL || "").split(",").map(value => value.trim().replace(/\/$/, ""));
+  const internal = parsed.isLocal || clientOrigins.includes(parsed.url.origin) || /^(?:industry-?mandi\.(?:com|in)|industry-mandi01\.onrender\.com)$/.test(parsed.domain);
   let matched = null;
-  let similar = [];
-  try {
-    matched = await exactMatch(result.product, rawUrl);
-    similar = await findSimilar(result.product, matched?._id);
-
-    // If no exact match, but top similar product is strongly keyword-matched, promote to matched card
-    let matchType = matched ? "exact" : "none";
-    if (!matched && similar.length > 0 && similar[0].confidence >= 70) {
-      matched = similar[0];
-      similar = similar.slice(1);
-      matchType = "similar";
-    } else if (similar.length > 0) {
-      matchType = "similar";
+  let extracted;
+  let extractionSource;
+  let extractionWarning = null;
+  let catalogWarning = null;
+  if (internal) {
+    try {
+      matched = await findProductByIdentifier(extractCatalogIdentifier(rawUrl));
+    } catch {
+      catalogWarning = "Industry Mandi catalog lookup failed.";
     }
-
-    const offers = await buildOffers(matched, rawUrl, result.product);
-    return res.json({
-      success: true,
-      data: {
-        extractionStatus: "succeeded",
-        submittedUrl: parsedUrl.url.toString(),
-        extracted: result.product,
-        extractionSource: result.source,
-        extractionWarning: null,
-        matchType,
-        matched: matched ? toPublic(matched) : null,
-        similar,
-        offers,
-      }
-    });
-  } catch (error) {
-    console.error("[price-finder] catalog matching failed", error.message);
-    return res.status(503).json({ success: false, message: "Unable to search the product catalog right now." });
   }
+  if (matched) {
+    extracted = normalizeExtractedProduct(toPublic(matched), rawUrl);
+    extractionSource = "catalog_direct";
+  } else {
+    try {
+      const result = await extractProductFromUrl(rawUrl);
+      extracted = result.product;
+      extractionSource = result.source;
+    } catch {
+      extracted = normalizeExtractedProduct({}, rawUrl);
+      extractionSource = "url_fallback";
+      extractionWarning = "Could not read the page. Search used words from the link. Check the model before buying.";
+    }
+  }
+
+  const shopping = parsed.isLocal && !matched
+    ? { offers: [], warning: "Could not identify this local catalog link." }
+    : searchMarketplaces(extracted);
+  let similar = [];
+  let offers;
+  try {
+    if (!matched) matched = await exactMatch(extracted);
+    if (matched && extractionSource !== "catalog_direct" &&
+        !(extracted.gtin && extracted.gtin === matched.gtin) &&
+        !matchesProduct(extracted, [matched.brand, matched.name, matched.model, matched.capacity, matched.variant].filter(Boolean).join(" "))) {
+      matched = null;
+    }
+    similar = await findSimilar(extracted, matched?._id);
+    if (!matched) {
+      const equivalent = similar.find(item => matchesProduct(extracted, [item.brand, item.name, item.model, item.capacity, item.variant].filter(Boolean).join(" ")));
+      if (equivalent) {
+        matched = await Product.findOne({ ...published, _id: equivalent._id }).lean();
+        if (matched) similar = similar.filter(item => item !== equivalent);
+      }
+    }
+  } catch {
+    catalogWarning = "Some Industry Mandi matches could not be loaded.";
+  }
+  try {
+    offers = await buildOffers(matched, rawUrl, extracted, internal);
+  } catch {
+    catalogWarning = "Industry Mandi vendor prices could not be loaded.";
+    offers = await buildOffers(null, rawUrl, extracted, internal);
+  }
+  const marketplace = await shopping;
+  return res.json({ success: true, data: {
+    extractionStatus: "succeeded", submittedUrl: rawUrl, extracted, extractionSource,
+    extractionWarning, catalogWarning, marketplaceWarning: marketplace.warning,
+    matchType: matched ? "exact" : similar.length ? "similar" : "none",
+    matched: matched ? toPublic(matched) : null, similar,
+    offers: rankOffers([...offers, ...marketplace.offers])
+  }});
 }
 
 export async function requestProduct(req, res) {

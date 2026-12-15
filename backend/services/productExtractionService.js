@@ -2,12 +2,15 @@ const clean = (value, max = 240) => typeof value === "string" ? value.trim().sli
 const identifier = (value) => clean(value, 80).replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
 const words = (value = "") => String(value).toLowerCase().match(/[a-z0-9]+(?:[.-][a-z0-9]+)*/g) || [];
 const price = (value) => {
+  if (typeof value === "string" && !/^\s*(?:₹|Rs\.?|INR)?\s*[\d,]+(?:\.\d+)?\s*(?:INR)?\s*$/i.test(value)) return null;
   const parsed = typeof value === "number" ? value : Number(String(value || "").replace(/[^0-9.]/g, ""));
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 const decode = (value = "") => String(value)
   .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
-  .replace(/&nbsp;/gi, " ").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">");
+  .replace(/&nbsp;/gi, " ").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+  .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
 const text = (value = "") => decode(String(value).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")).trim();
 const inferCategory = (value) => {
   const source = String(value || "").toLowerCase();
@@ -60,7 +63,8 @@ function fallback(rawUrl) {
     const rawPath = decodeURIComponent(url.pathname || "");
     const qTerm = url.searchParams.get("q") || url.searchParams.get("search") || url.searchParams.get("query") || url.searchParams.get("keyword") || "";
     const pathname = rawPath.replace(/\/+|[-_]+/g, " ").replace(/[^a-zA-Z0-9\s]/g, " ").replace(/\b(?:product|products|item|items|shop|search|category|categories|collection|collections|page|cart|p|pid|dp|gp)\b/gi, " ").replace(/\s+/g, " ").trim();
-    return { name: pathname || qTerm, sku: rawPath.match(/\/(?:dp|gp\/product|p)\/([a-z0-9]{8,20})/i)?.[1] || url.searchParams.get("sku") || "" };
+    const readable = pathname.replace(/\b(?:B0[A-Z0-9]{8}|itm[a-z0-9]{10,}|html)\b/gi, "").trim();
+    return { name: readable || qTerm || pathname, sku: rawPath.match(/\/(?:dp|gp\/product|p)\/([a-z0-9]{8,20})/i)?.[1] || url.searchParams.get("sku") || "" };
   } catch { return { name: "", sku: "" }; }
 }
 
@@ -108,11 +112,16 @@ export function extractProductFromHtml(html, rawUrl) {
   const offer = Array.isArray(product.offers) ? product.offers[0] : product.offers || {};
   const additional = Array.isArray(product.additionalProperty) ? product.additionalProperty : [];
   const specifications = { ...tableSpecs(html), ...Object.fromEntries(additional.map((item) => [item?.name, item?.value]).filter(([key, value]) => key && value != null)) };
-  return normalizeExtractedProduct({
-    name: product.name || meta(html, "og:title", "twitter:title", "product:name"), brand: typeof product.brand === "object" ? product.brand.name : product.brand,
+  const currency = offer.priceCurrency || offer.priceSpecification?.priceCurrency || product.priceCurrency || meta(html, "product:price:currency", "priceCurrency");
+  const availability = String(offer.availability || meta(html, "availability"));
+  const extracted = normalizeExtractedProduct({
+    name: product.name || meta(html, "og:title", "twitter:title", "product:name") || text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]), brand: typeof product.brand === "object" ? product.brand.name : product.brand,
     model: product.model || product.mpn, sku: product.sku, gtin: product.gtin13 || product.gtin || product.gtin12, category: product.category, color: product.color,
-    price: offer.price ?? product.price ?? meta(html, "product:price:amount", "price"), imageUrl: Array.isArray(product.image) ? product.image[0] : product.image || meta(html, "og:image", "twitter:image"), specifications,
+    price: currency && currency.toUpperCase() !== "INR" ? null : offer.price ?? offer.priceSpecification?.price ?? product.price ?? meta(html, "product:price:amount", "price"), imageUrl: Array.isArray(product.image) ? product.image[0] : product.image || meta(html, "og:image", "twitter:image"), specifications,
   }, rawUrl);
+  extracted.availability = /out.of.stock|outofstock|soldout|discontinued/i.test(availability) ? "out_of_stock"
+    : /instock/i.test(availability) ? "in_stock" : "check_live";
+  return extracted;
 }
 
 export async function extractProductFromUrl(rawUrl) {
@@ -122,7 +131,7 @@ export async function extractProductFromUrl(rawUrl) {
     return { product, source: `local:${domain}`, domain };
   }
   let response;
-  try { response = await fetch(url, { headers: { "User-Agent": "IndustryMandiPriceFinder/1.0", Accept: "text/html,application/xhtml+xml" }, redirect: "follow", signal: AbortSignal.timeout(15000) }); }
+  try { response = await fetch(url, { headers: { "User-Agent": "IndustryMandiPriceFinder/1.0", Accept: "text/html,application/xhtml+xml" }, redirect: "follow", signal: AbortSignal.timeout(8000) }); }
   catch (cause) { throw new ProductExtractionError("The product page could not be reached.", { code: "network_error", stage: "fetch", cause }); }
   if (!response.ok) throw new ProductExtractionError(`The product page returned HTTP ${response.status}.`, { code: "upstream_http_error", stage: "fetch", status: response.status });
   if (!(response.headers.get("content-type") || "").includes("text/html")) throw new ProductExtractionError("The pasted URL did not return an HTML product page.", { code: "unsupported_content", stage: "fetch" });

@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api/api";
@@ -82,8 +83,8 @@ function VendorWorkspacePage({ section }) {
                     <span className="db-badge info">{order.status || "Pending"}</span>
                   </div>
                   <div className="vendor-order-meta">
-                    <span><i className="bi bi-calendar3" /> {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : "Date unavailable"}</span>
-                    <span><i className="bi bi-box-seam" /> {order.items?.length || 0} line items</span>
+                    <span><SymbolIcon className="bi bi-calendar3" /> {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : "Date unavailable"}</span>
+                    <span><SymbolIcon className="bi bi-box-seam" /> {order.items?.length || 0} line items</span>
                     <strong>{fmt(order.total)}</strong>
                   </div>
                   <div className="vendor-order-actions">
@@ -96,20 +97,20 @@ function VendorWorkspacePage({ section }) {
                 </article>
               ))}
             </div>
-          ) : <div className="dashboard-panel vendor-empty-state"><i className="bi bi-truck" /><h3>No orders yet</h3><p>Orders assigned to your store will appear here.</p></div>}
+          ) : <div className="dashboard-panel vendor-empty-state"><SymbolIcon className="bi bi-truck" /><h3>No orders yet</h3><p>Orders assigned to your store will appear here.</p></div>}
         </div>
       ) : (
         <form className="vendor-store-page" onSubmit={save}>
           <div className="vendor-workspace-summary">
             <div><span className="eyebrow dark">VENDOR WORKSPACE</span><h2>Manage your store</h2><p>Keep your business identity and fulfilment contact details up to date.</p></div>
-            <i className="bi bi-shop vendor-store-icon" />
+            <SymbolIcon className="bi bi-shop vendor-store-icon" />
           </div>
           <div className="vendor-store-grid">
-            <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><i className="bi bi-building" /><div><h3>Business identity</h3><p>Shown to verified buyers across the marketplace.</p></div></div><div className="account-form-grid"><input required placeholder="Business name" value={profile.company || ""} onChange={(event) => updateProfile("company", event.target.value)} /><input placeholder="Owner name" value={profile.ownerName || ""} onChange={(event) => updateProfile("ownerName", event.target.value)} /><input placeholder="GST number" value={profile.gstNumber || ""} onChange={(event) => updateProfile("gstNumber", event.target.value)} /></div></section>
-            <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><i className="bi bi-telephone" /><div><h3>Contact details</h3><p>Used for order and support communication.</p></div></div><div className="account-form-grid"><input disabled placeholder="Business email" value={profile.email || ""} /><input placeholder="Business phone" value={profile.phone || ""} onChange={(event) => updateProfile("phone", event.target.value)} /></div></section>
+            <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><SymbolIcon className="bi bi-building" /><div><h3>Business identity</h3><p>Shown to verified buyers across the marketplace.</p></div></div><div className="account-form-grid"><input required placeholder="Business name" value={profile.company || ""} onChange={(event) => updateProfile("company", event.target.value)} /><input placeholder="Owner name" value={profile.ownerName || ""} onChange={(event) => updateProfile("ownerName", event.target.value)} /><input placeholder="GST number" value={profile.gstNumber || ""} onChange={(event) => updateProfile("gstNumber", event.target.value)} /></div></section>
+            <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><SymbolIcon className="bi bi-telephone" /><div><h3>Contact details</h3><p>Used for order and support communication.</p></div></div><div className="account-form-grid"><input disabled placeholder="Business email" value={profile.email || ""} /><input placeholder="Business phone" value={profile.phone || ""} onChange={(event) => updateProfile("phone", event.target.value)} /></div></section>
           </div>
-          <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><i className="bi bi-geo-alt" /><div><h3>Business address</h3><p>Provide the location used for fulfilment and invoices.</p></div></div><div className="account-form-grid"><input placeholder="Address line 1" value={profile.businessAddress?.line1 || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, line1: event.target.value })} /><input placeholder="Address line 2" value={profile.businessAddress?.line2 || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, line2: event.target.value })} /><input placeholder="City" value={profile.businessAddress?.city || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, city: event.target.value })} /><input placeholder="State" value={profile.businessAddress?.state || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, state: event.target.value })} /><input placeholder="Postal code" value={profile.businessAddress?.postalCode || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, postalCode: event.target.value })} /></div></section>
-          <div className="vendor-store-footer"><span><i className="bi bi-shield-check" /> Your store details are only visible to verified buyers.</span><button className="btn btn-primary" disabled={state.saving}>{state.saving ? "Saving…" : "Save store details"}</button></div>
+          <section className="dashboard-panel vendor-workspace-panel"><div className="vendor-section-heading"><SymbolIcon className="bi bi-geo-alt" /><div><h3>Business address</h3><p>Provide the location used for fulfilment and invoices.</p></div></div><div className="account-form-grid"><input placeholder="Address line 1" value={profile.businessAddress?.line1 || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, line1: event.target.value })} /><input placeholder="Address line 2" value={profile.businessAddress?.line2 || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, line2: event.target.value })} /><input placeholder="City" value={profile.businessAddress?.city || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, city: event.target.value })} /><input placeholder="State" value={profile.businessAddress?.state || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, state: event.target.value })} /><input placeholder="Postal code" value={profile.businessAddress?.postalCode || ""} onChange={(event) => updateProfile("businessAddress", { ...profile.businessAddress, postalCode: event.target.value })} /></div></section>
+          <div className="vendor-store-footer"><span><SymbolIcon className="bi bi-shield-check" /> Your store details are only visible to verified buyers.</span><button className="btn btn-primary" disabled={state.saving}>{state.saving ? "Saving…" : "Save store details"}</button></div>
         </form>
       )}
     </DashboardShell>

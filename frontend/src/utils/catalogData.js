@@ -408,7 +408,25 @@ const SUPPORTED_PLATFORMS = [
 
 function detectPlatformClient(url) {
   try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
+    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    if (host.includes("amazon") || host.includes("amzn")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "amazon_in") || null;
+    }
+    if (host.includes("flipkart") || host.includes("fkrt")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "flipkart") || null;
+    }
+    if (host.includes("indiamart")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "indiamart") || null;
+    }
+    if (host.includes("tradeindia")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "tradeindia") || null;
+    }
+    if (host.includes("industrybuying")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "industrybuying") || null;
+    }
+    if (host.includes("moglix")) {
+      return SUPPORTED_PLATFORMS.find((p) => p.id === "moglix") || null;
+    }
     return SUPPORTED_PLATFORMS.find((p) =>
       host === p.id.replace("_in", ".in") ||
       host.includes(p.id.replace("_in", ""))

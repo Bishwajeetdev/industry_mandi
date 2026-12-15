@@ -11,3 +11,4 @@ uploads/
 *.pfx
 credentials.json
 service-account*.json
+.northline-tools/

@@ -4,7 +4,7 @@ import MarketFooter from "./MarketFooter";
 
 function PublicFooter() {
   const { pathname } = useLocation();
-  return ["/about", "/contact"].includes(pathname) ? <MarketFooter /> : null;
+  return pathname !== "/" ? <MarketFooter /> : null;
 }
 
 

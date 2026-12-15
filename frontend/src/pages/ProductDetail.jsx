@@ -9,7 +9,28 @@ import { INDUSTRIAL_CATALOG } from "../utils/catalogData";
 import RecommendationCard from "../components/cards/RecommendationCard";
 import Loading from "../components/common/Loading";
 import ErrorState from "../components/common/ErrorState";
-import ConfirmationModal from "../components/common/ConfirmationModal";
+import {
+  ShieldCheck,
+  Truck,
+  FileCheck,
+  SlidersHorizontal,
+  ShoppingCart,
+  Heart,
+  Star,
+  Building2,
+  Check,
+  CheckCircle2,
+  FileText,
+  Download,
+  Store,
+  ArrowRight,
+  GitFork,
+  ExternalLink,
+  ChevronRight,
+  Sparkles,
+  Zap,
+  Info
+} from "lucide-react";
 
 function Product() {
   const { slug } = useParams();
@@ -20,10 +41,11 @@ function Product() {
   const [cartAdded, setCartAdded] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setShowStickyBar(window.scrollY > 480);
+      setShowStickyBar(window.scrollY > 420);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -42,13 +64,21 @@ function Product() {
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
-            setState({ loading: false, data: { product: parsed, offers: [], bestOffer: null, reviews: [] }, error: "" });
+            setState({
+              loading: false,
+              data: { product: parsed, offers: [], bestOffer: null, reviews: [] },
+              error: "",
+            });
             return;
           } catch {}
         }
         const fallback = INDUSTRIAL_CATALOG.find((p) => p.slug === slug || p._id === slug);
         if (fallback) {
-          setState({ loading: false, data: { product: fallback, offers: [], bestOffer: null, reviews: [] }, error: "" });
+          setState({
+            loading: false,
+            data: { product: fallback, offers: [], bestOffer: null, reviews: [] },
+            error: "",
+          });
           return;
         }
         setState({ loading: false, data: null, error: e.response?.data?.message || e.message });
@@ -65,32 +95,34 @@ function Product() {
 
     const applyFallback = () => {
       if (!active) return;
-      const currentProd = product || INDUSTRIAL_CATALOG.find((p) => p.slug === slug || p._id === slug);
+      const currentProd =
+        product || INDUSTRIAL_CATALOG.find((p) => p.slug === slug || p._id === slug);
       const currentCat = currentProd?.category;
       const others = INDUSTRIAL_CATALOG.filter((p) => p.slug !== slug && p._id !== slug);
       const catMatches = others.filter((p) => !currentCat || p.category === currentCat);
       const similarPool = catMatches.length >= 2 ? catMatches : others;
       const similar = similarPool.slice(0, 4).map((p) => ({
         product: p,
-        reason: `Matched by category (${p.category}) & technical tier`
+        reason: `Matched by category (${p.category}) & technical tier`,
       }));
       const diffCatMatches = others.filter((p) => p.category !== currentCat);
       const boughtTogether = (diffCatMatches.length ? diffCatMatches : others).slice(0, 3).map((p) => ({
         product: p,
         reason: "Suggested companion machinery for plant setup",
-        fallback: true
+        fallback: true,
       }));
       setRecommendations({
         loading: false,
         data: {
           similar,
           boughtTogether,
-          boughtTogetherBasedOnOrders: false
-        }
+          boughtTogetherBasedOnOrders: false,
+        },
       });
     };
 
-    api.get(`/products/${slug}/recommendations`)
+    api
+      .get(`/products/${slug}/recommendations`)
       .then((response) => {
         if (!active) return;
         const resData = response.data?.data;
@@ -104,7 +136,9 @@ function Product() {
         applyFallback();
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [slug, product]);
 
   const getStoredCompareIds = () => {
@@ -129,11 +163,13 @@ function Product() {
     if (!product) return;
     if (isCompared) {
       removeFromCompareQueue(product._id);
-      setWishMessage("Removed from comparison queue.");
+      setWishMessage("Removed from SpecMatrix comparison queue.");
+      setTimeout(() => setWishMessage(""), 2500);
     } else {
       const next = addToCompareQueue(product);
       if (next && next.some((p) => String(p._id) === String(product._id))) {
-        setWishMessage("Added to comparison queue.");
+        setWishMessage("Added to SpecMatrix comparison queue.");
+        setTimeout(() => setWishMessage(""), 2500);
       }
     }
   };
@@ -157,7 +193,8 @@ function Product() {
   }, [productId]);
 
   if (state.loading) return <Loading label="Loading machinery intelligence…" />;
-  if (state.error || !state.data?.product) return <ErrorState message={state.error || "Product not found"} onRetry={load} />;
+  if (state.error || !state.data?.product)
+    return <ErrorState message={state.error || "Product not found"} onRetry={load} />;
 
   const { offers = [], bestOffer = null, reviews = [] } = state.data;
 
@@ -174,6 +211,7 @@ function Product() {
         notifyWishlistChanged(updatedList);
         setIsWishlisted(updatedList.some((item) => String(item._id) === String(product._id)));
         setWishMessage(isAlready ? "Removed from wishlist." : "Saved to wishlist.");
+        setTimeout(() => setWishMessage(""), 2500);
         return;
       } catch (e) {
         setWishMessage(e.response?.data?.message || e.message);
@@ -188,392 +226,529 @@ function Product() {
     notifyWishlistChanged(next);
     setIsWishlisted(!isAlready);
     setWishMessage(isAlready ? "Removed from wishlist." : "Saved to wishlist.");
+    setTimeout(() => setWishMessage(""), 2500);
   };
 
   const addToCart = () => {
     if (!product) return;
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
     const existing = cart.find((item) => String(item._id) === String(product._id));
-    localStorage.setItem("cart", JSON.stringify(existing ? cart.map((item) => String(item._id) === String(product._id) ? { ...item, quantity: (item.quantity || 1) + 1 } : item) : [...cart, { ...product, price: getDisplayPrice(product), quantity: 1 }]));
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(
+        existing
+          ? cart.map((item) =>
+              String(item._id) === String(product._id)
+                ? { ...item, quantity: (item.quantity || 1) + 1 }
+                : item
+            )
+          : [...cart, { ...product, price: getDisplayPrice(product), quantity: 1 }]
+      )
+    );
     notifyCartChanged();
     setCartAdded(true);
+    setTimeout(() => setCartAdded(false), 2500);
   };
-  const primary = (product.images || []).find((x) => x.isPrimary) || (product.images || [])[0];
-  const heroImage = typeof primary === "string" ? primary : primary?.url || product.image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80";
+
+  // Image list handling
+  const allImages =
+    product.images && product.images.length
+      ? product.images.map((img) => (typeof img === "string" ? img : img.url))
+      : [product.image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"];
+
+  const currentHeroImg = allImages[activeImageIndex] || allImages[0];
   const displayPrice = bestOffer?.price || product.price || getDisplayPrice(product) || 45000;
   const oldPrice = product.oldPrice || Math.round(displayPrice * 1.15);
-  const discountPercent = oldPrice > displayPrice ? Math.round(((oldPrice - displayPrice) / oldPrice) * 100) : null;
+  const discountPercent =
+    oldPrice > displayPrice ? Math.round(((oldPrice - displayPrice) / oldPrice) * 100) : null;
 
   return (
-    <main className="container py-4 product-detail-page">
-      {/* Breadcrumbs */}
-      <nav className="product-breadcrumbs mb-3" aria-label="breadcrumb">
-        <Link to="/">Home</Link>
-        <i className="bi bi-chevron-right" />
-        <Link to="/products">Machinery Catalog</Link>
-        <i className="bi bi-chevron-right" />
-        <Link to={`/products?category=${encodeURIComponent(product.category || "")}`}>{product.category || "Industrial Equipment"}</Link>
-        <i className="bi bi-chevron-right" />
-        <span>{product.name}</span>
-      </nav>
+    <div className="bg-north-bg text-slate-800 antialiased min-h-screen pb-24">
+      {/* Breadcrumb Navigation */}
+      <div className="bg-white border-b border-slate-200/80 py-3.5">
+        <div className="container mx-auto px-4 flex items-center gap-2 text-xs text-slate-500 overflow-x-auto">
+          <Link to="/" className="text-slate-500 hover:text-slate-900 transition-colors text-decoration-none">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <Link to="/products" className="text-slate-500 hover:text-slate-900 transition-colors text-decoration-none">
+            Machinery Catalog
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <Link
+            to={`/products?category=${encodeURIComponent(product.category || "")}`}
+            className="text-slate-500 hover:text-slate-900 transition-colors text-decoration-none whitespace-nowrap"
+          >
+            {product.category || "Industrial Equipment"}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <span className="text-slate-900 font-semibold truncate max-w-xs">{product.name}</span>
+        </div>
+      </div>
 
-      {/* Hero Section: Fitted 2-Column Grid */}
-      <div className="row g-4 align-items-stretch mb-4">
-        {/* Left Column: Product Gallery & Trust Strip */}
-        <div className="col-lg-6 d-flex flex-column">
-          <div className="product-gallery-card h-100 d-flex flex-column justify-content-between">
-            <div className="product-hero-art">
-              <img src={heroImage} alt={product.name} />
-              <span className="oem-verified-badge" style={{ top: 14, left: 14, right: "auto", position: "absolute" }}>
-                <i className="bi bi-patch-check-fill" /> OEM Verified Listing
-              </span>
-              {product.badge && product.badge !== "OEM VERIFIED" && (
-                <span className="sale-pill new" style={{ top: 14, right: 14, left: "auto", position: "absolute" }}>
-                  {product.badge}
-                </span>
+      {/* Main Product Showcase */}
+      <main className="container mx-auto px-4 py-8 space-y-10">
+        {/* Top Product Hero Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Multi-Image Gallery & Trust Assurance */}
+          <div className="lg:col-span-6 space-y-4">
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs">
+              {/* Hero Image */}
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 flex items-center justify-center">
+                <img
+                  src={currentHeroImg}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80";
+                  }}
+                />
+
+                {/* OEM Verified Badge */}
+                <div className="absolute top-3 left-3">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-md">
+                    <ShieldCheck className="w-4 h-4 text-slate-950" />
+                    <span>OEM Verified Listing</span>
+                  </span>
+                </div>
+
+                {/* Stock Pill */}
+                <div className="absolute top-3 right-3">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span>{product.badge || "IN STOCK"}</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Thumbnail Selector */}
+              {allImages.length > 1 && (
+                <div className="flex gap-2.5 mt-3 overflow-x-auto pb-1">
+                  {allImages.map((imgUrl, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveImageIndex(idx)}
+                      className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                        activeImageIndex === idx
+                          ? "border-north-orange-deep ring-2 ring-north-orange-deep/20"
+                          : "border-slate-200 opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <img src={imgUrl} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
 
-            <div className="product-trust-strip mt-3">
-              <div className="trust-pill">
-                <i className="bi bi-shield-check" />
-                <div>
-                  <strong>Escrow Gate Inspection</strong>
-                  <span>Funds released upon physical verification</span>
+            {/* Industrial Trust Ribbon */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+                <div className="text-xs">
+                  <div className="font-bold text-slate-900">Escrow Security</div>
+                  <div className="text-[11px] text-slate-500">Pay on dock clearance</div>
                 </div>
               </div>
-              <div className="trust-pill">
-                <i className="bi bi-truck" />
-                <div>
-                  <strong>Pan-India Freight</strong>
-                  <span>Insured transit with live GPS tracking</span>
+
+              <div className="p-3 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center gap-2.5">
+                <Truck className="w-5 h-5 text-sky-600 shrink-0" />
+                <div className="text-xs">
+                  <div className="font-bold text-slate-900">Pan-India Freight</div>
+                  <div className="text-[11px] text-slate-500">Real-time GPS tracking</div>
                 </div>
               </div>
-              <div className="trust-pill">
-                <i className="bi bi-file-earmark-check" />
-                <div>
-                  <strong>OEM Test Certificate</strong>
-                  <span>Factory serial test report included</span>
+
+              <div className="p-3 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center gap-2.5">
+                <FileCheck className="w-5 h-5 text-amber-600 shrink-0" />
+                <div className="text-xs">
+                  <div className="font-bold text-slate-900">OEM Test Cert</div>
+                  <div className="text-[11px] text-slate-500">Full factory report</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Column: Title, Telemetry, Pricing & Actions */}
-        <div className="col-lg-6 d-flex flex-column">
-          <div className="product-info-card h-100 justify-content-between">
-            <div>
-              <div className="d-flex align-items-center justify-content-between gap-2 mb-2 flex-wrap">
-                <span className="product-brand-badge">
-                  <i className="bi bi-building me-1" /> {product.brand || "OEM Manufacturer"}
-                </span>
-                <span className="product-sku-tag font-monospace">
-                  SKU: {product.sku || `IM-${product._id ? String(product._id).slice(-6).toUpperCase() : "10492"}`}
+          {/* Right Column: Title, Commercial Terms, Action Matrix */}
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col">
+            {/* Header Tags */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-700 border border-slate-200">
+                <Building2 className="w-3.5 h-3.5 text-north-orange-deep" />
+                <span>{product.brand || "OEM Manufacturer"}</span>
+              </span>
+              <span className="font-mono text-slate-400 text-xs">
+                SKU: {product.sku || (product._id ? `IM-${String(product._id).slice(-6).toUpperCase()}` : "IM-10492")}
+              </span>
+            </div>
+
+            {/* Product Title */}
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+              {product.name}
+            </h1>
+
+            {/* Ratings & Certifications */}
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 mb-6">
+              <div className="flex items-center gap-1 text-amber-500 font-bold">
+                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                <span>{product.rating || "4.8"}</span>
+                <span className="text-slate-400 font-normal">
+                  ({product.reviewCount || 24} verified buyer reviews)
                 </span>
               </div>
+              <span className="text-slate-600">•</span>
+              <span className="text-emerald-700 font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                ISO 9001:2015 Tier-1 Audited
+              </span>
+            </div>
 
-              <h1 className="product-detail-title">{product.name}</h1>
-
-              <div className="d-flex align-items-center gap-3 my-2 flex-wrap">
-                <div className="d-flex align-items-center gap-1 text-warning small">
-                  <i className="bi bi-star-fill" />
-                  <strong>{product.rating || "4.8"}</strong>
-                  <span className="text-secondary ms-1">({product.reviewCount || 24} verified buyer reviews)</span>
+            {/* Pricing Box */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-north-orange-deep">
+                DIRECT OEM PROCUREMENT PRICE
+              </span>
+              <div className="flex items-baseline gap-3 mt-1.5 mb-2 flex-wrap">
+                <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  {fmt(displayPrice)}
                 </div>
-                <span className="text-secondary">·</span>
-                <span className="badge bg-dark-subtle text-info-emphasis border border-info-subtle">
-                  <i className="bi bi-patch-check me-1" /> ISO 9001:2015 Tier-1
-                </span>
-              </div>
-
-              {/* Pricing Box */}
-              <div className="product-pricing-box my-3">
-                <span className="pricing-eyebrow">VERIFIED OEM DIRECT PRICE</span>
-                <div className="d-flex align-items-baseline gap-3 my-1 flex-wrap">
-                  <span className="display-price">{fmt(displayPrice)}</span>
-                  {oldPrice && (
-                    <>
-                      <del className="old-price">{fmt(oldPrice)}</del>
-                      {discountPercent && <span className="discount-badge">Save {discountPercent}%</span>}
-                    </>
-                  )}
-                </div>
-                <div className="pricing-meta">
-                  <span><i className="bi bi-check-circle-fill text-success me-1" /> Excl. 18% GST (Tax Invoice Provided)</span>
-                  <span><i className="bi bi-box-seam text-primary me-1" /> In Stock · Ready for dispatch within 24 hours</span>
-                </div>
-              </div>
-
-              {/* Action Cluster with prominent Compare Button */}
-              <div className="product-action-cluster my-3">
-                <div className="d-flex gap-2 flex-wrap">
-                  {/* 1. Add to Cart */}
-                  <button
-                    className={`btn btn-lg ${cartAdded ? "btn-success" : "btn-primary"} flex-grow-1`}
-                    onClick={addToCart}
-                  >
-                    <i className={`bi ${cartAdded ? "bi-check2-circle" : "bi-cart-plus"} me-2`} />
-                    {cartAdded ? "Added to Cart" : "Add to Cart"}
-                  </button>
-
-                  {/* 2. Compare Products Button (Requested!) */}
-                  <button
-                    className={`btn btn-lg ${isCompared ? "btn-info text-white" : "btn-outline-primary"} flex-grow-1`}
-                    onClick={handleCompareToggle}
-                    title="Add to SpecMatrix Compare"
-                  >
-                    <i className={`bi ${isCompared ? "bi-check2-circle" : "bi-arrow-left-right"} me-2`} />
-                    {isCompared ? "In Comparison" : "Compare Product"}
-                  </button>
-
-                  {/* 3. Wishlist Button */}
-                  <button
-                    className={`btn btn-lg ${isWishlisted ? "btn-danger" : "btn-outline-secondary"}`}
-                    onClick={handleWishlistToggle}
-                    title={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
-                  >
-                    <i className={`bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}`} />
-                  </button>
-                </div>
-
-                {/* Secondary Compare Row: Direct Matrix Launch */}
-                <div className="compare-quick-row">
-                  <span className="small text-secondary">
-                    <i className="bi bi-cpu me-1" /> Side-by-side spec comparison
-                  </span>
-                  <Link
-                    to={`/compare?ids=${[product._id, ...compareIds.filter(id => id !== String(product._id))].slice(0, 4).join(",")}`}
-                    className="btn btn-sm btn-outline-info text-decoration-none"
-                  >
-                    <i className="bi bi-table me-1" />
-                    Launch SpecMatrix Compare ({compareIds.includes(String(product._id)) ? compareIds.length : compareIds.length + 1}) <i className="bi bi-arrow-right ms-1" />
-                  </Link>
-                </div>
-
-                {wishMessage && (
-                  <div className="alert alert-success py-2 px-3 mt-2 mb-0 small d-flex align-items-center gap-2">
-                    <i className="bi bi-check-circle-fill" /> {wishMessage}
+                {oldPrice && (
+                  <div className="flex items-center gap-2">
+                    <del className="text-sm sm:text-base text-slate-400 font-normal">
+                      {fmt(oldPrice)}
+                    </del>
+                    {discountPercent && (
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Save {discountPercent}%
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-2 border-t border-slate-200/60">
+                <span className="flex items-center gap-1">
+                  <Check className="w-3.5 h-3.5 text-emerald-600" /> Excl. 18% GST (Tax Invoice Provided)
+                </span>
+                <span className="flex items-center gap-1">
+                  <Zap className="w-3.5 h-3.5 text-amber-600" /> Dispatch within 24-48 business hours
+                </span>
+              </div>
+            </div>
 
-              {/* Roles links */}
-              {user?.role === "vendor" && (
-                <Link className="btn btn-primary btn-sm mb-2" to={`/vendor/pairing?product=${product._id}`}>
-                  <i className="bi bi-link-45deg me-1" /> Pair this product
+            {/* Primary Action Button Cluster */}
+            <div className="space-y-3 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Procure / Add to Cart */}
+                <button
+                  type="button"
+                  onClick={addToCart}
+                  className={`h-12 px-6 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 ${
+                    cartAdded
+                      ? "bg-emerald-600 text-white"
+                      : "bg-north-orange-deep hover:bg-north-charcoal text-white hover:shadow-md"
+                  }`}
+                >
+                  {cartAdded ? (
+                    <>
+                      <Check className="w-4 h-4 stroke-[3]" />
+                      <span>Added to Procurement Cart</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart className="w-4 h-4" />
+                      <span>Add to Procurement Cart</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Compare Product Button */}
+                <button
+                  type="button"
+                  onClick={handleCompareToggle}
+                  className={`h-12 px-6 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 border ${
+                    isCompared
+                      ? "bg-sky-50 text-sky-700 border-sky-300"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-slate-400"
+                  }`}
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  <span>{isCompared ? "In SpecMatrix Compare" : "Compare Specifications"}</span>
+                </button>
+              </div>
+
+              {/* Wishlist Button & Quick Matrix Launch */}
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={handleWishlistToggle}
+                  className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg transition-colors ${
+                    isWishlisted
+                      ? "text-rose-600 bg-rose-50 border border-rose-200"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 ${isWishlisted ? "fill-rose-600" : ""}`} />
+                  <span>{isWishlisted ? "Saved to Wishlist" : "Save to Shortlist"}</span>
+                </button>
+
+                <Link
+                  to={`/compare?ids=${[product._id, ...compareIds.filter((id) => id !== String(product._id))]
+                    .slice(0, 4)
+                    .join(",")}`}
+                  className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1 text-decoration-none"
+                >
+                  <span>Launch Side-by-Side Matrix</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              )}
-              {user?.role === "admin" && (
-                <Link className="btn btn-outline-primary btn-sm mb-2" to="/admin/pairings?status=pending">
-                  <i className="bi bi-link-45deg me-1" /> Review pairings for this product
-                </Link>
+              </div>
+
+              {wishMessage && (
+                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{wishMessage}</span>
+                </div>
               )}
             </div>
 
-            {/* Product Summary / Description */}
-            <div className="product-summary-block pt-2">
-              <h3 className="h6 text-uppercase fw-bold text-secondary mb-1">Equipment Overview</h3>
-              <p className="text-secondary mb-0 small leading-relaxed">{product.description || "High-performance precision industrial equipment built for continuous continuous production and demanding industrial environments."}</p>
+            {/* Vendor / Admin Quick Management Shortcuts */}
+            {user?.role === "vendor" && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 mb-4 flex items-center justify-between">
+                <span className="text-xs font-semibold text-amber-900">
+                  Vendor Partner Option: Pair your stock offer to this SKU
+                </span>
+                <Link
+                  to={`/vendor/pairing?product=${product._id}`}
+                  className="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold text-decoration-none"
+                >
+                  Pair Product
+                </Link>
+              </div>
+            )}
+
+            {user?.role === "admin" && (
+              <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 mb-4 flex items-center justify-between">
+                <span className="text-xs font-semibold text-purple-900">
+                  Admin Action: Review vendor pairing queues
+                </span>
+                <Link
+                  to="/admin/pairings?status=pending"
+                  className="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold text-decoration-none"
+                >
+                  Review Pairings
+                </Link>
+              </div>
+            )}
+
+            {/* Description / Overview */}
+            <div className="mt-auto pt-4 border-t border-slate-100">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Equipment Description
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {product.description ||
+                  "Precision industrial machinery and tooling manufactured under strict ISO 9001 guidelines for continuous high-load operations."}
+              </p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Middle Section: Technical Specifications Grid & OEM Details (if present) */}
-      {(Object.keys(product.specifications || {}).length > 0 ||
-        Object.keys(product.technicalSpecifications || {}).length > 0 ||
-        product.oemManual?.url) && (
-        <div className="row g-4 mb-4">
-          {Object.keys(product.specifications || {}).length > 0 && (
-            <div className={Object.keys(product.technicalSpecifications || {}).length > 0 ? "col-lg-6" : "col-12"}>
-              <div className="spec-matrix-card h-100">
-                <h2><i className="bi bi-sliders text-primary" /> Technical Specifications</h2>
-                <div className="spec-grid">
-                  {Object.entries(product.specifications || {}).map(([k, v]) => (
-                    <div key={k}>
-                      <span>{k}</span>
-                      <b>{String(v)}</b>
-                    </div>
-                  ))}
-                </div>
+        {/* Technical Specification Matrix */}
+        {(Object.keys(product.specifications || {}).length > 0 ||
+          Object.keys(product.technicalSpecifications || {}).length > 0 ||
+          product.oemManual?.url) && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-north-orange-deep">
+                  ENGINEERING METRICS
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Technical Specifications &amp; Standards
+                </h2>
               </div>
+              {product.oemManual?.url && (
+                <a
+                  href={product.oemManual.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-2xs text-decoration-none"
+                >
+                  <Download className="w-4 h-4 text-north-orange-deep" />
+                  <span>Download Factory Datasheet (PDF)</span>
+                </a>
+              )}
             </div>
-          )}
 
-          {Object.keys(product.technicalSpecifications || {}).length > 0 && (
-            <div className={Object.keys(product.specifications || {}).length > 0 ? "col-lg-6" : "col-12"}>
-              <div className="spec-matrix-card h-100">
-                <h2><i className="bi bi-award text-primary" /> OEM Technical Details &amp; Standards</h2>
-                <div className="spec-grid">
-                  {Object.entries(product.technicalSpecifications || {}).map(([k, v]) => (
-                    <div key={k}>
-                      <span>{k}</span>
-                      <b>{String(v)}</b>
-                    </div>
-                  ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {Object.keys(product.specifications || {}).length > 0 && (
+                <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                  <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-100 font-bold text-xs uppercase tracking-wider text-slate-700">
+                    Operating Parameters
+                  </div>
+                  <div className="divide-y divide-slate-100">
+                    {Object.entries(product.specifications || {}).map(([key, val]) => (
+                      <div key={key} className="px-5 py-3 flex items-center justify-between text-xs">
+                        <span className="text-slate-500 font-medium">{key}</span>
+                        <span className="font-mono font-bold text-slate-900">{String(val)}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-          )}
+              )}
 
-          {product.oemManual?.url && (
-            <div className="col-12">
-              <a className="btn btn-outline-primary" href={product.oemManual.url} target="_blank" rel="noreferrer">
-                <i className="bi bi-file-earmark-pdf me-2" />
-                {product.oemManual.title || "Download Factory Manual & Wiring Diagram"}
-              </a>
+              {Object.keys(product.technicalSpecifications || {}).length > 0 && (
+                <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                  <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-100 font-bold text-xs uppercase tracking-wider text-slate-700">
+                    OEM Standards &amp; Enclosure
+                  </div>
+                  <div className="divide-y divide-slate-100">
+                    {Object.entries(product.technicalSpecifications || {}).map(([key, val]) => (
+                      <div key={key} className="px-5 py-3 flex items-center justify-between text-xs">
+                        <span className="text-slate-500 font-medium">{key}</span>
+                        <span className="font-mono font-bold text-slate-900">{String(val)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          </div>
+        )}
 
-      {/* Verified Vendor Offers & Verified Buyer Reviews — in ONE line (side by side in 2 equal columns) */}
-      <div className="row g-4 mb-4">
-        <div className="col-md-6">
-          <div className="vendor-offers-card h-100">
-            <h3 className="h5 mb-3 text-white"><i className="bi bi-shop text-primary me-2" /> Verified Vendor Offers</h3>
-            {offers.length ? (
-              offers.map((o) => (
-                <div className="offer-row align-items-center mb-2 p-2 rounded bg-dark-subtle" key={o._id}>
-                  <span>
-                    <strong>{o.vendor?.profile?.company || o.vendor?.name}</strong>
-                    <br />
-                    <small className="text-secondary">{o.stock?.replace("_", " ") || "In Stock"}</small>
-                  </span>
-                  <div className="d-flex align-items-center gap-2">
-                    <b className="text-white">{fmt(o.price)}</b>
-                    {o.sellerUrl ? (
-                      <a className="btn btn-sm btn-outline-primary" href={o.sellerUrl} target="_blank" rel="noreferrer">
-                        Buy
+        {/* Verified Vendor Offers Section */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
+          <div className="flex items-center gap-2 mb-4">
+            <Store className="w-5 h-5 text-north-orange-deep" />
+            <h3 className="text-lg font-bold text-slate-900">Verified Vendor Offers &amp; Lead Times</h3>
+          </div>
+
+          {offers.length ? (
+            <div className="space-y-3">
+              {offers.map((offer) => (
+                <div
+                  key={offer._id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70"
+                >
+                  <div>
+                    <div className="font-bold text-sm text-slate-900">
+                      {offer.vendor?.profile?.company || offer.vendor?.name}
+                    </div>
+                    <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold border border-emerald-200">
+                        {offer.stock?.replace("_", " ") || "In Stock"}
+                      </span>
+                      <span>Verified Tier-1 Supplier</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <div className="text-base font-black text-slate-900">{fmt(offer.price)}</div>
+                      <span className="text-[10px] text-slate-400">Excl. GST</span>
+                    </div>
+
+                    {offer.sellerUrl ? (
+                      <a
+                        href={offer.sellerUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-4 py-2 rounded-xl bg-north-orange-deep text-white text-xs font-bold flex items-center gap-1 text-decoration-none shadow-xs"
+                      >
+                        <span>Buy from OEM</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     ) : (
-                      <span className="badge bg-success">Direct</span>
+                      <button
+                        type="button"
+                        onClick={addToCart}
+                        className="px-4 py-2 rounded-xl bg-north-orange-deep text-white text-xs font-bold shadow-xs"
+                      >
+                        Procure
+                      </button>
                     )}
                   </div>
                 </div>
-              ))
-            ) : (
-              <div className="p-3 text-secondary small bg-dark-subtle rounded">
-                <i className="bi bi-shield-check text-success me-1" /> Direct OEM Factory Allocation. Certified by Industry Mandi Exchange.
-              </div>
-            )}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-4 rounded-xl bg-slate-50 text-xs text-slate-500 border border-dashed border-slate-200">
+              No secondary vendor offers listed currently. This unit is fulfilled directly by the primary manufacturer.
+            </div>
+          )}
         </div>
 
-        <div className="col-md-6">
-          <div className="reviews-card h-100">
-            <h3 className="h5 mb-3 text-white"><i className="bi bi-chat-square-quote text-primary me-2" /> Verified Buyer Reviews</h3>
-            {reviews.length ? (
-              reviews.map((r) => (
-                <div className="review mb-3 pb-2 border-bottom border-secondary-subtle" key={r._id}>
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <strong className="text-white small">{r.title}</strong>
-                    <span className="text-warning small">★ {r.rating}</span>
-                  </div>
-                  <p className="text-secondary small mb-0">{r.review}</p>
-                </div>
-              ))
-            ) : (
-              <p className="text-secondary small mb-0">No buyer reviews yet. Verified procurement reviews are published after physical delivery confirmation.</p>
-            )}
+        {/* AI Recommendations & Plant Companions */}
+        {recommendations.data?.similar?.length > 0 && (
+          <div className="space-y-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-north-orange-deep">
+                AI SPEC MATCH
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                Comparable Machinery in This Category
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {recommendations.data.similar.map((rec, idx) => (
+                <RecommendationCard
+                  key={rec.product?._id || idx}
+                  product={rec.product}
+                  reason={rec.reason}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-      </div>
-      {!recommendations.loading && recommendations.data && (
-        <section className="recommendations-section" aria-label="Product recommendations">
-          {recommendations.data.similar?.length > 0 && (
-            <>
-              <div className="recommendation-heading">
-                <div>
-                  <span className="eyebrow dark">PRECISION SPEC MATCHING</span>
-                  <h2>Similar products &amp; alternatives</h2>
-                  <p>Compare verified industrial alternatives with comparable technical specifications.</p>
-                </div>
-                <Link to={`/products?category=${encodeURIComponent(product.category || "")}`} className="view-link">
-                  View all in {product.category || "category"} <i className="bi bi-arrow-right" />
-                </Link>
-              </div>
-              <div className="recommendation-grid">
-                {recommendations.data.similar.map(({ product: item, reason }) => (
-                  <RecommendationCard key={item._id} product={item} reason={reason} />
-                ))}
-              </div>
-            </>
-          )}
+        )}
+      </main>
 
-          {recommendations.data.boughtTogether?.length > 0 && (
-            <>
-              <div className="recommendation-heading bought-together-heading">
-                <div>
-                  <span className="eyebrow dark">COMPLETE YOUR INSTALLATION</span>
-                  <h2>Frequently bought together</h2>
-                  <p>{recommendations.data.boughtTogetherBasedOnOrders ? "Based on verified plant procurement and marketplace order patterns." : "Suggested companion machinery and accessories for complete commissioning."}</p>
-                </div>
-              </div>
-              <div className="recommendation-grid">
-                {recommendations.data.boughtTogether.map(({ product: item, reason, fallback }) => (
-                  <RecommendationCard key={item._id} product={item} reason={reason} fallback={fallback} />
-                ))}
-              </div>
-            </>
-          )}
-        </section>
-      )}
-
-      {/* Sticky Bottom Procurement Action Bar */}
+      {/* Floating Bottom Sticky Bar on Scroll */}
       {showStickyBar && (
-        <aside className="sticky-procurement-bar" aria-label="Quick procurement actions">
-          <div className="container d-flex align-items-center justify-content-between gap-3">
-            <div className="d-flex align-items-center gap-3 min-w-0">
+        <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3 shadow-2xl animate-slide-up">
+          <div className="container mx-auto px-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
               <img
-                src={heroImage}
+                src={currentHeroImg}
                 alt={product.name}
-                className="sticky-bar-thumb"
+                className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0"
               />
-              <div className="min-w-0">
-                <span className="sticky-bar-brand font-monospace text-uppercase text-secondary">
-                  {product.brand || "OEM Manufacturer"} · {product.sku || "SPEC-STD"}
-                </span>
-                <div className="sticky-bar-title text-truncate fw-bold">
+              <div className="hidden sm:block">
+                <div className="text-xs font-bold text-slate-900 line-clamp-1 max-w-sm">
                   {product.name}
                 </div>
+                <div className="text-sm font-black text-slate-900">{fmt(displayPrice)}</div>
               </div>
             </div>
 
-            <div className="d-flex align-items-center gap-3 flex-shrink-0">
-              <div className="d-none d-md-flex flex-column text-end">
-                <span className="sticky-bar-price font-monospace fw-bold">
-                  {fmt(displayPrice)}
-                </span>
-                <span className="sticky-bar-gst text-secondary small">
-                  Excl. 18% GST · In Stock
-                </span>
-              </div>
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                className={`btn btn-sm ${isCompared ? "btn-info text-white" : "btn-outline-primary"}`}
                 onClick={handleCompareToggle}
-                title="Toggle Compare"
+                className={`h-10 px-3 sm:px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-colors ${
+                  isCompared
+                    ? "bg-sky-50 text-sky-700 border-sky-300"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                }`}
               >
-                <i className={`bi ${isCompared ? "bi-check2-circle" : "bi-arrow-left-right"} me-1`} />
-                <span>{isCompared ? "In Compare" : "Compare"}</span>
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{isCompared ? "Comparing" : "Compare"}</span>
               </button>
+
               <button
                 type="button"
-                className={`btn btn-sm ${cartAdded ? "btn-success" : "btn-primary"} px-3`}
                 onClick={addToCart}
+                className="h-10 px-5 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all"
               >
-                <i className={`bi ${cartAdded ? "bi-check2-circle" : "bi-cart-plus"} me-1`} />
+                <ShoppingCart className="w-3.5 h-3.5" />
                 <span>{cartAdded ? "Added" : "Add to Cart"}</span>
               </button>
             </div>
           </div>
-        </aside>
+        </div>
       )}
-    </main>
+    </div>
   );
 }
-
 
 export default Product;

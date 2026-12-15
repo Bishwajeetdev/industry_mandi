@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api/api";
@@ -53,7 +54,7 @@ function ApprovalQueues() {
     <section className="dashboard-panel mt-4 approval-queues">
       <div className="approval-queues-header">
         <div className="approval-queues-title">
-          <span className="approval-queues-kicker"><i className="bi bi-shield-check" /> ADMIN WORKSPACE</span>
+          <span className="approval-queues-kicker"><SymbolIcon className="bi bi-shield-check" /> ADMIN WORKSPACE</span>
           <h3 className="mb-0">Approval queues</h3>
           <small className="text-secondary">
             Every public record requires this review.
@@ -72,9 +73,9 @@ function ApprovalQueues() {
       {state.loading ? (
         <div className="approval-queues-loading"><span className="spinner-border spinner-border-sm" /> Loading queue…</div>
       ) : state.error ? (
-        <div className="alert alert-danger approval-queues-alert"><i className="bi bi-exclamation-circle me-2" />{state.error}</div>
+        <div className="alert alert-danger approval-queues-alert"><SymbolIcon className="bi bi-exclamation-circle me-2" />{state.error}</div>
       ) : !state.items.length ? (
-        <div className="approval-queues-empty"><i className="bi bi-check2-circle" /><div><strong>All caught up</strong><span>No pending {kind} are waiting for review.</span></div></div>
+        <div className="approval-queues-empty"><SymbolIcon className="bi bi-check2-circle" /><div><strong>All caught up</strong><span>No pending {kind} are waiting for review.</span></div></div>
       ) : (
         <div className="table-responsive approval-queues-table-wrap">
           <table className="table align-middle approval-queues-table">

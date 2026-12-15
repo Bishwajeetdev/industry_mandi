@@ -9,36 +9,36 @@ import SmoothScrollEffects from "./components/common/SmoothScrollEffects";
 
 // Pages
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Products from "./pages/Products";
-import Product from "./pages/ProductDetail";
-import Compare from "./pages/Compare";
-import PriceFinder from "./pages/PriceFinder";
-import AuthPage from "./pages/AuthPage";
-import CartPage from "./pages/CartPage";
-import Wishlist from "./pages/Wishlist";
+const About = React.lazy(() => import("./pages/About"));
+const Contact = React.lazy(() => import("./pages/Contact"));
+const Products = React.lazy(() => import("./pages/Products"));
+const Product = React.lazy(() => import("./pages/ProductDetail"));
+const Compare = React.lazy(() => import("./pages/Compare"));
+const PriceFinder = React.lazy(() => import("./pages/PriceFinder"));
+const AuthPage = React.lazy(() => import("./pages/AuthPage"));
+const CartPage = React.lazy(() => import("./pages/CartPage"));
+const Wishlist = React.lazy(() => import("./pages/Wishlist"));
 
 // Account Pages
-import Account from "./pages/account/Account";
-import BuyerAccountDashboard from "./pages/account/BuyerAccountDashboard";
+const Account = React.lazy(() => import("./pages/account/Account"));
+const BuyerAccountDashboard = React.lazy(() => import("./pages/account/BuyerAccountDashboard"));
 
 // Admin Pages
-import Dashboard from "./pages/vendor/Dashboard";
-import AdminProductCreate from "./pages/admin/AdminProductCreate";
-import AdminAnalyticsPage from "./pages/admin/AdminAnalyticsPage";
-import AdminAIPage from "./pages/admin/AdminAIPage";
-import AdminNotificationsPage from "./pages/admin/AdminNotificationsPage";
-import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
-import AdminVendorRecords from "./pages/admin/AdminVendorRecords";
-import AdminList from "./pages/admin/AdminList";
+const Dashboard = React.lazy(() => import("./pages/vendor/Dashboard"));
+const AdminProductCreate = React.lazy(() => import("./pages/admin/AdminProductCreate"));
+const AdminAnalyticsPage = React.lazy(() => import("./pages/admin/AdminAnalyticsPage"));
+const AdminAIPage = React.lazy(() => import("./pages/admin/AdminAIPage"));
+const AdminNotificationsPage = React.lazy(() => import("./pages/admin/AdminNotificationsPage"));
+const AdminSettingsPage = React.lazy(() => import("./pages/admin/AdminSettingsPage"));
+const AdminVendorRecords = React.lazy(() => import("./pages/admin/AdminVendorRecords"));
+const AdminList = React.lazy(() => import("./pages/admin/AdminList"));
 
 // Vendor Pages
-import VendorSettingsPage from "./pages/vendor/VendorSettingsPage";
-import ProductSubmission from "./pages/vendor/ProductSubmission";
-import VendorTools from "./pages/vendor/VendorTools";
-import PairExistingProduct from "./pages/vendor/PairExistingProduct";
-import VendorWorkspacePage from "./pages/vendor/VendorWorkspacePage";
+const VendorSettingsPage = React.lazy(() => import("./pages/vendor/VendorSettingsPage"));
+const ProductSubmission = React.lazy(() => import("./pages/vendor/ProductSubmission"));
+const VendorTools = React.lazy(() => import("./pages/vendor/VendorTools"));
+const PairExistingProduct = React.lazy(() => import("./pages/vendor/PairExistingProduct"));
+const VendorWorkspacePage = React.lazy(() => import("./pages/vendor/VendorWorkspacePage"));
 
 export function App() {
   const pageRef = useRef(null);
@@ -50,6 +50,7 @@ export function App() {
         <PublicChrome />
         <div ref={pageRef}>
           <RouteBoundary>
+            <React.Suspense fallback={<div className="nl-pending" role="status">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
@@ -223,6 +224,7 @@ export function App() {
               />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </React.Suspense>
           </RouteBoundary>
         </div>
         <PublicFooter />

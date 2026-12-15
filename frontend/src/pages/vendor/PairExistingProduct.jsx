@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../../api/api";
@@ -122,7 +123,7 @@ function PairExistingProduct() {
       <div className="d-flex justify-content-between align-items-center gap-2 mb-3 flex-wrap">
         <span className="eyebrow dark">VENDOR WORKSPACE</span>
         <Link className="btn btn-outline-primary btn-sm" to="/vendor">
-          <i className="bi bi-speedometer2 me-1" />Dashboard
+          <SymbolIcon className="bi bi-speedometer2 me-1" />Dashboard
         </Link>
       </div>
       <h1>Pair existing product</h1>
@@ -170,7 +171,7 @@ function PairExistingProduct() {
                           .join(" · ")}
                       </small>
                     </span>
-                    <i className="bi bi-check-circle-fill" />
+                    <SymbolIcon className="bi bi-check-circle-fill" />
                   </button>
                 ))}
               </div>

@@ -8,119 +8,559 @@ import { addToCompareQueue } from "../utils/compareStorage";
 import { SUPPORTED_PLATFORMS, detectPlatformClient } from "../utils/catalogData";
 import Loading from "../components/common/Loading";
 import ErrorState from "../components/common/ErrorState";
+import {
+  Search,
+  ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles,
+  SlidersHorizontal,
+  ShoppingCart,
+  Eye,
+  Info,
+  Globe,
+  Tag,
+  ArrowRight,
+  TrendingDown,
+  Layers,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Building2,
+  AlertCircle,
+  Copy,
+  Cpu,
+  HardDrive,
+  Truck,
+  RotateCcw,
+  Scale
+} from "lucide-react";
 
-function PfAvailBadge({ av }) {
-  if (!av || av === "check_live") return <span className="pf-avail-badge check"><i className="bi bi-question-circle" /> Check live</span>;
-  if (av === "In Stock")  return <span className="pf-avail-badge in-stock"><i className="bi bi-circle-fill" style={{fontSize:"0.45rem"}} /> In Stock</span>;
-  if (av === "Limited")   return <span className="pf-avail-badge limited"><i className="bi bi-circle-fill" style={{fontSize:"0.45rem"}} /> Limited</span>;
-  return <span className="pf-avail-badge out"><i className="bi bi-x-circle" /> Out of Stock</span>;
+// Decode HTML entities (both named and numeric decimal/hex, e.g. &#44; -> ,)
+function decodeHtml(html) {
+  if (!html || typeof html !== "string") return html || "";
+  return html
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .trim();
 }
 
+// Clean extracted titles that might be raw URL slugs like "d 01dZs0Um"
+function formatCleanTitle(extracted, url) {
+  let name = decodeHtml(extracted?.name || "").trim();
+  const isSlugToken =
+    !name ||
+    /^d\s+[a-z0-9_-]+$/i.test(name) ||
+    /^[a-z0-9_-]{1,16}$/i.test(name) ||
+    name.startsWith("d ") ||
+    name.toLowerCase().startsWith("dp ");
+
+  if (isSlugToken) {
+    const brand = extracted?.brand || extracted?.specifications?.["Brand"] || "";
+    const model =
+      extracted?.model ||
+      extracted?.specifications?.["Model"] ||
+      extracted?.specifications?.["Operating System"] ||
+      "";
+    const category = extracted?.category || "";
+    const ram = extracted?.specifications?.["RAM Memory Installed Size"] || "";
+    const storage = extracted?.specifications?.["Memory Storage Capacity"] || "";
+
+    if (brand || model) {
+      const parts = [brand, model];
+      if (ram || storage) {
+        parts.push(`(${[ram, storage].filter(Boolean).join(" / ")})`);
+      }
+      if (category && category !== "Other" && category !== brand) {
+        parts.push(`• ${category}`);
+      }
+      return parts.filter(Boolean).join(" ");
+    }
+
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.replace(/^www\./, "");
+      return `Product from ${host}`;
+    } catch {
+      return "External Product Specification";
+    }
+  }
+  return name;
+}
+
+// Partition technical specs from return/policy information
+function partitionSpecifications(specsObj) {
+  const technical = [];
+  const policies = [];
+
+  for (const [rawKey, rawVal] of Object.entries(specsObj || {})) {
+    const key = decodeHtml(rawKey);
+    const val = decodeHtml(String(rawVal));
+    const keyLower = key.toLowerCase();
+
+    const isPolicy =
+      keyLower.includes("return") ||
+      keyLower.includes("replacement") ||
+      keyLower.includes("defective") ||
+      keyLower.includes("damage") ||
+      keyLower.includes("delivery") ||
+      keyLower.includes("missing item") ||
+      keyLower.includes("policy");
+
+    if (isPolicy) {
+      policies.push({ key, val });
+    } else {
+      technical.push({ key, val });
+    }
+  }
+
+  return { technical, policies };
+}
+
+// Filter scraper stop words and noise from keywords
+function filterKeywords(keywords, title) {
+  const stopWords = new Set([
+    "replacement",
+    "period",
+    "days",
+    "from",
+    "delivery",
+    "item",
+    "items",
+    "defective",
+    "wrong",
+    "missing",
+    "physical",
+    "damage",
+    "reason",
+    "with",
+    "for",
+    "the",
+    "and",
+    "type",
+    "jack",
+    "online",
+    "buy",
+    "price",
+    "india",
+    "shop",
+    "http",
+    "https",
+    "www",
+    "com",
+    "dp",
+    "gp",
+    "d"
+  ]);
+
+  const cleanList = [];
+  const seen = new Set();
+
+  for (const kw of keywords || []) {
+    const raw = decodeHtml(String(kw)).trim();
+    const lower = raw.toLowerCase();
+    if (
+      lower.length < 2 ||
+      stopWords.has(lower) ||
+      /^\d+$/.test(lower) ||
+      /^[a-z0-9]{8,15}$/i.test(lower) ||
+      seen.has(lower)
+    ) {
+      continue;
+    }
+    seen.add(lower);
+    cleanList.push(raw);
+  }
+
+  return cleanList;
+}
+
+function PfAvailBadge({ av }) {
+  if (!av || av === "check_live") {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+        <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+        <span>Check Live</span>
+      </span>
+    );
+  }
+  if (av === "In Stock" || av === "available" || av === "in_stock") {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+        <span>In Stock</span>
+      </span>
+    );
+  }
+  if (av === "Limited" || av === "limited") {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+        <span>Limited</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+      <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+      <span>Out of Stock</span>
+    </span>
+  );
+}
+
+// Exact Matched Card
 function PfMatchedCard({ product, pastedPrice }) {
   const primary = (product.images || []).find((x) => x.isPrimary) || (product.images || [])[0];
   const image = typeof primary === "string" ? primary : primary?.url;
-  const fallback = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80";
+  const fallback =
+    "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80";
   const specs = { ...(product.specifications || {}), ...(product.technicalSpecifications || {}) };
   const specEntries = Object.entries(specs).slice(0, 6);
+
+  const mandiPrice = product.price != null ? Number(product.price) : null;
+  const extPrice = pastedPrice != null && pastedPrice > 0 ? Number(pastedPrice) : null;
+  const savings = extPrice && mandiPrice && extPrice > mandiPrice ? extPrice - mandiPrice : null;
+
   return (
-    <div className="pf-matched-card">
-      <img src={image || fallback} alt={product.name} className="pf-matched-img"
-        onError={(e) => { e.currentTarget.src = fallback; }} />
-      <div className="pf-matched-body">
-        <span className="pf-match-badge"><i className="bi bi-patch-check-fill" /> Catalog match found</span>
-        <h2>{product.name}</h2>
-        <div className="pf-meta">
-          {product.brand && <span><strong>{product.brand}</strong> · Brand</span>}
-          {product.model && <span><strong>{product.model}</strong> · Model</span>}
-          {product.sku && <span><strong>{product.sku}</strong> · SKU</span>}
-          {product.category && <span><strong>{product.category}</strong> · Category</span>}
-          {product.rating > 0 && <span><i className="bi bi-star-fill text-warning" /> <strong>{product.rating.toFixed(1)}</strong></span>}
-        </div>
-        <div className="pf-match-prices" aria-label="Price comparison">
-          <div className="pf-match-price our-price">
-            <span><i className="bi bi-shop-window" /> Industry Mandi price</span>
-            <strong>{product.price != null ? `₹${Number(product.price).toLocaleString("en-IN")}` : "Not available"}</strong>
-          </div>
-          <div className="pf-match-price pasted-price">
-            <span><i className="bi bi-link-45deg" /> Pasted website price</span>
-            <strong>{pastedPrice != null && pastedPrice > 0 ? `₹${Number(pastedPrice).toLocaleString("en-IN")}` : "Not available"}</strong>
-          </div>
-        </div>
-        {specEntries.length > 0 && (
-          <div className="product-spec-chips mb-2">
-            {specEntries.map(([k, v]) => (
-              <span className="spec-chip" key={k}>{k}: {String(v)}</span>
-            ))}
-          </div>
+    <div className="bg-white rounded-2xl border-2 border-emerald-500/80 shadow-md p-5 sm:p-6 mb-6 relative overflow-hidden">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <span>Industry Mandi catalog match</span>
+        </span>
+        {savings && (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-north-orange-deep/10 text-north-orange-deep border border-north-orange-deep/20">
+            <TrendingDown className="w-3.5 h-3.5" /> Listed price difference {fmt(savings)}
+          </span>
         )}
-        <div className="d-flex gap-2 flex-wrap">
-          <Link to={`/product/${product.slug || product._id}`} className="pf-action-btn primary">
-            <i className="bi bi-eye" /> View on Industry Mandi
-          </Link>
-          <button
-            className="pf-action-btn"
-            onClick={() => {
-              const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-              if (!cart.find((x) => String(x._id) === String(product._id))) {
-                localStorage.setItem("cart", JSON.stringify([...cart, { ...product, quantity: 1 }]));
-                window.dispatchEvent(new Event("cart-updated"));
-              }
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-4 items-center">
+        <div className="md:col-span-4 aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+          <img
+            src={image || fallback}
+            alt={product.name}
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              e.currentTarget.src = fallback;
             }}
-          >
-            <i className="bi bi-cart-plus" /> Add to Cart
-          </button>
+          />
+        </div>
+
+        <div className="md:col-span-8 flex flex-col justify-between">
+          <div>
+            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+              {product.brand || "Industrial OEM"} • SKU: {product.sku || "IM-CATALOG"}
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3">
+              {product.name}
+            </h2>
+
+            {/* Price Comparison Grid */}
+            <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 mb-4">
+              <div>
+                <span className="text-[11px] font-semibold text-slate-500 block">
+                  Industry Mandi listed price
+                </span>
+                <strong className="text-lg sm:text-xl font-black text-emerald-600">
+                  {mandiPrice ? fmt(mandiPrice) : "Price on Request"}
+                </strong>
+                <span className="text-[10px] text-slate-400 block mt-0.5">Excl. GST • Tax Invoice</span>
+              </div>
+              <div className="border-l border-slate-200 pl-3">
+                <span className="text-[11px] font-semibold text-slate-500 block">
+                  Pasted External Price
+                </span>
+                <strong className="text-base sm:text-lg font-bold text-slate-500">
+                  {extPrice ? fmt(extPrice) : "Not Disclosed"}
+                </strong>
+                <span className="text-[10px] text-slate-400 block mt-0.5">Third-party site</span>
+              </div>
+            </div>
+
+            {/* Spec chips */}
+            {specEntries.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {specEntries.map(([k, v]) => (
+                  <span
+                    key={k}
+                    className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-700 border border-slate-200"
+                  >
+                    <span className="text-slate-500 mr-1">{k}:</span>
+                    <span className="font-semibold text-slate-900">{decodeHtml(String(v))}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to={`/product/${product.slug || product._id}`}
+              className="px-4 py-2 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white font-bold text-xs shadow-xs flex items-center gap-1.5 text-decoration-none"
+            >
+              <Eye className="w-4 h-4" />
+              <span>View Product Specifications</span>
+            </Link>
+            <button
+              type="button"
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs flex items-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+                if (!cart.find((x) => String(x._id) === String(product._id))) {
+                  localStorage.setItem("cart", JSON.stringify([...cart, { ...product, quantity: 1 }]));
+                  notifyCartChanged();
+                }
+              }}
+            >
+              <ShoppingCart className="w-4 h-4" />
+              <span>Add to Cart</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
+// Redesigned Submitted Product Details Card
 function PfSubmittedProductDetails({ data, url }) {
   const extracted = data?.extracted || {};
-  const specs = Object.entries(extracted.specifications || {}).slice(0, 8);
+  const [showAllSpecs, setShowAllSpecs] = useState(false);
+  const [showAllKeywords, setShowAllKeywords] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const cleanTitle = formatCleanTitle(extracted, url);
   const submittedUrl = data?.submittedUrl || url;
+
+  // Split specifications into technical hardware and warranty/return policies
+  const { technical, policies } = partitionSpecifications(extracted.specifications);
+
+  // Clean, high-value keywords without scraper noise
+  const cleanKeywords = filterKeywords(extracted.keywords, cleanTitle);
+
+  const domain = (() => {
+    try {
+      return new URL(submittedUrl).hostname.replace(/^www\./, "");
+    } catch {
+      return "External Source";
+    }
+  })();
+
+  const platformMatch = detectPlatformClient(submittedUrl);
+
+  const handleCopy = () => {
+    try {
+      navigator.clipboard.writeText(submittedUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback
+    }
+  };
+
+  const visibleSpecs = showAllSpecs ? technical : technical.slice(0, 6);
+  const visibleKeywords = showAllKeywords ? cleanKeywords : cleanKeywords.slice(0, 8);
+
   return (
-    <div className="dashboard-panel mb-4">
-      <div className="d-flex justify-content-between align-items-start gap-3 flex-wrap">
-        <div>
-          <span className="eyebrow dark">SUBMITTED PRODUCT LINK</span>
-          <h3 className="mb-1">{extracted.name || "Product details from submitted URL"}</h3>
-          <p className="small text-secondary mb-2">{extracted.brand || extracted.model || extracted.category || "Details inferred from the submitted link"}</p>
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-6">
+      {/* Top Header Ribbon */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+            Link Analyzed by Industry Mandi
+          </span>
+          {platformMatch && (
+            <span
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white ml-1"
+              style={{ backgroundColor: "var(--charcoal)" }}
+            >
+              <span aria-hidden="true" className="w-2 h-2" style={{backgroundColor:platformMatch.color}}/>
+              {platformMatch.name}
+            </span>
+          )}
         </div>
-        <a className="btn btn-outline-primary btn-sm" href={submittedUrl} target="_blank" rel="noreferrer">
-          <i className="bi bi-box-arrow-up-right me-1" /> Open pasted link
-        </a>
+
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            title="Copy URL"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-emerald-700 font-bold">Copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5 text-slate-500" />
+                <span>Copy Link</span>
+              </>
+            )}
+          </button>
+          <a
+            href={submittedUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors text-decoration-none shadow-2xs"
+          >
+            <span>Visit Source</span>
+            <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+          </a>
+        </div>
       </div>
-      <div className="small text-break text-secondary mb-3">{submittedUrl}</div>
-      <div className="row g-2 small">
+
+      {/* Main Identified Title & Metadata */}
+      <div className="mt-4 mb-5">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          {extracted.brand && (
+            <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-900 text-white">
+              {extracted.brand}
+            </span>
+          )}
+          {extracted.category && extracted.category !== "Other" && (
+            <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+              {extracted.category}
+            </span>
+          )}
+          <span className="text-xs font-mono text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
+            Domain: {domain}
+          </span>
+        </div>
+
+        <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-snug tracking-tight">
+          {cleanTitle}
+        </h2>
+        <div className="text-[11px] font-mono text-slate-500 truncate max-w-xl mt-1">
+          {submittedUrl}
+        </div>
+      </div>
+
+      {/* Recognized Attributes 4-Tile Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
         {[
-          ["Domain", (() => { try { return new URL(submittedUrl).hostname; } catch { return "—"; } })()],
-          ["Brand", extracted.brand],
-          ["Model", extracted.model],
-          ["SKU", extracted.sku],
-          ["GTIN", extracted.gtin],
-          ["Category", extracted.category],
-          ["Variant", extracted.variant],
-          ["Capacity", extracted.capacity],
-        ].filter(([, value]) => value).map(([label, value]) => (
-          <div className="col-sm-6 col-lg-3" key={label}>
-            <div className="border rounded p-2 h-100"><strong>{label}</strong><div className="text-secondary text-break">{value}</div></div>
+          ["Platform Domain", domain],
+          ["Brand / OEM", extracted.brand || technical.find((s) => s.key === "Brand")?.val || "—"],
+          [
+            "Operating System / Type",
+            extracted.model || technical.find((s) => s.key === "Operating System")?.val || "—"
+          ],
+          [
+            "Memory / Configuration",
+            [
+              technical.find((s) => s.key.includes("RAM"))?.val,
+              technical.find((s) => s.key.includes("Storage"))?.val
+            ]
+              .filter(Boolean)
+              .join(" / ") || "Standard Spec"
+          ]
+        ].map(([label, val]) => (
+          <div key={label} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              {label}
+            </span>
+            <div className="text-xs font-bold text-slate-900 truncate">{val}</div>
           </div>
         ))}
       </div>
-      {extracted.keywords?.length > 0 && (
-        <div className="mt-3">
-          <strong className="small">Detected keywords</strong>
-          <div className="product-spec-chips mt-1">
-            {extracted.keywords.slice(0, 20).map((keyword) => <span className="spec-chip" key={keyword}>{keyword}</span>)}
+
+      {/* Structured Technical Specifications Sheet (Replaces grey pill wall) */}
+      {technical.length > 0 && (
+        <div className="mt-5 pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-north-orange-deep" />
+              <span>Extracted Technical Specifications ({technical.length})</span>
+            </h3>
+            {technical.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setShowAllSpecs(!showAllSpecs)}
+                className="text-xs font-semibold text-north-orange-deep hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                <span>{showAllSpecs ? "Show Less" : `View All (${technical.length})`}</span>
+                {showAllSpecs ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </button>
+            )}
+          </div>
+
+          <div className="rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100 shadow-2xs">
+            {visibleSpecs.map((spec, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-1 sm:grid-cols-12 p-3 text-xs gap-1 sm:gap-4 bg-white even:bg-slate-50/60"
+              >
+                <div className="sm:col-span-4 font-semibold text-slate-600 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />
+                  <span>{spec.key}</span>
+                </div>
+                <div className="sm:col-span-8 font-medium text-slate-900 break-words">
+                  {spec.val}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
-      {specs.length > 0 && (
-        <div className="mt-3">
-          <strong className="small">Extracted specifications</strong>
-          <div className="product-spec-chips mt-1">
-            {specs.map(([key, value]) => <span className="spec-chip" key={key}>{key}: {String(value)}</span>)}
+
+      {/* Fulfillment, Return & Warranty Terms (Clean Trust Ribbon) */}
+      {policies.length > 0 && (
+        <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span className="text-xs font-bold text-slate-800">
+              Platform Delivery &amp; Return Terms:
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs text-slate-600">
+            {policies.map((p, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white border border-slate-200 font-medium"
+              >
+                <span className="text-slate-500">{p.key}:</span>
+                <span className="text-slate-900 font-semibold">{p.val}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Filtered Component Keywords (Subtle Micro-Chips) */}
+      {cleanKeywords.length > 0 && (
+        <div className="mt-4 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Recognized Hardware Tags
+            </span>
+            {cleanKeywords.length > 8 && (
+              <button
+                type="button"
+                onClick={() => setShowAllKeywords(!showAllKeywords)}
+                className="text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+              >
+                {showAllKeywords ? "Show fewer" : `+${cleanKeywords.length - 8} more`}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {visibleKeywords.map((kw, idx) => (
+              <span
+                key={idx}
+                className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/70"
+              >
+                {kw}
+              </span>
+            ))}
           </div>
         </div>
       )}
@@ -136,7 +576,8 @@ function PriceFinder() {
   const [state, setState] = useState({ loading: false, error: "", data: null });
   const [requestState, setRequestState] = useState({ saving: false, message: "", error: "" });
 
-  // Detect platform as user types
+  const matchingCatalogRef = useRef(null);
+
   useEffect(() => {
     setDetectedPlatform(url.trim() ? detectPlatformClient(url) : null);
   }, [url]);
@@ -149,7 +590,11 @@ function PriceFinder() {
       const r = await api.post("/price-finder", { url: url.trim() });
       setState({ loading: false, error: "", data: r.data.data });
     } catch (err) {
-      setState({ loading: false, error: err.response?.data?.message || err.message || "Failed to look up product.", data: null });
+      setState({
+        loading: false,
+        error: err.response?.data?.message || err.message || "Failed to look up product link.",
+        data: null
+      });
     }
   };
 
@@ -157,199 +602,354 @@ function PriceFinder() {
     if (!state.data?.extracted) return;
     setRequestState({ saving: true, message: "", error: "" });
     try {
-      const response = await api.post("/price-finder/requests", { url: url.trim(), extracted: state.data.extracted });
-      setRequestState({ saving: false, message: response.data.message || "Product request submitted.", error: "" });
+      const response = await api.post("/price-finder/requests", {
+        url: url.trim(),
+        extracted: state.data.extracted
+      });
+      setRequestState({
+        saving: false,
+        message: response.data.message || "Product procurement request submitted to our vendor desk.",
+        error: ""
+      });
     } catch (err) {
-      setRequestState({ saving: false, message: "", error: err.response?.data?.message || "Could not submit the request." });
+      setRequestState({
+        saving: false,
+        message: "",
+        error: err.response?.data?.message || "Could not submit the request."
+      });
     }
   };
 
-  const hasExternal = state.data?.offers?.some((o) => o.fetch_required);
-  const internalOffers = state.data?.offers?.filter((o) => !o.fetch_required) || [];
-  const externalOffers = state.data?.offers?.filter((o) => o.fetch_required) || [];
-  const bestPrice = internalOffers.find((o) => o.price)?.price;
-
-  const fmtPrice = (p) => p != null ? `₹${Number(p).toLocaleString("en-IN")}` : "—";
-  const fmtDate = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  const hasExternal = state.data?.offers?.some(o => o.source === "external");
+  const bestPrice = state.data?.offers?.[0]?.total;
+  const fmtPrice = (p) => (p != null ? `₹${Number(p).toLocaleString("en-IN")}` : "—");
 
   return (
-    <main className="pf-page">
-      <div className="container">
-        {/* Hero / Input */}
-        <section className="pf-hero">
-          <span className="eyebrow dark">PRICE INTELLIGENCE</span>
-          <h1>Paste a Product Link · Find Best Price</h1>
-          <p>
-            Paste any industrial product URL from Amazon, Flipkart, IndiaMART, Moglix, and more.
-            We extract product details, check for an exact catalog product, then suggest relevant alternatives.
+    <div className="finder-page bg-north-bg text-slate-800 antialiased min-h-screen pb-36">
+      {/* Hero Section */}
+      <section className="market-intro finder-intro bg-north-charcoal">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-north-orange-deep/10 text-north-orange-deep border border-north-orange-deep/30 mb-4">
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Industrial product search</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-3">
+            Paste a product link to compare prices
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+            Compare industrial products across Industry Mandi and available Google Shopping India listings.
           </p>
 
-          <form onSubmit={search}>
-            <div className="pf-input-wrap">
+          {/* Search Form */}
+          <form onSubmit={search} className="nl-finder max-w-2xl mx-auto relative group">
+            <div className="relative flex items-center">
               {detectedPlatform && (
-                <div className="pf-detect-pill" style={{ color: detectedPlatform.color }}>
-                  <span className="pip" style={{ background: detectedPlatform.color }} />
-                  <img src={detectedPlatform.logo} alt={detectedPlatform.name} className="pf-detect-logo" />
+                <div className="absolute left-3.5 flex items-center gap-1.5 z-10 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold shadow-xs">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full"
+                    style={{ backgroundColor: detectedPlatform.color }}
+                  />
+                  <span className="text-white text-[11px]">{detectedPlatform.name}</span>
                 </div>
               )}
               <input
+                aria-label="Product URL"
                 type="url"
-                placeholder="Paste product URL here — e.g. https://www.amazon.in/dp/B09XYZ..."
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
+                placeholder="Paste URL here: https://www.amazon.in/dp/... or https://amzn.in/..."
+                className={`w-full h-12 sm:h-14 rounded-2xl border text-sm focus:outline-none focus:border-north-orange-deep focus:ring-2 focus:ring-north-orange-deep/20 transition-all ${
+                  detectedPlatform ? "pl-36 pr-32" : "pl-4 pr-32"
+                }`}
                 required
               />
-              <button type="submit" disabled={state.loading}>
-                {state.loading ? <><i className="bi bi-arrow-repeat spin me-1" />Matching…</> : <><i className="bi bi-search me-1" />Find Best Price</>}
+              <button
+                type="submit"
+                disabled={state.loading}
+                className="absolute right-2 h-9 sm:h-10 px-4 sm:px-5 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+              >
+                {state.loading ? (
+                  <>
+                    <span className="w-3.5 h-3.5 im-spinner animate-spin" />
+                    <span>Analyzing...</span>
+                  </>
+                ) : (
+                  <>
+                    <Search className="w-4 h-4" />
+                    <span>Benchmark</span>
+                  </>
+                )}
               </button>
             </div>
           </form>
 
-          <div className="pf-supported">
-            <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", alignSelf: "center" }}>Supported:</span>
-            {SUPPORTED_PLATFORMS.map((p) => (
-              <span
-                key={p.id}
-                className={`pf-platform-chip ${detectedPlatform?.id === p.id ? "active" : ""}`}
-                style={detectedPlatform?.id === p.id ? { color: p.color } : {}}
-                title={p.name}
-              >
-                <img src={p.logo} alt={p.name} className={`pf-platform-logo ${p.id}`} />
-              </span>
-            ))}
+          {/* Supported Platforms Chips */}
+          <div className="finder-platforms flex flex-wrap items-center justify-center gap-2 mt-6">
+            <span className="text-[11px] font-semibold text-slate-400 mr-1">Supported Platforms:</span>
+            {SUPPORTED_PLATFORMS.map((p) => {
+              const isActive = detectedPlatform?.id === p.id;
+              return (
+                <span
+                  key={p.id}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                    isActive
+                      ? "bg-slate-800 border-north-orange-deep text-white shadow-xs"
+                      : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white"
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: p.color }} />
+                  <span>{p.name}</span>
+                </span>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Error */}
+      {/* Main Content Workspace */}
+      <main className="container mx-auto px-4 py-8 max-w-4xl">
+        {/* Error Notification */}
         {state.error && (
-          <div className="alert alert-danger d-flex align-items-center gap-2">
-            <i className="bi bi-exclamation-circle" />
-            {state.error}
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2 mb-6">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+            <span>{state.error}</span>
           </div>
         )}
 
-        {/* Loading skeleton */}
+        {/* Loading State */}
         {state.loading && (
-          <div className="pf-skeleton">
-            {[1, 2, 3, 4].map((i) => <div className="pf-skeleton-row" key={i} />)}
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4 shadow-xs">
+            <Loading label="Checking the product page, catalog and marketplace listings…" />
           </div>
         )}
 
-        {/* Results */}
+        {/* Results Presentation */}
         {state.data && !state.loading && (
-          <div className="pf-results">
+          <div className="space-y-6">
+            {/* Extracted Details Card (Screenshot 1 overhaul) */}
+            <PfSubmittedProductDetails data={state.data} url={state.data.submittedUrl} />
+            {[state.data.extractionWarning, state.data.catalogWarning, state.data.marketplaceWarning].filter(Boolean).map(message => (
+              <p key={message} role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{message}</p>
+            ))}
 
-            <PfSubmittedProductDetails data={state.data} url={url} />
+            {/* Extraction Failure Case */}
             {state.data.extractionStatus === "failed" ? (
-              <div className="pf-no-match">
-                <i className="bi bi-cloud-slash" />
-                <h3>Unable to retrieve product information</h3>
-                <p>{state.data.extractionError?.message || "Unable to retrieve product information from this URL."}</p>
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-xs">
+                <AlertCircle className="w-8 h-8 text-amber-500 mx-auto mb-2" />
+                <h3 className="text-base font-bold text-slate-900">
+                  Unable to parse product details from this link
+                </h3>
+                <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                  {state.data.extractionError?.message ||
+                    "This URL may be protected by anti-bot checks or lacks schema markup. You can submit it to our procurement team for manual quotation."}
+                </p>
               </div>
             ) : state.data.matched ? (
-              <PfMatchedCard product={state.data.matched} pastedPrice={state.data.extracted?.price} />
+              /* Exact Match Card */
+              <PfMatchedCard product={state.data.matched} pastedPrice={state.data.extractionSource === "catalog_direct" ? null : state.data.extracted?.price} />
             ) : state.data.similar?.length > 0 ? (
-              <div className="dashboard-panel mb-4 p-3 border rounded" style={{ background: "rgba(37, 99, 235, 0.08)", borderColor: "rgba(37, 99, 235, 0.25)" }}>
-                <div className="d-flex align-items-center gap-2 mb-1">
-                  <i className="bi bi-search text-primary" style={{ fontSize: "1.2rem" }} />
-                  <h3 className="mb-0 fs-5">Matching Catalog Products Found ({state.data.similar.length})</h3>
+              /* Modern Catalog Match Banner (Replaces clunky blue alert box from Screenshot 2) */
+              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-sky-50 border border-emerald-200/90 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm sm:text-base font-black text-slate-900">
+                        {state.data.similar.length} Similar catalog products
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                        Compare specs
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      These products may differ in model or specifications.
+                    </p>
+                  </div>
                 </div>
-                <p className="small text-secondary mb-0">
-                  We found products in our catalog related to keywords from your submitted link. Click any product below to compare prices and view full details.
-                </p>
-                {state.data.extractionWarning && <p className="small text-warning mt-2 mb-0">{state.data.extractionWarning}</p>}
+                <button
+                  type="button"
+                  onClick={() => {
+                    matchingCatalogRef.current?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs shrink-0 cursor-pointer flex items-center gap-1.5 self-stretch sm:self-auto justify-center"
+                >
+                  <span>View Alternatives</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             ) : (
-              <div className="pf-no-match">
-                <i className="bi bi-search" />
-                <h3>No matching products found in our catalog</h3>
-                <p>The product details were extracted, but no matching catalog items or related keywords were found.</p>
-                {state.data.extractionWarning && <p className="small text-warning mb-3">{state.data.extractionWarning}</p>}
-                {requestState.message ? <div className="alert alert-success mb-0">{requestState.message}</div> : <>
-                  {requestState.error && <div className="alert alert-danger">{requestState.error}</div>}
-                  <button type="button" className="btn btn-primary mt-2" disabled={requestState.saving} onClick={requestProduct}>
-                    {requestState.saving ? "Submitting…" : <><i className="bi bi-plus-circle me-2" />Request This Product</>}
+              /* No Catalog Match Banner */
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-xs">
+                <Search className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                <h3 className="text-base font-bold text-slate-900">
+                  No matching Industry Mandi product found
+                </h3>
+                <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto mb-4">
+                  You can request a quote for this product.
+                </p>
+                {requestState.message ? (
+                  <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold max-w-md mx-auto">
+                    {requestState.message}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={requestProduct}
+                    disabled={requestState.saving}
+                    className="px-5 py-2.5 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold shadow-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Request Custom OEM Quote for this Item</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                </>}
+                )}
               </div>
             )}
 
-            {/* External disclaimer */}
-            {hasExternal && (
-              <div className="pf-disclaimer">
-                <i className="bi bi-info-circle-fill" />
-                <div>
-                  <strong>External platform prices</strong> — Live pricing from third-party platforms requires official API credentials (Amazon PA-API, Flipkart Affiliate API, etc.).
-                  External rows link directly to the product page so you can verify the current price. Industry Mandi does not scrape or violate any platform's Terms of Service.
-                </div>
-              </div>
-            )}
-
-            {/* Price table */}
+            {/* Price Comparison Section (Replaces the peach box & squished table from Screenshot 2) */}
             {state.data.offers?.length > 0 && (
-              <div className="pf-table-wrap">
-                <div className="pf-table-header">
-                  <h3><i className="bi bi-table me-2" />Price Comparison Table</h3>
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2 bg-slate-50/70">
+                  <div className="flex items-center gap-2">
+                    <SlidersHorizontal className="w-4 h-4 text-north-orange-deep" />
+                    <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+                      Price comparison
+                    </h3>
+                  </div>
                   {bestPrice && (
-                    <span className="pf-best-badge">
-                      <i className="bi bi-lightning-fill" /> Best price: {fmtPrice(bestPrice)}
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <span>Lowest with known fees: {fmtPrice(bestPrice)} · {state.data.offers[0].platform}</span>
                     </span>
                   )}
                 </div>
-                <div style={{ overflowX: "auto" }}>
-                  <table className="pf-table">
-                    <thead>
+
+                {/* Mobile View: Stacked Cards (< 768px) - Eliminates cramped table columns */}
+                <div className="block md:hidden divide-y divide-slate-100">
+                  {state.data.offers.map((offer, idx) => (
+                    <div key={idx} className="p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full"
+                            style={{ backgroundColor: offer.platform_color || "#ff4d26" }}
+                          />
+                          <span className="text-sm font-bold text-slate-900">{offer.platform}</span>
+                          {offer.source === "internal" && (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                              Direct OEM
+                            </span>
+                          )}
+                        </div>
+                        <PfAvailBadge av={offer.availability} />
+                      </div>
+
+                      <div className="flex items-baseline justify-between bg-slate-50/60 p-3 rounded-xl border border-slate-100">
+                        <div>
+                          <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                            Fulfillment Tier
+                          </span>
+                          <span className="text-xs font-semibold text-slate-800">{offer.seller}</span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                            Rate
+                          </span>
+                          {offer.fetch_required ? (
+                            <span className="text-xs font-semibold text-slate-500">Visit Site for Live Rate</span>
+                          ) : (
+                            <span className="text-lg font-black text-emerald-600">
+                              {fmtPrice(offer.price)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                          <Truck className="w-3.5 h-3.5 text-slate-400" />
+                          <span>{offer.shipping == null ? "Shipping unknown" : offer.shipping === 0 ? "Free Shipping" : fmtPrice(offer.shipping) + " shipping"}</span>
+                        </span>
+                        <a
+                          href={
+                            offer.url.startsWith("http")
+                              ? offer.url
+                              : `${window.location.origin}${offer.url}`
+                          }
+                          target={offer.source === "external" ? "_blank" : "_self"}
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold text-decoration-none shadow-xs flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>{offer.source === "internal" ? "Procure Direct" : "View on Site"}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop View: Full Data Table (>= 768px) */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-100">
                       <tr>
-                        <th>Platform</th>
-                        <th>Seller</th>
-                        <th>Price</th>
-                        <th>MRP</th>
-                        <th>Discount</th>
-                        <th>Availability</th>
-                        <th>Shipping</th>
-                        <th>Last Updated</th>
-                        <th>Action</th>
+                        <th className="py-3.5 px-4">Platform</th>
+                        <th className="py-3.5 px-4">Seller Tier</th>
+                        <th className="py-3.5 px-4">Verified Rate</th>
+                        <th className="py-3.5 px-4">Availability</th>
+                        <th className="py-3.5 px-4">Freight</th>
+                        <th className="py-3.5 px-4 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="divide-y divide-slate-100">
                       {state.data.offers.map((offer, idx) => (
-                        <tr key={idx} className={idx === 0 && !offer.fetch_required ? "pf-best-row" : ""}>
-                          <td>
-                            <div className="pf-platform-cell">
-                              <span className="pf-platform-dot" style={{ background: offer.platform_color }} />
+                        <tr
+                          key={idx}
+                          className={idx === 0 && offer.total != null ? "bg-emerald-50/40" : "hover:bg-slate-50/60"}
+                        >
+                          <td className="py-3.5 px-4 font-bold text-slate-900">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className="w-2.5 h-2.5 rounded-full"
+                                style={{ backgroundColor: offer.platform_color || "#ff4d26" }}
+                              />
                               <span>{offer.platform}</span>
-                              {idx === 0 && !offer.fetch_required && (
-                                <span className="pf-best-badge" style={{ marginLeft: 4 }}><i className="bi bi-lightning-fill" /> Best</span>
-                              )}
                             </div>
                           </td>
-                          <td>{offer.seller}</td>
-                          <td>
+                          <td className="py-3.5 px-4 text-slate-600">{offer.seller}</td>
+                          <td className="py-3.5 px-4">
                             {offer.fetch_required ? (
-                              <span className="pf-fetch-required">Visit site →</span>
+                              <span className="text-slate-400 font-medium">Visit site →</span>
                             ) : (
-                              <span className="pf-price-cell">{fmtPrice(offer.price)}</span>
+                              <span className="font-black text-slate-900 text-sm">
+                                {fmtPrice(offer.price)}
+                              </span>
                             )}
                           </td>
-                          <td><span className="pf-mrp-cell">{fmtPrice(offer.mrp)}</span></td>
-                          <td>
-                            {offer.discount > 0 && (
-                              <span className="pf-discount-cell">−{offer.discount}%</span>
+                          <td className="py-3.5 px-4">
+                            <PfAvailBadge av={offer.availability} />
+                          </td>
+                          <td className="py-3.5 px-4 text-slate-500">
+                            {offer.shipping === 0 ? (
+                              <span className="text-emerald-600 font-semibold">Free</span>
+                            ) : (
+                              offer.shipping == null ? "Unknown" : fmtPrice(offer.shipping)
                             )}
                           </td>
-                          <td><PfAvailBadge av={offer.availability} /></td>
-                          <td style={{ fontSize: "0.82rem" }}>
-                            {offer.fetch_required ? "—" : offer.shipping === 0 ? <span style={{ color: "#22c55e" }}>Free</span> : fmtPrice(offer.shipping)}
-                          </td>
-                          <td><span className="pf-timestamp">{fmtDate(offer.last_updated)}</span></td>
-                          <td>
+                          <td className="py-3.5 px-4 text-right">
                             <a
-                              href={offer.url.startsWith("http") ? offer.url : `${window.location.origin}${offer.url}`}
+                              href={
+                                offer.url.startsWith("http")
+                                  ? offer.url
+                                  : `${window.location.origin}${offer.url}`
+                              }
                               target={offer.source === "external" ? "_blank" : "_self"}
                               rel="noopener noreferrer"
-                              className={`pf-action-btn ${!offer.fetch_required && idx === 0 ? "primary" : ""}`}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-north-orange-deep hover:bg-north-charcoal text-white font-bold text-xs text-decoration-none shadow-2xs transition-colors"
                             >
-                              {offer.source === "internal" ? <><i className="bi bi-bag-check" /> Buy</> : <><i className="bi bi-box-arrow-up-right" /> View</>}
+                              <span>{offer.source === "internal" ? "Procure" : "View"}</span>
+                              <ExternalLink className="w-3 h-3" />
                             </a>
                           </td>
                         </tr>
@@ -357,140 +957,149 @@ function PriceFinder() {
                     </tbody>
                   </table>
                 </div>
+
+                {/* Subtle Disclaimer Footnote (Replaces the intrusive peach box) */}
+                {hasExternal && (
+                  <div className="p-3.5 bg-slate-50/80 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-2">
+                    <Info className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>
+                      Ranking includes known shipping only. Check the model, availability and final price with the seller.
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Similar products */}
+            {/* Direct OEM Alternatives in Our Catalog (Screenshot 2 bottom overhaul) */}
             {state.data.similar?.length > 0 && (
-              <div>
-                <div className="d-flex align-items-center justify-content-between mb-3">
-                  <div>
-                    <span className="eyebrow dark d-block">{state.data.matched ? "RELATED PRODUCTS" : "MATCHING PRODUCTS"}</span>
-                    <h3 className="mt-1 mb-0">
-                      {state.data.matched
-                        ? (state.data.extracted?.category ? `More ${state.data.extracted.category} products` : "More matching products")
-                        : "Products matching your link keywords"}
-                    </h3>
-                  </div>
+              <div ref={matchingCatalogRef} className="space-y-4 pt-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-north-orange-deep">
+                    Industry Mandi catalog
+                  </span>
+                  <h3 className="text-lg sm:text-2xl font-black text-slate-900 mt-0.5 tracking-tight">
+                    Similar products
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Compare the model and specifications before ordering.
+                  </p>
                 </div>
-                <div className="pf-similar-grid">
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {state.data.similar.map((p) => {
                     const img = (p.images || [])[0];
                     const imgUrl = typeof img === "string" ? img : img?.url;
-                    const fallback = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80";
+                    const fallback =
+                      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80";
+
                     return (
-                      <Link
+                      <div
                         key={p._id}
-                        to={`/product/${p.slug || p._id}`}
-                        className="text-decoration-none"
-                        onClick={() => setUrl("")}>
-                        <div style={{
-                          background: "var(--glass-bg)",
-                          border: "1px solid var(--glass-border)",
-                          borderRadius: 12,
-                          overflow: "hidden",
-                          transition: "border-color 0.2s, transform 0.15s",
-                          cursor: "pointer",
-                        }}
-                          onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--glass-border)"; e.currentTarget.style.transform = "none"; }}
-                        >
-                          <div style={{ height: 140, overflow: "hidden", background: "#111" }}>
+                        className="bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-lg transition-all p-4 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-3 relative">
                             <img
                               src={imgUrl || fallback}
                               alt={p.name}
-                              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                              onError={(e) => { e.currentTarget.src = fallback; }}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                e.currentTarget.src = fallback;
+                              }}
                             />
+                            {p.confidence && (
+                              <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white shadow-xs">
+                                {p.confidence}% Match
+                              </span>
+                            )}
                           </div>
-                          <div style={{ padding: "12px" }}>
-                            <div className="product-brand-tag mb-1"><span>{p.brand}</span><span className="verified-dot">✓</span></div>
-                            <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "var(--text-main)", marginBottom: 4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{p.name}</div>
-                            <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{p.category}</div>
-                            <div style={{ fontSize: "0.72rem", color: "var(--primary)", marginTop: 4, fontWeight: 600 }}>{p.confidence}% relevance</div>
-                            {p.price > 0 && <div style={{ fontWeight: 800, color: "#22c55e", marginTop: 6 }}>{fmtPrice(p.price)}</div>}
+                          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                            {p.brand || "Industrial OEM"}
+                          </div>
+                          <Link
+                            to={`/product/${p.slug || p._id}`}
+                            className="text-sm font-bold text-slate-900 hover:text-north-orange-deep transition-colors line-clamp-2 mt-0.5 mb-2 text-decoration-none"
+                          >
+                            {p.name}
+                          </Link>
+                        </div>
+
+                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                          <div>
+                            <div className="text-base font-black text-slate-900">
+                              {p.price > 0 ? fmt(p.price) : "Price on Request"}
+                            </div>
+                            <span className="text-[10px] text-slate-400">Catalog price</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
                             <button
                               type="button"
-                              className="btn btn-sm btn-primary mt-2 w-100"
-                              style={{ fontSize: "0.76rem", padding: "4px 8px" }}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                setState((prev) => ({
-                                  ...prev,
-                                  data: {
-                                    ...prev.data,
-                                    matched: p,
-                                    matchType: "similar",
-                                    offers: prev.data.offers?.length ? prev.data.offers : [
-                                      {
-                                        platform: "Industry Mandi",
-                                        platform_color: "#3b82f6",
-                                        seller: "Direct OEM Partner",
-                                        price: p.price,
-                                        mrp: p.price ? Math.round(p.price * 1.15) : null,
-                                        discount: 13,
-                                        availability: "in_stock",
-                                        shipping: 0,
-                                        last_updated: new Date(),
-                                        url: `/product/${p.slug || p._id}`,
-                                        source: "internal",
-                                        fetch_required: false,
-                                      }
-                                    ]
-                                  }
-                                }));
-                              }}
+                              onClick={() => addToCompareQueue(p)}
+                              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-north-orange-deep hover:bg-slate-50 transition-colors cursor-pointer"
+                              title="Compare"
                             >
-                              <i className="bi bi-check2-circle me-1" /> View Best Price Table
+                              <Scale className="w-4 h-4" />
                             </button>
+                            <Link
+                              to={`/product/${p.slug || p._id}`}
+                              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-decoration-none shadow-2xs"
+                            >
+                              Details
+                            </Link>
                           </div>
                         </div>
-                      </Link>
+                      </div>
                     );
                   })}
                 </div>
               </div>
             )}
-
-            {/* No offers */}
-            {state.data.matched && state.data.offers?.length === 0 && (
-              <div className="pf-no-match">
-                <i className="bi bi-tag" />
-                <h3>No active offers yet</h3>
-                <p>This product is in our catalog but has no approved vendor offers at the moment. Check back soon or browse similar products.</p>
-              </div>
-            )}
           </div>
         )}
 
-        {/* Intro info — before any search */}
+        {/* Pre-Search Feature Cards */}
         {!state.data && !state.loading && !state.error && (
-          <div className="row g-4 mt-2">
+          <div className="finder-tips">
             {[
-              { icon: "bi-link-45deg", title: "Paste any product link", body: "Works with Amazon India, Flipkart, IndiaMART, TradeIndia, IndustryBuying, Moglix and more." },
-              { icon: "bi-search", title: "We match it instantly", body: "Our engine identifies the product by model number, SKU, brand and specifications against our catalog." },
-              { icon: "bi-table", title: "Unified price table", body: "See prices from all our approved vendors and external sources sorted from lowest to highest." },
-              { icon: "bi-shield-check", title: "No scraping · Always compliant", body: "We use official affiliate APIs and product feeds only. External links open in the source platform." },
-            ].map((card) => (
-              <div className="col-md-3 col-sm-6" key={card.title}>
-                <div style={{
-                  background: "var(--glass-bg)",
-                  border: "1px solid var(--glass-border)",
-                  borderRadius: 14,
-                  padding: "24px",
-                  height: "100%",
-                }}>
-                  <i className={`bi ${card.icon} fs-2 text-primary d-block mb-3`} />
-                  <h4 style={{ fontSize: "0.95rem", fontWeight: 700 }}>{card.title}</h4>
-                  <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: 0 }}>{card.body}</p>
+              {
+                icon: Globe,
+                title: "Paste a product link",
+                body: "Use a public product page with a model number or a descriptive URL."
+              },
+              {
+                icon: Search,
+                title: "Instant Spec Extraction",
+                body: "Engine parses model, horsepower, voltage, and dimensions against our master catalog."
+              },
+              {
+                icon: SlidersHorizontal,
+                title: "Unified Price Benchmarking",
+                body: "Compare listed prices and known shipping costs."
+              },
+              {
+                icon: ShieldCheck,
+                title: "Check availability",
+                body: "Open a listing to confirm the current stock and price."
+              }
+            ].map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={idx}
+                  className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-col items-start"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-slate-50 text-north-orange-deep border border-slate-100 flex items-center justify-center mb-3">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-bold text-slate-900 mb-1">{card.title}</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">{card.body}</p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 

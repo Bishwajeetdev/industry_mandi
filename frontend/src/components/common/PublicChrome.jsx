@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React from "react";
 import { useLocation } from "react-router-dom";
 import Header from "./Header";
@@ -21,7 +22,7 @@ function PublicChrome() {
       <Header />
       <CartDrawer />
       <CompareQueue />
-      <a className="whatsapp-float" href="https://wa.me/917903553221" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><i className="bi bi-whatsapp" /></a>
+      <a className="whatsapp-float" href="https://wa.me/917903553221" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><SymbolIcon className="bi bi-whatsapp" /></a>
     </>
   );
 }

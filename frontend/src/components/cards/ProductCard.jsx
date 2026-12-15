@@ -5,6 +5,19 @@ import { useAuth } from "../../context/AuthContext";
 import { fmt, getDisplayPrice } from "../../utils/helpers";
 import { notifyCartChanged, notifyWishlistChanged } from "../../utils/events";
 import { addToCompareQueue } from "../../utils/compareStorage";
+import {
+  Heart,
+  ShoppingCart,
+  SlidersHorizontal,
+  Check,
+  CheckCircle2,
+  Trash2,
+  ArrowUpRight,
+  Sparkles,
+  ShieldCheck,
+  ImageOff,
+  Star
+} from "lucide-react";
 
 function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
   const { user } = useAuth();
@@ -70,7 +83,10 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
   }, [product._id, chosen]);
 
   const saveWishlist = async (e) => {
-    if (e) e.preventDefault();
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     if (onRemove) {
       onRemove(product._id);
       return;
@@ -101,7 +117,10 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
   };
 
   const addToCart = (e) => {
-    if (e) e.preventDefault();
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
     const existing = cart.find((item) => String(item._id) === String(product._id));
     localStorage.setItem(
@@ -118,16 +137,22 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
     );
     notifyCartChanged();
     setCartAdded(true);
+    setTimeout(() => setCartAdded(false), 2000);
   };
 
   const handleCompare = (e) => {
-    if (e) e.preventDefault();
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     if (onToggle) {
       onToggle(product);
     } else {
       const next = addToCompareQueue(product);
       if (next && next.some((p) => String(p._id) === String(product._id))) {
         setIsComparing(true);
+      } else {
+        setIsComparing(false);
       }
     }
   };
@@ -136,127 +161,187 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
     (product.images || []).find((x) => x.isPrimary) ||
     (product.images || [])[0],
     image = typeof primary === "string" ? primary : primary?.url || product.image;
-  const fallbackImage = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
+  const [unavailableImage, setUnavailableImage] = useState(null);
+  const displayPrice = getDisplayPrice(product);
+  const isOEM = product.badge === "OEM VERIFIED" || product.isVerified;
 
   return (
     <article
-      className={`product-card${onRemove ? " wishlist-product-card" : ""}`}
       onClick={() => navigate(`/product/${product.slug || product._id}`)}
-      style={{ cursor: "pointer" }}
+      className="group relative flex flex-col bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
     >
-      <div className="product-art">
-        <img
-          src={image || fallbackImage}
-          alt={product.name}
-          className="w-100 h-100 object-fit-cover"
-          loading="lazy"
-          onError={(e) => { e.currentTarget.src = fallbackImage; }}
-        />
-        {product.badge === "OEM VERIFIED" || product.isVerified ? (
-          <span className="oem-verified-badge">
-            <i className="bi bi-patch-check-fill" /> OEM Verified
-          </span>
+      {/* Visual Image Container */}
+      <div className="relative aspect-[4/3] w-full bg-slate-100/70 overflow-hidden flex items-center justify-center">
+        {image && image !== unavailableImage ? (
+          <img
+            src={image}
+            alt={product.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+            loading="lazy"
+            onError={() => setUnavailableImage(image)}
+          />
         ) : (
-          <span className={`sale-pill ${product.badge === "IN STOCK" ? "new" : ""}`}>
-            {product.badge || product.category || "Machinery"}
+          <span className="product-photo-fallback">
+            <ImageOff size={26} aria-hidden="true"/>
+            Image unavailable
           </span>
         )}
+
+        {/* Verification / Stock Badge */}
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+          {isOEM ? (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950 shadow-md">
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-950" />
+              <span>OEM Verified</span>
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 backdrop-blur-xs text-white shadow-xs">
+              <span>{product.badge || product.category || "Machinery"}</span>
+            </span>
+          )}
+        </div>
+
+        {/* Wishlist Heart Action */}
         <button
-          className={`icon-action ${isWishlisted ? "active" : ""}`}
-          aria-label={`Save ${product.name}`}
-          onClick={(e) => { e.stopPropagation(); saveWishlist(e); }}
-          title={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
+          type="button"
+          onClick={saveWishlist}
+          aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
+          className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all z-10 shadow-sm ${
+            isWishlisted
+              ? "bg-rose-50 text-rose-600 border border-rose-200"
+              : "bg-white/90 text-slate-500 hover:text-rose-600 hover:bg-white"
+          }`}
         >
-          <i className={`bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}`} />
+          <Heart
+            className={`w-4 h-4 transition-transform ${
+              isWishlisted ? "fill-rose-600 scale-110" : ""
+            }`}
+          />
         </button>
+
+        {/* Rating Overlay */}
+        <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-xs text-white text-[11px] font-medium flex items-center gap-1 shadow-xs">
+          <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+          <span>{product.rating || "4.8"}</span>
+        </div>
       </div>
-      <div className="p-3">
-        <div className="product-brand-tag">
-          <span>{product.brand || "Industrial OEM"}</span>
-          <span className="verified-dot">✓</span>
-        </div>
-        <Link to={`/product/${product.slug || product._id}`} className="text-decoration-none">
-          <h3>{product.name}</h3>
-        </Link>
-        {product.specifications && Object.keys(product.specifications).length > 0 && (
-          <div className="product-spec-chips">
-            {Object.entries(product.specifications).slice(0, 3).map(([k, v]) => (
-              <span className="spec-chip" key={k}>{k}: {String(v)}</span>
-            ))}
-          </div>
-        )}
-        <div className="price-row">
-          <strong>{fmt(getDisplayPrice(product))}</strong>
-          {product.oldPrice && <del>{fmt(product.oldPrice)}</del>}
-        </div>
-        <div className="product-meta-row">
-          <small className="text-secondary">SKU: {product.sku || (product._id ? `IM-${product._id.slice(-5).toUpperCase()}` : "IM-001")}</small>
-          <span className="rating text-warning small">
-            <i className="bi bi-star-fill" /> {product.rating || "4.8"}
+
+      {/* Card Content */}
+      <div className="p-4 sm:p-5 flex flex-col flex-1">
+        {/* Brand & SKU Header */}
+        <div className="flex items-center justify-between gap-2 mb-1.5 text-xs">
+          <span className="font-semibold text-slate-600 truncate">
+            {product.brand || "Industrial OEM"}
+          </span>
+          <span className="text-[11px] font-mono text-slate-400 shrink-0">
+            {product.sku || (product._id ? `IM-${product._id.slice(-5).toUpperCase()}` : "IM-001")}
           </span>
         </div>
-        <div className="product-actions mt-2">
-          <div className="product-btn-row">
-            <button
-              className={`btn btn-sm flex-fill ${isComparing ? "btn-primary" : "btn-outline-primary"}`}
-              onClick={(e) => { e.stopPropagation(); handleCompare(e); }}
-              title="Compare product specifications"
-            >
-              <i className="bi bi-arrow-left-right me-1" />
-              <span className="product-action-label">
-                <span className="product-action-label-full">{isComparing ? "Comparing" : "Compare"}</span>
-                <span className="product-action-label-compact">{isComparing ? "Selected" : "Compare"}</span>
-              </span>
-            </button>
-            <button
-              className={`btn btn-sm btn-primary flex-fill ${cartAdded ? "btn-success" : ""}`}
-              onClick={(e) => { e.stopPropagation(); addToCart(e); }}
-              title="Add product to procurement cart"
-            >
-              <i className={`bi ${cartAdded ? "bi-check2" : "bi-cart-plus"} me-1`} />
-              <span className="product-action-label">
-                <span className="product-action-label-full">{cartAdded ? "Added" : "Add to cart"}</span>
-                <span className="product-action-label-compact">{cartAdded ? "Added" : "Cart"}</span>
-              </span>
-            </button>
-          </div>
-          <div className="product-action-footer">
-            {onRemove ? (
-              <button
-                type="button"
-                className="btn-wishlist-inline text-danger"
-                onClick={(e) => { e.stopPropagation(); onRemove(product._id); }}
-                title="Remove from shortlist"
-              >
-                <i className="bi bi-heartbreak me-1" />
-                <span>Remove</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                className={`btn-wishlist-inline ${isWishlisted ? "active" : ""}`}
-                onClick={(e) => { e.stopPropagation(); saveWishlist(e); }}
-                title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-              >
-                <i className={`bi ${isWishlisted ? "bi-heart-fill text-danger" : "bi-heart"} me-1`} />
-                <span className="product-action-label">
-                  <span className="product-action-label-full">{isWishlisted ? "Wishlisted" : "Wishlist"}</span>
-                  <span className="product-action-label-compact">{isWishlisted ? "Saved" : "Save"}</span>
+
+        {/* Product Name */}
+        <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug line-clamp-2 mb-2 group-hover:text-north-orange-deep transition-colors">
+          {product.name}
+        </h3>
+
+        {/* Technical Specification Chips */}
+        {product.specifications && Object.keys(product.specifications).length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {Object.entries(product.specifications)
+              .slice(0, 3)
+              .map(([key, value]) => (
+                <span
+                  key={key}
+                  className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 text-slate-700 border border-slate-200/60"
+                >
+                  <span className="text-slate-500 mr-1">{key}:</span>
+                  <span className="font-medium text-slate-900">{String(value)}</span>
                 </span>
-              </button>
-            )}
-            <Link
-              className="product-details-link"
-              to={`/product/${product.slug || product._id}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="product-action-label">
-                <span className="product-action-label-full">View Details</span>
-                <span className="product-action-label-compact">Details</span>
-              </span>
-              <i className="bi bi-arrow-up-right ms-1" />
-            </Link>
+              ))}
           </div>
+        )}
+
+        {/* Price & Commercial Terms */}
+        <div className="mt-auto pt-3 border-t border-slate-100 flex items-baseline justify-between gap-2">
+          <div>
+            <div className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+              {fmt(displayPrice)}
+            </div>
+            {product.oldPrice && (
+              <del className="text-xs text-slate-400 font-normal">
+                {fmt(product.oldPrice)}
+              </del>
+            )}
+          </div>
+          <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+            Excl. Taxes
+          </span>
+        </div>
+
+        {/* Action Button Row */}
+        <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleCompare}
+            className={`h-9 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border ${
+              isComparing
+                ? "bg-sky-50 text-sky-700 border-sky-300 shadow-xs"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+            }`}
+            title="Add to SpecMatrix Comparison"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>{isComparing ? "Comparing" : "Compare"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={addToCart}
+            className={`h-9 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs ${
+              cartAdded
+                ? "bg-emerald-600 text-white"
+                : "bg-north-orange-deep hover:bg-north-charcoal text-white"
+            }`}
+            title="Add equipment to procurement cart"
+          >
+            {cartAdded ? (
+              <>
+                <Check className="w-3.5 h-3.5 stroke-[3]" />
+                <span>Added</span>
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="w-3.5 h-3.5" />
+                <span>Procure</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Detail Link / Remove trigger */}
+        <div className="mt-2.5 flex items-center justify-between text-xs pt-1">
+          {onRemove ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove(product._id);
+              }}
+              className="text-rose-600 hover:text-rose-700 font-medium flex items-center gap-1"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Remove from list</span>
+            </button>
+          ) : (
+            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+              Direct OEM Warranty
+            </span>
+          )}
+
+          <span className="text-north-orange-deep group-hover:translate-x-0.5 transition-transform font-semibold text-xs flex items-center gap-0.5">
+            Details
+            <ArrowUpRight className="w-3 h-3" />
+          </span>
         </div>
       </div>
     </article>

@@ -1,3 +1,4 @@
+import SymbolIcon from "../../marketplace/Symbol";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../../api/api";
@@ -192,13 +193,13 @@ function AdminProductCreate() {
                 />
                 {specPairs.length > 1 && (
                   <button type="button" className="btn btn-outline-danger btn-sm px-2" onClick={() => removePair(setSpecPairs, idx)} title="Remove">
-                    <i className="bi bi-trash" />
+                    <SymbolIcon className="bi bi-trash" />
                   </button>
                 )}
               </div>
             ))}
             <button type="button" className="btn btn-outline-secondary btn-sm mb-3" onClick={() => addPair(setSpecPairs)}>
-              <i className="bi bi-plus-lg me-1" />Add specification
+              <SymbolIcon className="bi bi-plus-lg me-1" />Add specification
             </button>
 
             {/* Technical spec key-value pairs */}
@@ -219,13 +220,13 @@ function AdminProductCreate() {
                 />
                 {techPairs.length > 1 && (
                   <button type="button" className="btn btn-outline-danger btn-sm px-2" onClick={() => removePair(setTechPairs, idx)} title="Remove">
-                    <i className="bi bi-trash" />
+                    <SymbolIcon className="bi bi-trash" />
                   </button>
                 )}
               </div>
             ))}
             <button type="button" className="btn btn-outline-secondary btn-sm mb-3" onClick={() => addPair(setTechPairs)}>
-              <i className="bi bi-plus-lg me-1" />Add technical spec
+              <SymbolIcon className="bi bi-plus-lg me-1" />Add technical spec
             </button>
 
             {/* OEM manual */}
@@ -290,7 +291,7 @@ function AdminProductCreate() {
                   </span>
                   <span className="d-flex flex-column align-items-end gap-1">
                     <b className="text-success">{p.price ? fmt(p.price) : p.category}</b>
-                    {p.images?.length > 0 && <small className="text-secondary"><i className="bi bi-image me-1" />{p.images.length} img</small>}
+                    {p.images?.length > 0 && <small className="text-secondary"><SymbolIcon className="bi bi-image me-1" />{p.images.length} img</small>}
                   </span>
                 </div>
               ))
@@ -300,10 +301,10 @@ function AdminProductCreate() {
             <h3 className="mb-2">Quick actions</h3>
             <div className="d-flex flex-column gap-2">
               <Link to="/admin/products" className="btn btn-outline-primary btn-sm">
-                <i className="bi bi-box-seam me-2" />View all products
+                <SymbolIcon className="bi bi-box-seam me-2" />View all products
               </Link>
               <Link to="/admin/products?status=pending" className="btn btn-outline-warning btn-sm">
-                <i className="bi bi-inbox me-2" />Review pending approvals
+                <SymbolIcon className="bi bi-inbox me-2" />Review pending approvals
               </Link>
             </div>
           </div>
