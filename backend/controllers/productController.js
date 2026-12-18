@@ -179,11 +179,12 @@ export async function list(req, res) {
     }
   }
 
+  const vendors = await User.distinct("_id", { role: "vendor", status: "approved" });
   if (minPrice || maxPrice) {
     const price = {};
     if (minPrice) price.$gte = Number(minPrice);
     if (maxPrice) price.$lte = Number(maxPrice);
-    const ids = await VendorOffer.find({ status: "approved", stock: "available", price }).distinct("product");
+    const ids = await VendorOffer.find({ vendor: { $in: vendors }, status: "approved", stock: { $ne: "out_of_stock" }, price }).distinct("product");
     filter.$and = [{ $or: [{ price }, { _id: { $in: ids } }] }];
   }
 
@@ -193,16 +194,21 @@ export async function list(req, res) {
     .limit(limit);
 
   const facetFilter = { status: { $in: publicStatuses } };
-  const [categories, brands] = await Promise.all([
+  const [categories, brands, offers] = await Promise.all([
     Product.distinct("category", facetFilter),
     Product.distinct("brand", facetFilter),
+    VendorOffer.find({ product: { $in: items.map(p => p._id) }, vendor: { $in: vendors }, status: "approved", stock: { $ne: "out_of_stock" } })
+      .select("product price").sort({ price: 1 }).lean(),
   ]);
 
   res.json({
     success: true,
     message: "Products retrieved successfully",
     data: {
-      items,
+      items: items.map(product => {
+        const offer = offers.find(o => o.product.equals(product._id));
+        return offer ? { ...product.toObject(), price: offer.price, hasVendorOffer: true } : product;
+      }),
       page: pageNum,
       total: await Product.countDocuments(filter),
       filters: {

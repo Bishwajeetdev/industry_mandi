@@ -1,9 +1,10 @@
+import { addCartItem } from "../utils/cart";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/api";
 import { useAuth } from "../context/AuthContext";
 import { fmt, getDisplayPrice } from "../utils/helpers";
-import { notifyCartChanged, notifyWishlistChanged } from "../utils/events";
+import { notifyWishlistChanged } from "../utils/events";
 import { addToCompareQueue, removeFromCompareQueue } from "../utils/compareStorage";
 import { INDUSTRIAL_CATALOG } from "../utils/catalogData";
 import RecommendationCard from "../components/cards/RecommendationCard";
@@ -33,6 +34,7 @@ import {
 } from "lucide-react";
 
 function Product() {
+  const navigate = useNavigate();
   const { slug } = useParams();
   const { user } = useAuth();
   const [state, setState] = useState({ loading: true, data: null, error: "" });
@@ -233,23 +235,14 @@ function Product() {
     setTimeout(() => setWishMessage(""), 2500);
   };
 
+  const soldOut = product.stock === 0 && !bestOffer;
   const addToCart = () => {
     if (!product) return;
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    const existing = cart.find((item) => String(item._id) === String(product._id));
-    localStorage.setItem(
-      "cart",
-      JSON.stringify(
-        existing
-          ? cart.map((item) =>
-              String(item._id) === String(product._id)
-                ? { ...item, quantity: (item.quantity || 1) + 1 }
-                : item
-            )
-          : [...cart, { ...product, price: getDisplayPrice(product), quantity: 1 }]
-      )
-    );
-    notifyCartChanged();
+    if (soldOut) return;
+    if (!addCartItem(product, displayPrice, Boolean(bestOffer))) {
+      navigate("/cart");
+      return;
+    }
     setCartAdded(true);
     setTimeout(() => setCartAdded(false), 2500);
   };
@@ -309,7 +302,7 @@ function Product() {
                 <div className="absolute top-3 right-3">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span>{product.stock > 0 ? "In stock" : "Check availability"}</span>
+                    <span>{soldOut ? "Out of stock" : bestOffer ? "Vendor available" : product.stock > 0 ? product.stock + " in stock" : "Check availability"}</span>
                   </span>
                 </div>
               </div>
@@ -423,14 +416,14 @@ function Product() {
                 {/* Procure / Add to Cart */}
                 <button
                   type="button"
-                  onClick={addToCart}
+                  onClick={addToCart} disabled={soldOut}
                   className={`h-12 px-6 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 ${
                     cartAdded
                       ? "bg-emerald-600 text-white"
                       : "bg-north-orange-deep hover:bg-north-charcoal text-white hover:shadow-md"
                   }`}
                 >
-                  {cartAdded ? (
+                  {soldOut ? "Out of stock" : cartAdded ? (
                     <>
                       <Check className="w-4 h-4 stroke-[3]" />
                       <span>Added to Procurement Cart</span>
@@ -642,7 +635,7 @@ function Product() {
                     ) : (
                       <button
                         type="button"
-                        onClick={addToCart}
+                        onClick={addToCart} disabled={soldOut}
                         className="px-4 py-2 rounded-xl bg-north-orange-deep text-white text-xs font-bold shadow-xs"
                       >
                         Procure
@@ -717,11 +710,11 @@ function Product() {
 
               <button
                 type="button"
-                onClick={addToCart}
+                onClick={addToCart} disabled={soldOut}
                 className="h-10 px-5 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
-                <span>{cartAdded ? "Added" : "Add to Cart"}</span>
+                <span>{soldOut ? "Out of stock" : cartAdded ? "Added" : "Add to Cart"}</span>
               </button>
             </div>
           </div>

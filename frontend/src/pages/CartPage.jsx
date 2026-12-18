@@ -142,6 +142,7 @@ function CartPage() {
       setShowAuthModal(true);
       return;
     }
+    if (checkingOut || !items.length) return;
     setCheckingOut(true);
     setOrderPlaced(false);
     try {
@@ -149,10 +150,11 @@ function CartPage() {
         product: item._id || item.product,
         slug: item.slug || item._id,
         sku: item.sku,
-        name: item.name,
+        expectedPrice: item.price,
         quantity: Math.max(1, parseInt(item.quantity, 10) || 1),
       }));
       const response = await api.post("/orders", { items: payload, addressId: selectedAddressId });
+      if (!response.data?.data?.orders?.length) throw new Error("Order confirmation unavailable. Check your orders before retrying.");
       const numbers = (response.data?.data?.orders || []).map((order) => order.orderNumber).join(", ");
       localStorage.removeItem("cart");
       setItems([]);
@@ -168,6 +170,7 @@ function CartPage() {
       setOrderPlaced(false);
       setMessage(e.response?.data?.message || e.message || "Unable to submit procurement order.");
     } finally {
+      window.scrollTo({ top: 0, behavior: "instant" });
       setCheckingOut(false);
     }
   };
@@ -332,6 +335,7 @@ function CartPage() {
                               onClick={() => updateQuantity(item._id, (item.quantity || 1) + 1)}
                               className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-colors"
                               aria-label="Increase quantity"
+                              disabled={checkingOut || (Number.isInteger(item.stock) && !item.hasVendorOffer && item.quantity >= item.stock)}
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -593,6 +597,7 @@ function CartPage() {
 
                 <button
                   type="button"
+                  id="submit-order"
                   onClick={checkout}
                   disabled={checkingOut || addressLoading || (user?.role === "buyer" && !selectedAddressId)}
                   className="w-full h-12 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
@@ -604,7 +609,7 @@ function CartPage() {
                     </>
                   ) : (
                     <>
-                      <span>Submit Official Purchase Order</span>
+                      <span>Place order</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -696,7 +701,7 @@ function CartPage() {
                 disabled={authLoading}
                 className="w-full h-11 rounded-xl bg-north-orange-deep hover:bg-north-charcoal text-white text-xs font-bold transition-all shadow-xs"
               >
-                {authLoading ? "Authenticating..." : "Sign In & Confirm Order"}
+                {authLoading ? "Authenticating..." : "Sign in to continue"}
               </button>
 
               <div className="text-center text-xs text-slate-500 pt-1">

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { fmt, getDisplayPrice } from "../../utils/helpers";
 import { ShoppingCart, X, ArrowRight, CheckCircle2, Box } from "lucide-react";
 
 function CartDrawer() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
 
@@ -16,13 +17,14 @@ function CartDrawer() {
     );
 
   useEffect(() => {
+    setOpen(false);
     const handleCartChange = () => {
       loadCart();
-      setOpen(true);
+      setOpen(pathname !== "/cart");
     };
     window.addEventListener("cart-updated", handleCartChange);
     return () => window.removeEventListener("cart-updated", handleCartChange);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {

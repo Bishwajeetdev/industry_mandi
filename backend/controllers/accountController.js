@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import Order from "../models/Order.js";
+import { cancelWithInventory } from "../services/orderInventory.js";
 import { uploadVendorAsset } from "../services/cloudinaryService.js";
 
 // ── Safe fields exposed to the public ─────────────────────────────────────────
@@ -207,9 +208,9 @@ export async function cancelOrder(req, res) {
     return res.status(404).json({ success: false, message: "Order not found" });
   if (["Shipped", "Out for Delivery", "Delivered", "Cancelled"].includes(order.status))
     return res.status(409).json({ success: false, message: "This order cannot be cancelled" });
-  order.status = "Cancelled";
-  await order.save();
-  res.json({ success: true, message: "Order cancelled", data: order });
+  const cancelled = await cancelWithInventory({ ...filter, status: order.status });
+  if (!cancelled) return res.status(409).json({ success: false, message: "Order status changed. Refresh and retry." });
+  res.json({ success: true, message: "Order cancelled", data: cancelled });
 }
 
 export async function updateOrder(req, res) {

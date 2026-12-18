@@ -7,6 +7,7 @@ import RankingConfiguration from "../models/RankingConfiguration.js";
 import AuditLog from "../models/AuditLog.js";
 import Notification from "../models/Notification.js";
 import Order from "../models/Order.js";
+import { cancelWithInventory } from "../services/orderInventory.js";
 import mongoose from "mongoose";
 import crypto from "crypto";
 import { destroyProductImages } from "../services/cloudinaryService.js";
@@ -485,11 +486,13 @@ export async function updateResource(req, res) {
   );
   if (!Object.keys(changes).length)
     return res.status(422).json({ success: false, message: "No editable fields supplied" });
-  const record = await Model.findOneAndUpdate(
-    { _id: req.params.id, ...filter },
-    { $set: changes },
-    { new: true, runValidators: true },
-  );
+  const lookup = { _id: req.params.id, ...filter };
+  if (Model === Order && changes.status && changes.status !== "Cancelled") {
+    lookup.status = { $ne: "Cancelled" };
+  }
+  const record = Model === Order && changes.status === "Cancelled"
+    ? await cancelWithInventory(lookup, changes)
+    : await Model.findOneAndUpdate(lookup, { $set: changes }, { new: true, runValidators: true });
   if (!record)
     return res.status(404).json({ success: false, message: "Record not found" });
   await AuditLog.create({ user: req.user._id, action: `${Model.modelName}_edited`, entityId: record._id, ip: req.ip });

@@ -1,9 +1,10 @@
+import { addCartItem } from "../../utils/cart";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
 import { fmt, getDisplayPrice } from "../../utils/helpers";
-import { notifyCartChanged, notifyWishlistChanged } from "../../utils/events";
+import { notifyWishlistChanged } from "../../utils/events";
 import { addToCompareQueue } from "../../utils/compareStorage";
 import {
   Heart,
@@ -116,26 +117,17 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
     setIsWishlisted(!isAlready);
   };
 
+  const soldOut = product.stock === 0 && !product.hasVendorOffer;
   const addToCart = (e) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    const existing = cart.find((item) => String(item._id) === String(product._id));
-    localStorage.setItem(
-      "cart",
-      JSON.stringify(
-        existing
-          ? cart.map((item) =>
-              String(item._id) === String(product._id)
-                ? { ...item, quantity: (item.quantity || 1) + 1 }
-                : item
-            )
-          : [...cart, { ...product, price: getDisplayPrice(product), quantity: 1 }]
-      )
-    );
-    notifyCartChanged();
+    if (soldOut) return;
+    if (!addCartItem(product, displayPrice, product.hasVendorOffer)) {
+      navigate("/cart");
+      return;
+    }
     setCartAdded(true);
     setTimeout(() => setCartAdded(false), 2000);
   };
@@ -296,7 +288,7 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
 
           <button
             type="button"
-            onClick={addToCart}
+            onClick={addToCart} disabled={soldOut}
             className={`h-9 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs ${
               cartAdded
                 ? "bg-emerald-600 text-white"
@@ -304,7 +296,7 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
             }`}
             title="Add equipment to procurement cart"
           >
-            {cartAdded ? (
+            {soldOut ? "Out of stock" : cartAdded ? (
               <>
                 <Check className="w-3.5 h-3.5 stroke-[3]" />
                 <span>Added</span>
@@ -312,7 +304,7 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
             ) : (
               <>
                 <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Procure</span>
+                <span>Add to cart</span>
               </>
             )}
           </button>

@@ -129,9 +129,10 @@ export async function addAddress(req, res) {
   if (makeDefault) list.forEach((item) => { item.isDefault = false; });
   list.push({ ...address, isDefault: makeDefault });
   if (list.length > 10) return res.status(422).json({ success: false, message: 'Maximum 10 addresses allowed' });
-  profile.addresses = list;
-  req.user.profile = profile; await req.user.save();
-  res.status(201).json({ success: true, data: profile.addresses });
+  req.user.profile.addresses = list;
+  await req.user.save();
+  // Return the cast subdocuments so checkout can select the generated address ID.
+  res.status(201).json({ success: true, data: req.user.profile.addresses });
 }
 
 export async function updateAddress(req, res) {
