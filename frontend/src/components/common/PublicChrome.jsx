@@ -4,18 +4,11 @@ import { useLocation } from "react-router-dom";
 import Header from "./Header";
 import CartDrawer from "./CartDrawer";
 import CompareQueue from "./CompareQueue";
+import { isDashboardRoute } from "../../utils/dashboardRoutes";
 
 function PublicChrome() {
-  const location = useLocation();
-  const dashboardRoute = [
-    "/admin",
-    "/vendor",
-    "/account",
-    "/buyer/account",
-    "/dashboard/buyer",
-  ].some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
-
-  if (dashboardRoute) return null;
+  const { pathname } = useLocation();
+  if (isDashboardRoute(pathname)) return null;
 
   return (
     <>

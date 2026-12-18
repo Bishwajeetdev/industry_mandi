@@ -1,26 +1,555 @@
 [
   {
-    "_id": "6b259aeadeb633ee010b3eb4",
-    "name": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor",
-    "slug": "mxvolt-mo-a-th-ge-433062",
-    "brand": "MXVOLT",
-    "model": "3 HP 4P Foot",
-    "sku": "MO.A..TH.GE.433062",
+    "_id": "6b259ff5e646d71bbce97301",
+    "name": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F",
+    "slug": "silver-mot-thr-37462790",
+    "brand": "Silver",
+    "model": "IM2CI0.502P3B3F",
+    "sku": "MOT.THR.37462790",
     "category": "Motors",
-    "description": "General-purpose four-pole motor for base-mounted machinery. The cast iron housing provides a rigid mounting surface for shaft alignment.",
+    "description": "Foot-mounted IE2 motor with a cast iron housing and a 71 frame. The 2-pole winding distinguishes this model from other Silver motors with the same output.",
     "specifications": {
-      "Power": "3 HP",
+      "Power": "0.5 HP",
+      "Poles": "2",
+      "Frame": "71",
       "Phase": "Three",
-      "Poles": "4",
       "Mounting": "Foot",
-      "Housing": "Cast iron",
-      "Winding": "Copper"
+      "Efficiency": "IE2"
     },
-    "price": 9505,
+    "price": 5095,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/mxvolt-3hp-4p-b3.webp",
-        "alt": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-thr-37462790.webp",
+        "alt": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730f",
+    "name": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316",
+    "slug": "goldmedal-ele-min-67617196",
+    "brand": "Goldmedal",
+    "model": "04316",
+    "sku": "ELE.MIN.67617196",
+    "category": "MCBs",
+    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04316 carries a 32 A current rating.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "Single Pole + Neutral",
+      "Series": "Atlantic",
+      "Curve": "C",
+      "Breaking capacity": "10 kA"
+    },
+    "price": 538,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-67617196.webp",
+        "alt": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730e",
+    "name": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311",
+    "slug": "goldmedal-ele-min-47617141",
+    "brand": "Goldmedal",
+    "model": "04311",
+    "sku": "ELE.MIN.47617141",
+    "category": "MCBs",
+    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04311 carries a 6 A current rating.",
+    "specifications": {
+      "Current": "6 A",
+      "Poles": "Single Pole + Neutral",
+      "Series": "Atlantic",
+      "Curve": "C",
+      "Breaking capacity": "10 kA"
+    },
+    "price": 538,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-47617141.webp",
+        "alt": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730d",
+    "name": "Goldmedal Allessio 16 A Single Pole MCB – 02303",
+    "slug": "goldmedal-ele-min-23276805",
+    "brand": "Goldmedal",
+    "model": "02303",
+    "sku": "ELE.MIN.23276805",
+    "category": "MCBs",
+    "description": "This single-pole Allessio breaker occupies one module. The 16 A variant is marked with product code 02303.",
+    "specifications": {
+      "Current": "16 A",
+      "Poles": "Single Pole",
+      "Series": "Allessio",
+      "Width": "1 module"
+    },
+    "price": 399,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-23276805.webp",
+        "alt": "Goldmedal Allessio 16 A Single Pole MCB – 02303"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730c",
+    "name": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR",
+    "slug": "goldmedal-ele-min-53276814",
+    "brand": "Goldmedal",
+    "model": "02304GR",
+    "sku": "ELE.MIN.53276814",
+    "category": "MCBs",
+    "description": "This single-pole Allessio breaker occupies one module. The 20 A variant is marked with product code 02304GR.",
+    "specifications": {
+      "Current": "20 A",
+      "Poles": "Single Pole",
+      "Series": "Allessio",
+      "Width": "1 module"
+    },
+    "price": 448,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-53276814.webp",
+        "alt": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730b",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
+    "slug": "damor-pum-fit-327250367",
+    "brand": "Damor",
+    "model": "Heavy Duty 30 m",
+    "sku": "PUM.FIT.327250367",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Heavy Duty"
+    },
+    "price": 1959,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250367.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730a",
+    "name": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
+    "slug": "damor-pum-fit-327250376",
+    "brand": "Damor",
+    "model": "Heavy Duty 30 m",
+    "sku": "PUM.FIT.327250376",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 1.5 mm².",
+    "specifications": {
+      "Nominal area": "1.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Heavy Duty"
+    },
+    "price": 1665,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250376.webp",
+        "alt": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97309",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m",
+    "slug": "damor-ele-htl-75452644",
+    "brand": "Damor",
+    "model": "Unarmoured 50 m",
+    "sku": "ELE.HTL.75452644",
+    "category": "Cables",
+    "description": "A 50 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "50 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Unarmoured"
+    },
+    "price": 2547,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-75452644.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97308",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m",
+    "slug": "damor-ele-htl-105452631",
+    "brand": "Damor",
+    "model": "Unarmoured 30 m",
+    "sku": "ELE.HTL.105452631",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Unarmoured"
+    },
+    "price": 1371,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-105452631.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97307",
+    "name": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4",
+    "slug": "siemens-mot-gen-22805435",
+    "brand": "Siemens",
+    "model": "1LE7503-1CB23-5AA4",
+    "sku": "MOT.GEN.22805435",
+    "category": "Motors",
+    "description": "Four-pole induction motor in the SIMOTICS SD range. This 10 HP foot-mounted variant is identified by ordering code 1LE7503-1CB23-5AA4. Match the shaft and frame to the existing installation.",
+    "specifications": {
+      "Power": "10 HP",
+      "Poles": "4",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE3",
+      "Series": "1LE7"
+    },
+    "price": 57819,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/mot-gen-22805435.webp",
+        "alt": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97306",
+    "name": "Siemens SIMOTICS SD 0.5 HP Three Phase Severe Duty Motor – 1LE7503-0CB32-3AA4",
+    "slug": "siemens-mot-gen-102805352",
+    "brand": "Siemens",
+    "model": "1LE7503-0CB32-3AA4",
+    "sku": "MOT.GEN.102805352",
+    "category": "Motors",
+    "description": "Four-pole induction motor in the SIMOTICS SD range. This 0.5 HP foot-mounted variant is identified by ordering code 1LE7503-0CB32-3AA4. Match the shaft and frame to the existing installation.",
+    "specifications": {
+      "Power": "0.5 HP",
+      "Poles": "4",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE3",
+      "Series": "1LE7"
+    },
+    "price": 10779,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/mot-gen-102805352.webp",
+        "alt": "Siemens SIMOTICS SD 0.5 HP Three Phase Severe Duty Motor – 1LE7503-0CB32-3AA4"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97305",
+    "name": "Siemens SIMOTICS SD 3 HP Three Phase Severe Duty Motor – 1LE7503-1AB43-5AA4",
+    "slug": "siemens-mot-gen-22805404",
+    "brand": "Siemens",
+    "model": "1LE7503-1AB43-5AA4",
+    "sku": "MOT.GEN.22805404",
+    "category": "Motors",
+    "description": "Four-pole induction motor in the SIMOTICS SD range. This 3 HP foot-mounted variant is identified by ordering code 1LE7503-1AB43-5AA4. Match the shaft and frame to the existing installation.",
+    "specifications": {
+      "Power": "3 HP",
+      "Poles": "4",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE3",
+      "Series": "1LE7"
+    },
+    "price": 26459,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-gen-22805404.webp",
+        "alt": "Siemens SIMOTICS SD 3 HP Three Phase Severe Duty Motor – 1LE7503-1AB43-5AA4"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97304",
+    "name": "Silver 1 HP 6 Pole IE2 Three Phase Induction Motor – IM2CI1.006P3B3F",
+    "slug": "silver-mot-thr-97510635",
+    "brand": "Silver",
+    "model": "IM2CI1.006P3B3F",
+    "sku": "MOT.THR.97510635",
+    "category": "Motors",
+    "description": "Foot-mounted IE2 motor with a cast iron housing and a 90S frame. The 6-pole winding distinguishes this model from other Silver motors with the same output.",
+    "specifications": {
+      "Power": "1 HP",
+      "Poles": "6",
+      "Frame": "90S",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE2"
+    },
+    "price": 8917,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-thr-97510635.webp",
+        "alt": "Silver 1 HP 6 Pole IE2 Three Phase Induction Motor – IM2CI1.006P3B3F"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97303",
+    "name": "Silver 0.75 HP 6 Pole IE2 Three Phase Induction Motor – IM2CI0.756P3B3F",
+    "slug": "silver-mot-thr-37510628",
+    "brand": "Silver",
+    "model": "IM2CI0.756P3B3F",
+    "sku": "MOT.THR.37510628",
+    "category": "Motors",
+    "description": "Foot-mounted IE2 motor with a cast iron housing and a 80 frame. The 6-pole winding distinguishes this model from other Silver motors with the same output.",
+    "specifications": {
+      "Power": "0.75 HP",
+      "Poles": "6",
+      "Frame": "80",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE2"
+    },
+    "price": 8035,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-thr-37510628.webp",
+        "alt": "Silver 0.75 HP 6 Pole IE2 Three Phase Induction Motor – IM2CI0.756P3B3F"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97302",
+    "name": "Silver 1.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI1.502P3B3F",
+    "slug": "silver-mot-thr-87462824",
+    "brand": "Silver",
+    "model": "IM2CI1.502P3B3F",
+    "sku": "MOT.THR.87462824",
+    "category": "Motors",
+    "description": "Foot-mounted IE2 motor with a cast iron housing and a 80 frame. The 2-pole winding distinguishes this model from other Silver motors with the same output.",
+    "specifications": {
+      "Power": "1.5 HP",
+      "Poles": "2",
+      "Frame": "80",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE2"
+    },
+    "price": 7643,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/mot-thr-87462824.webp",
+        "alt": "Silver 1.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI1.502P3B3F"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97300",
+    "name": "CG Power 5 HP IE4 Three Phase Induction Motor – PC132S",
+    "slug": "cg-power-mot-gen-103415178",
+    "brand": "CG Power",
+    "model": "PC132S",
+    "sku": "MOT.GEN.103415178",
+    "category": "Motors",
+    "description": "The PC132S is a six-pole, base-mounted motor with a cast iron body. This variant delivers 5 HP and carries the IE4 efficiency designation.",
+    "specifications": {
+      "Power": "5 HP",
+      "Poles": "6",
+      "Phase": "Three",
+      "Efficiency": "IE4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron"
+    },
+    "price": 45079,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/mot-gen-103415178.webp",
+        "alt": "CG Power 5 HP IE4 Three Phase Induction Motor – PC132S"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce972ff",
+    "name": "CG Power 1.5 HP IE4 Three Phase Induction Motor – PC90L",
+    "slug": "cg-power-mot-gen-103415143",
+    "brand": "CG Power",
+    "model": "PC90L",
+    "sku": "MOT.GEN.103415143",
+    "category": "Motors",
+    "description": "The PC90L is a six-pole, base-mounted motor with a cast iron body. This variant delivers 1.5 HP and carries the IE4 efficiency designation.",
+    "specifications": {
+      "Power": "1.5 HP",
+      "Poles": "6",
+      "Phase": "Three",
+      "Efficiency": "IE4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron"
+    },
+    "price": 17639,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-gen-103415143.webp",
+        "alt": "CG Power 1.5 HP IE4 Three Phase Induction Motor – PC90L"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce972fe",
+    "name": "CG Power 1 HP IE4 Three Phase Induction Motor – PC90S",
+    "slug": "cg-power-mot-gen-63415135",
+    "brand": "CG Power",
+    "model": "PC90S",
+    "sku": "MOT.GEN.63415135",
+    "category": "Motors",
+    "description": "The PC90S is a six-pole, base-mounted motor with a cast iron body. This variant delivers 1 HP and carries the IE4 efficiency designation.",
+    "specifications": {
+      "Power": "1 HP",
+      "Poles": "6",
+      "Phase": "Three",
+      "Efficiency": "IE4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron"
+    },
+    "price": 14699,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-gen-63415135.webp",
+        "alt": "CG Power 1 HP IE4 Three Phase Induction Motor – PC90S"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eba",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m",
+    "slug": "royal-king-ele-sub-32297370",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 50 m",
+    "sku": "ELE.SUB.32297370",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 50 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "50 m"
+    },
+    "price": 2351,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb9",
+    "name": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m",
+    "slug": "royal-king-ele-sub-35752984",
+    "brand": "Royal King",
+    "model": "1.5 mm² × 3, 30 m",
+    "sku": "ELE.SUB.35752984",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 1.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "1.5 mm²",
+      "Length": "30 m"
+    },
+    "price": 1371,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb8",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m",
+    "slug": "royal-king-ele-sub-82297386",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 30 m",
+    "sku": "ELE.SUB.82297386",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m"
+    },
+    "price": 1175,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb7",
+    "name": "Hager NCN132N 32 A Single Pole C Curve MCB",
+    "slug": "hager-ncn132n",
+    "brand": "Hager",
+    "model": "NCN132N",
+    "sku": "NCN132N",
+    "category": "MCBs",
+    "description": "Hager NCN132N is a single-pole miniature circuit breaker rated at 32 A. The model number distinguishes this C-curve variant from other devices in the range.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C"
+    },
+    "price": 1289,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/hager-ncn132n.webp",
+        "alt": "Hager NCN132N 32 A Single Pole C Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb6",
+    "name": "Havells Reo 32 A Single Pole C Curve MCB",
+    "slug": "havells-reo-dhmxcspz032",
+    "brand": "Havells Reo",
+    "model": "DHMXCSPZ032",
+    "sku": "DHMXCSPZ032",
+    "category": "MCBs",
+    "description": "Single-pole Reo miniature circuit breaker with a C trip curve and rated breaking capacity of 6 kA.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C",
+      "Breaking capacity": "6 kA"
+    },
+    "price": 195,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/reo-dhmxcspz032.jpg",
+        "alt": "Havells Reo 32 A Single Pole C Curve MCB"
       }
     ]
   },
@@ -50,116 +579,27 @@
     ]
   },
   {
-    "_id": "6b259aeadeb633ee010b3eb6",
-    "name": "Havells Reo 32 A Single Pole C Curve MCB",
-    "slug": "havells-reo-dhmxcspz032",
-    "brand": "Havells Reo",
-    "model": "DHMXCSPZ032",
-    "sku": "DHMXCSPZ032",
-    "category": "MCBs",
-    "description": "Single-pole Reo miniature circuit breaker with a C trip curve and rated breaking capacity of 6 kA.",
+    "_id": "6b259aeadeb633ee010b3eb4",
+    "name": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor",
+    "slug": "mxvolt-mo-a-th-ge-433062",
+    "brand": "MXVOLT",
+    "model": "3 HP 4P Foot",
+    "sku": "MO.A..TH.GE.433062",
+    "category": "Motors",
+    "description": "General-purpose four-pole motor for base-mounted machinery. The cast iron housing provides a rigid mounting surface for shaft alignment.",
     "specifications": {
-      "Current": "32 A",
-      "Poles": "1",
-      "Curve": "C",
-      "Breaking capacity": "6 kA"
+      "Power": "3 HP",
+      "Phase": "Three",
+      "Poles": "4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron",
+      "Winding": "Copper"
     },
-    "price": 195,
+    "price": 9505,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/reo-dhmxcspz032.jpg",
-        "alt": "Havells Reo 32 A Single Pole C Curve MCB"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eb7",
-    "name": "Hager NCN132N 32 A Single Pole C Curve MCB",
-    "slug": "hager-ncn132n",
-    "brand": "Hager",
-    "model": "NCN132N",
-    "sku": "NCN132N",
-    "category": "MCBs",
-    "description": "Hager NCN132N is a single-pole miniature circuit breaker rated at 32 A. The model number distinguishes this C-curve variant from other devices in the range.",
-    "specifications": {
-      "Current": "32 A",
-      "Poles": "1",
-      "Curve": "C"
-    },
-    "price": 1289,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/hager-ncn132n.webp",
-        "alt": "Hager NCN132N 32 A Single Pole C Curve MCB"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eb8",
-    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m",
-    "slug": "royal-king-ele-sub-82297386",
-    "brand": "Royal King",
-    "model": "2.5 mm² × 3, 30 m",
-    "sku": "ELE.SUB.82297386",
-    "category": "Cables",
-    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
-    "specifications": {
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Nominal area": "2.5 mm²",
-      "Length": "30 m"
-    },
-    "price": 1175,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
-        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eb9",
-    "name": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m",
-    "slug": "royal-king-ele-sub-35752984",
-    "brand": "Royal King",
-    "model": "1.5 mm² × 3, 30 m",
-    "sku": "ELE.SUB.35752984",
-    "category": "Cables",
-    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 1.5 mm² per core. Photo shows the cable family.",
-    "specifications": {
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Nominal area": "1.5 mm²",
-      "Length": "30 m"
-    },
-    "price": 1371,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
-        "alt": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eba",
-    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m",
-    "slug": "royal-king-ele-sub-32297370",
-    "brand": "Royal King",
-    "model": "2.5 mm² × 3, 50 m",
-    "sku": "ELE.SUB.32297370",
-    "category": "Cables",
-    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 50 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
-    "specifications": {
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Nominal area": "2.5 mm²",
-      "Length": "50 m"
-    },
-    "price": 2351,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
-        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/mxvolt-3hp-4p-b3.webp",
+        "alt": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor"
       }
     ]
   },

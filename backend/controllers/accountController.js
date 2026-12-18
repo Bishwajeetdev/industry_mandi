@@ -51,7 +51,7 @@ export async function get(req, res) {
   const orders =
     req.user.role === "buyer"
       ? await Order.find({ buyer: req.user._id }).populate("items.product", "name slug")
-      : await Order.find({ vendor: req.user._id })
+      : await Order.find({ vendor: req.user._id, vendorArchivedAt: null })
           .populate("buyer", "name email")
           .populate("items.product", "name slug");
   res.json({
@@ -201,7 +201,7 @@ export async function cancelOrder(req, res) {
   const filter =
     req.user.role === "buyer"
       ? { _id: req.params.id, buyer: req.user._id }
-      : { _id: req.params.id, vendor: req.user._id };
+      : { _id: req.params.id, vendor: req.user._id, vendorArchivedAt: null };
   const order = await Order.findOne(filter);
   if (!order)
     return res.status(404).json({ success: false, message: "Order not found" });
@@ -215,7 +215,7 @@ export async function cancelOrder(req, res) {
 export async function updateOrder(req, res) {
   if (req.user.role !== "vendor")
     return res.status(403).json({ success: false, message: "Vendor access required" });
-  const order = await Order.findOne({ _id: req.params.id, vendor: req.user._id });
+  const order = await Order.findOne({ _id: req.params.id, vendor: req.user._id, vendorArchivedAt: null });
   if (!order)
     return res.status(404).json({ success: false, message: "Order not found" });
   const allowed = ["Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"];

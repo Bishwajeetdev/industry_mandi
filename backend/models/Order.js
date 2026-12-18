@@ -5,6 +5,7 @@ const schema = new mongoose.Schema(
     orderNumber: { type: String, required: true, unique: true },
     buyer: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     vendor: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    vendorArchivedAt: Date,
     items: [{ name: String, product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" }, quantity: Number, price: Number }],
     total: { type: Number, default: 0 },
     status: { type: String, enum: ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled"], default: "Pending" },
