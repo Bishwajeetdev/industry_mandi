@@ -57,11 +57,15 @@ function Product() {
   const load = () => {
     setState({ loading: true, data: null, error: "" });
     api
-      .get(`/products/${slug}`)
+      .get(`/products/${slug}`, { timeout: 8000 })
       .then((r) => setState({ loading: false, data: r.data.data, error: "" }))
       .catch((e) => {
+        if (e.response?.status === 404) {
+          setState({ loading: false, data: null, error: "Product not found" });
+          return;
+        }
         const saved = localStorage.getItem(`catalogProduct:${slug}`);
-        if (saved) {
+        if (saved && !INDUSTRIAL_CATALOG.some(p => p.slug === slug || p._id === slug)) {
           try {
             const parsed = JSON.parse(saved);
             setState({
@@ -254,11 +258,11 @@ function Product() {
   const allImages =
     product.images && product.images.length
       ? product.images.map((img) => (typeof img === "string" ? img : img.url))
-      : [product.image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"];
+      : [product.image];
 
   const currentHeroImg = allImages[activeImageIndex] || allImages[0];
   const displayPrice = bestOffer?.price || product.price || getDisplayPrice(product) || 45000;
-  const oldPrice = product.oldPrice || Math.round(displayPrice * 1.15);
+  const oldPrice = product.oldPrice;
   const discountPercent =
     oldPrice > displayPrice ? Math.round(((oldPrice - displayPrice) / oldPrice) * 100) : null;
 
@@ -298,26 +302,14 @@ function Product() {
                 <img
                   src={currentHeroImg}
                   alt={product.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80";
-                  }}
+                  className="w-full h-full object-contain"
                 />
-
-                {/* OEM Verified Badge */}
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-md">
-                    <ShieldCheck className="w-4 h-4 text-slate-950" />
-                    <span>OEM Verified Listing</span>
-                  </span>
-                </div>
 
                 {/* Stock Pill */}
                 <div className="absolute top-3 right-3">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span>{product.badge || "IN STOCK"}</span>
+                    <span>{product.stock > 0 ? "In stock" : "Check availability"}</span>
                   </span>
                 </div>
               </div>
@@ -389,26 +381,14 @@ function Product() {
               {product.name}
             </h1>
 
-            {/* Ratings & Certifications */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 mb-6">
-              <div className="flex items-center gap-1 text-amber-500 font-bold">
-                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span>{product.rating || "4.8"}</span>
-                <span className="text-slate-400 font-normal">
-                  ({product.reviewCount || 24} verified buyer reviews)
-                </span>
-              </div>
-              <span className="text-slate-600">•</span>
-              <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                ISO 9001:2015 Tier-1 Audited
-              </span>
+            <div className="text-sm text-slate-600 mb-4">
+              {product.reviewCount > 0 ? `${product.rating} · ${product.reviewCount} reviews` : "No reviews yet"}
             </div>
 
             {/* Pricing Box */}
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6">
               <span className="text-[10px] font-bold uppercase tracking-wider text-north-orange-deep">
-                DIRECT OEM PROCUREMENT PRICE
+                LISTED PRICE
               </span>
               <div className="flex items-baseline gap-3 mt-1.5 mb-2 flex-wrap">
                 <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -432,7 +412,7 @@ function Product() {
                   <Check className="w-3.5 h-3.5 text-emerald-600" /> Excl. 18% GST (Tax Invoice Provided)
                 </span>
                 <span className="flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-amber-600" /> Dispatch within 24-48 business hours
+                  <Zap className="w-3.5 h-3.5 text-amber-600" /> Confirm dispatch time with supplier
                 </span>
               </div>
             </div>

@@ -179,18 +179,18 @@ export async function list(req, res) {
     }
   }
 
-  let items = await Product.find(filter)
+  if (minPrice || maxPrice) {
+    const price = {};
+    if (minPrice) price.$gte = Number(minPrice);
+    if (maxPrice) price.$lte = Number(maxPrice);
+    const ids = await VendorOffer.find({ status: "approved", stock: "available", price }).distinct("product");
+    filter.$and = [{ $or: [{ price }, { _id: { $in: ids } }] }];
+  }
+
+  const items = await Product.find(filter)
     .sort({ createdAt: -1 })
     .skip((pageNum - 1) * limit)
     .limit(limit);
-
-  if (minPrice || maxPrice) {
-    const priceFilter = { status: "approved", stock: "available" };
-    if (minPrice) priceFilter.price = { ...(priceFilter.price || {}), $gte: Number(minPrice) };
-    if (maxPrice) priceFilter.price = { ...(priceFilter.price || {}), $lte: Number(maxPrice) };
-    const ids = await VendorOffer.find(priceFilter).distinct("product");
-    items = items.filter((x) => ids.some((id) => String(id) === String(x._id)));
-  }
 
   const facetFilter = { status: { $in: publicStatuses } };
   const [categories, brands] = await Promise.all([

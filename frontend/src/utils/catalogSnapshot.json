@@ -1,0 +1,278 @@
+[
+  {
+    "_id": "6b259aeadeb633ee010b3eb4",
+    "name": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor",
+    "slug": "mxvolt-mo-a-th-ge-433062",
+    "brand": "MXVOLT",
+    "model": "3 HP 4P Foot",
+    "sku": "MO.A..TH.GE.433062",
+    "category": "Motors",
+    "description": "General-purpose four-pole motor for base-mounted machinery. The cast iron housing provides a rigid mounting surface for shaft alignment.",
+    "specifications": {
+      "Power": "3 HP",
+      "Phase": "Three",
+      "Poles": "4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron",
+      "Winding": "Copper"
+    },
+    "price": 9505,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/mxvolt-3hp-4p-b3.webp",
+        "alt": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb5",
+    "name": "Siemens SIMOTICS SD 1 HP Three Phase IE3 Severe Duty Motor",
+    "slug": "siemens-1le7503-0da22-3aa4",
+    "brand": "Siemens",
+    "model": "1LE7503-0DA22-3AA4",
+    "sku": "1LE7503-0DA22-3AA4",
+    "category": "Motors",
+    "description": "Two-pole severe-duty squirrel cage motor with cast iron housing and foot mounting. Match the ordering code and shaft dimensions before replacement.",
+    "specifications": {
+      "Power": "0.75 kW",
+      "Phase": "Three",
+      "Poles": "2",
+      "Efficiency": "IE3",
+      "Mounting": "IM B3",
+      "Protection": "IP55"
+    },
+    "price": 8720,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/simotics-1le7503-0da22-3aa4.webp",
+        "alt": "Siemens SIMOTICS SD 1 HP Three Phase IE3 Severe Duty Motor"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb6",
+    "name": "Havells Reo 32 A Single Pole C Curve MCB",
+    "slug": "havells-reo-dhmxcspz032",
+    "brand": "Havells Reo",
+    "model": "DHMXCSPZ032",
+    "sku": "DHMXCSPZ032",
+    "category": "MCBs",
+    "description": "Single-pole Reo miniature circuit breaker with a C trip curve and rated breaking capacity of 6 kA.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C",
+      "Breaking capacity": "6 kA"
+    },
+    "price": 195,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/reo-dhmxcspz032.jpg",
+        "alt": "Havells Reo 32 A Single Pole C Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb7",
+    "name": "Hager NCN132N 32 A Single Pole C Curve MCB",
+    "slug": "hager-ncn132n",
+    "brand": "Hager",
+    "model": "NCN132N",
+    "sku": "NCN132N",
+    "category": "MCBs",
+    "description": "Hager NCN132N is a single-pole miniature circuit breaker rated at 32 A. The model number distinguishes this C-curve variant from other devices in the range.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C"
+    },
+    "price": 1289,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/hager-ncn132n.webp",
+        "alt": "Hager NCN132N 32 A Single Pole C Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb8",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m",
+    "slug": "royal-king-ele-sub-82297386",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 30 m",
+    "sku": "ELE.SUB.82297386",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m"
+    },
+    "price": 1175,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb9",
+    "name": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m",
+    "slug": "royal-king-ele-sub-35752984",
+    "brand": "Royal King",
+    "model": "1.5 mm² × 3, 30 m",
+    "sku": "ELE.SUB.35752984",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 1.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "1.5 mm²",
+      "Length": "30 m"
+    },
+    "price": 1371,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eba",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m",
+    "slug": "royal-king-ele-sub-32297370",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 50 m",
+    "sku": "ELE.SUB.32297370",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 50 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "50 m"
+    },
+    "price": 2351,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb3",
+    "name": "Marathon IE2 2 HP Three Phase Flange Mounted Induction Motor",
+    "slug": "marathon-mot-thr-722225261",
+    "brand": "Marathon",
+    "model": "IE2 2 HP 2P Flange",
+    "sku": "MOT.THR.722225261",
+    "category": "Motors",
+    "description": "Flange-mounted squirrel cage induction motor with an enclosed fan-cooled body. Check the flange dimensions and shaft fit against the driven equipment.",
+    "specifications": {
+      "Power": "2 HP",
+      "Phase": "Three",
+      "Poles": "2",
+      "Mounting": "Flange",
+      "Efficiency": "IE2",
+      "Enclosure": "TEFC"
+    },
+    "price": 13719,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/marathon-2hp-2p-ie2-flange.webp",
+        "alt": "Marathon IE2 2 HP Three Phase Flange Mounted Induction Motor"
+      }
+    ]
+  },
+  {
+    "_id": "6ab614125749922b2a1e6df0",
+    "name": "Royal King 3 Core Copper Submersible Flat Cable",
+    "slug": "royal-king-submersible-flat-cables-royal-king-fam217817-3-core",
+    "brand": "Royal King",
+    "model": "FAM217817",
+    "sku": "ROYA-CABL-3CORE",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump connections. Confirm the conductor area and coil length for this listing before ordering.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Profile": "Flat"
+    },
+    "price": 999,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 3 Core Copper Submersible Flat Cable"
+      }
+    ]
+  },
+  {
+    "_id": "6ab56129f6062ed11702a4dc",
+    "name": "Havells DHMGBSPF016 16 A Single Pole B Curve MCB",
+    "slug": "havells-havells-dhmgbspf016-mcb-sp-curve-b07bh47tfj-ref-mcb-sp-b-curve",
+    "brand": "Havells",
+    "model": "DHMGBSPF016",
+    "sku": "HAVE-MCBS-MCBSPBCURVE-2",
+    "category": "MCBs",
+    "description": "Single-pole miniature circuit breaker with a B trip curve. The white housing carries a front toggle and circuit rating markings.",
+    "specifications": {
+      "Current": "16 A",
+      "Poles": "1",
+      "Curve": "B"
+    },
+    "price": 201,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/c_limit,f_auto,h_1600,q_auto,w_1600/v1790269572/techlens/products/6ab55883b9cef3d1b7024a1c/yl1cbmdfrs6enowexedd.jpg",
+        "alt": "Havells DHMGBSPF016 16 A Single Pole B Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6ab55883b9cef3d1b7024a1c",
+    "name": "Havells DHMGBSPF016 16 A Single Pole B Curve MCB",
+    "slug": "havells-havells-dhmgbspf016-pvc-plastic-16a-mcb-sp-b-curve-white-mcb-sp-b-curve",
+    "brand": "Havells",
+    "model": "DHMGBSPF016",
+    "sku": "HAVE-MCBS-MCBSPBCURVE",
+    "category": "MCBs",
+    "description": "Single-pole miniature circuit breaker with a B trip curve. The white housing carries a front toggle and circuit rating markings.",
+    "specifications": {
+      "Current": "16 A",
+      "Poles": "1",
+      "Curve": "B"
+    },
+    "price": 200,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/c_limit,f_auto,h_1600,q_auto,w_1600/v1790269572/techlens/products/6ab55883b9cef3d1b7024a1c/yl1cbmdfrs6enowexedd.jpg",
+        "alt": "Havells DHMGBSPF016 16 A Single Pole B Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6ab3ffeff8acd9f46c5c4bfa",
+    "name": "Danfoss VLT HVAC Drive FC 102 – 45 kW",
+    "slug": "danfoss-vlt",
+    "brand": "Danfoss",
+    "sku": "DAN-FC102-45KW",
+    "category": "Automation & VFDs",
+    "description": "Variable frequency drive for controlling fan and pump speed in HVAC systems. Confirm the enclosure and input voltage against the drive nameplate.",
+    "specifications": {
+      "Power": "45 kW",
+      "Application": "Fans and pumps"
+    },
+    "price": 62000,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/danfoss-fc102-45kw.jpg",
+        "alt": "Danfoss VLT HVAC Drive FC 102 – 45 kW"
+      }
+    ],
+    "model": "FC 102"
+  }
+]

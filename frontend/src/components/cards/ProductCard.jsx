@@ -219,11 +219,12 @@ function ProductCard({ product, selectable, onToggle, chosen, onRemove }) {
           />
         </button>
 
-        {/* Rating Overlay */}
+        {product.reviewCount > 0 && (
         <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-xs text-white text-[11px] font-medium flex items-center gap-1 shadow-xs">
           <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-          <span>{product.rating || "4.8"}</span>
+          <span>{product.rating}</span>
         </div>
+        )}
       </div>
 
       {/* Card Content */}

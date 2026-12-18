@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api/api";
 import ProductCard from "../components/cards/ProductCard";
 import Loading from "../components/common/Loading";
-import ErrorState from "../components/common/ErrorState";
+
 import EmptyState from "../components/ui/EmptyState";
-import { INDUSTRIAL_CATALOG } from "../utils/catalogData";
+import { INDUSTRIAL_CATALOG, filterSnapshot } from "../utils/catalogData";
 import { addToCompareQueue, removeFromCompareQueue, clearCompareQueue } from "../utils/compareStorage";
 import {
   Search,
@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 
 function Products() {
-  const fallbackProducts = INDUSTRIAL_CATALOG;
 
   const [state, setState] = useState({
     loading: true,
@@ -56,51 +55,31 @@ function Products() {
   const minPrice = searchParams.get("minPrice") || "";
   const maxPrice = searchParams.get("maxPrice") || "";
 
-  const load = (
-    nextQuery = query,
-    nextCategory = selectedCategory,
-    nextBrand = selectedBrand,
-    nextMinPrice = minPrice,
-    nextMaxPrice = maxPrice
-  ) => {
-    setState((s) => ({ ...s, loading: true, error: "" }));
-    api
-      .get("/products", {
-        params: {
-          ...(nextQuery.trim() ? { q: nextQuery.trim() } : {}),
-          ...(nextCategory ? { category: nextCategory } : {}),
-          ...(nextBrand ? { brand: nextBrand } : {}),
-          ...(nextMinPrice ? { minPrice: nextMinPrice } : {}),
-          ...(nextMaxPrice ? { maxPrice: nextMaxPrice } : {}),
-        },
-      })
-      .then((r) =>
-        setState({
-          loading: false,
-          items: Array.isArray(r.data?.data?.items) ? r.data.data.items : [],
-          facets: r.data?.data?.filters || { categories: [], brands: [] },
-          error: "",
-        })
-      )
-      .catch((error) =>
-        setState({
-          loading: false,
-          items: [],
-          facets: { categories: [], brands: [] },
-          error: error.response?.data?.message || error.message,
-        })
-      );
-  };
-
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
-    const nextQuery = searchParams.get("q") || "";
-    const nextCategory = searchParams.get("category") || "";
-    const nextBrand = searchParams.get("brand") || "";
-    const nextMinPrice = searchParams.get("minPrice") || "";
-    const nextMaxPrice = searchParams.get("maxPrice") || "";
-    setQuery(nextQuery);
-    load(nextQuery, nextCategory, nextBrand, nextMinPrice, nextMaxPrice);
-  }, [searchParams]);
+    const controller = new AbortController();
+    const params = Object.fromEntries(["q", "category", "brand", "minPrice", "maxPrice"]
+      .filter(key => searchParams.get(key))
+      .map(key => [key, searchParams.get(key)]));
+    setQuery(params.q || "");
+    setState(s => ({ ...s, loading: true, error: "" }));
+    api.get("/products", { params: { ...params, limit: 100 }, timeout: 8000, signal: controller.signal })
+      .then(({ data }) => {
+        if (controller.signal.aborted) return;
+        if (!Array.isArray(data?.data?.items)) throw new Error("Catalog unavailable");
+        setState({ loading: false, items: data.data.items, facets: data.data.filters, error: "" });
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setState({
+          loading: false,
+          items: filterSnapshot(params),
+          facets: {},
+          error: "Showing saved listings. Confirm current prices and availability before ordering.",
+        });
+      });
+    return () => controller.abort();
+  }, [searchParams, retry]);
 
   const updateFilters = (updates) => {
     const next = new URLSearchParams(searchParams);
@@ -131,11 +110,7 @@ function Products() {
   const hasFilters = Boolean(
     query.trim() || selectedCategory || selectedBrand || minPrice || maxPrice
   );
-  const safeFallback = Array.isArray(fallbackProducts) ? fallbackProducts : [];
-  let displayItems =
-    (state.items && state.items.length > 0) || hasFilters
-      ? state.items || []
-      : safeFallback;
+  let displayItems = state.items;
 
   // Client-side sorting when applicable
   if (sortBy === "price-low") {
@@ -148,11 +123,11 @@ function Products() {
 
   const categories = state.facets?.categories?.length
     ? state.facets.categories
-    : [...new Set(safeFallback.map((p) => p?.category).filter(Boolean))].sort();
+    : [...new Set(INDUSTRIAL_CATALOG.map((p) => p?.category).filter(Boolean))].sort();
 
   const brands = state.facets?.brands?.length
     ? state.facets.brands
-    : [...new Set(safeFallback.map((p) => p?.brand).filter(Boolean))].sort();
+    : [...new Set(INDUSTRIAL_CATALOG.map((p) => p?.brand).filter(Boolean))].sort();
 
   const groupedProducts = (displayItems || []).reduce((groups, product) => {
     if (!product) return groups;
@@ -184,7 +159,7 @@ function Products() {
             </div>
             <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg self-start md:self-auto">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>{displayItems.length} Verified SKUs Available</span>
+              <span>{displayItems.length} Catalog listings</span>
             </div>
           </div>
 
@@ -467,12 +442,16 @@ function Products() {
 
           {/* Product Results */}
           <section className="catalog-results">
+            {state.error && (
+              <div role="status" className="mb-3 text-slate-700 text-sm">
+                {state.error}{" "}
+                <button type="button" className="underline font-bold" onClick={() => setRetry(n => n + 1)}>Retry live catalog</button>
+              </div>
+            )}
             {state.loading ? (
               <div className="p-12 text-center">
                 <Loading label="Searching verified industrial catalog..." />
               </div>
-            ) : state.error ? (
-              <ErrorState message={state.error} onRetry={load} />
             ) : !displayItems.length ? (
               <EmptyState
                 icon={Search}

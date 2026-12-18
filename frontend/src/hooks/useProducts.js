@@ -6,7 +6,7 @@ function useProducts(query = "") {
   const load = (searchTerm = query) => {
     setState((s) => ({ ...s, loading: true, error: "" }));
     api
-      .get("/products", { params: { q: searchTerm.trim() } })
+      .get("/products", { timeout: 8000, params: { q: searchTerm.trim(), limit: 100 } })
       .then((r) =>
         setState({ loading: false, items: Array.isArray(r.data?.data?.items) ? r.data.data.items : [], error: "" }),
       )

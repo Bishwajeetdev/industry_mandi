@@ -47,51 +47,8 @@ function Home() {
     }
   };
 
-  const FALLBACK_IMAGES = [
-    "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
-  ];
-
-  const fallbackProducts = INDUSTRIAL_CATALOG;
-  const products = state.items.length
-    ? state.items.map((product, index) => {
-        const rawImg = product.images?.[0]?.url || product.images?.[0] || product.image;
-        const validImg =
-          rawImg && !rawImg.includes("photo-1581092335397-9583fe92d232")
-            ? rawImg
-            : FALLBACK_IMAGES[index % FALLBACK_IMAGES.length];
-        return {
-          ...product,
-          image: validImg,
-          price: product.price || fallbackProducts[index % fallbackProducts.length].price,
-          oldPrice: product.oldPrice || fallbackProducts[index % fallbackProducts.length].oldPrice,
-          badge: index % 3 === 0 ? "OEM VERIFIED" : "IN STOCK",
-        };
-      })
-    : fallbackProducts;
-
-  const categories = useMemo(() => {
-    const unique = [
-      ...new Set(
-        products.map((p) => String(p.category || "").trim()).filter(Boolean)
-      ),
-    ].sort();
-    return unique.length ? unique : [
-      "CNC Machining",
-      "Motors & Drives",
-      "Hydraulic Systems",
-      "Process Automation",
-      "Generators & Power",
-      "Industrial Pumps",
-      "Material Handling"
-    ];
-  }, [products]);
+  const products = state.error || state.loading ? INDUSTRIAL_CATALOG : state.items;
+  const categories = useMemo(() => [...new Set(products.map(p => p.category).filter(Boolean))].sort(), [products]);
 
   const brands = [
     "SIEMENS",
@@ -135,17 +92,7 @@ function Home() {
 
   const displayProducts = useMemo(() => {
     if (activeTab === "Trending") return products.slice(0, 8);
-    const tab = activeTab.toLowerCase();
-    const filtered = products.filter((p) => {
-      const cat = (p.category || "").toLowerCase();
-      if (tab.includes("motors") && (cat.includes("motor") || cat.includes("drive"))) return true;
-      if (tab.includes("cnc") && cat.includes("cnc")) return true;
-      if (tab.includes("pump") && cat.includes("pump")) return true;
-      if (tab.includes("automation") && (cat.includes("process") || cat.includes("automation")))
-        return true;
-      return cat.includes(tab);
-    });
-    return filtered.length ? filtered.slice(0, 8) : products.slice(0, 8);
+    return products.filter(p => p.category === activeTab).slice(0, 8);
   }, [products, activeTab]);
 
   return (
@@ -320,7 +267,7 @@ function Home() {
               Browse Machinery by Category
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
-              Engineered components, CNC systems, and heavy capital tools categorized for rapid procurement.
+              Browse motors, drives, cables and circuit protection by category.
             </p>
           </div>
 
@@ -394,7 +341,7 @@ function Home() {
 
             {/* Filter Tabs */}
             <div className="flex flex-wrap gap-1.5 p-1 bg-white border border-slate-200/80 rounded-xl shadow-2xs">
-              {["Trending", "Motors & Drives", "CNC Machining", "Hydraulic Systems"].map((tab) => (
+              {["Trending", ...categories].map((tab) => (
                 <button
                   key={tab}
                   type="button"
