@@ -1,241 +1,205 @@
 [
   {
-    "_id": "6b259ff5e646d71bbce97301",
-    "name": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F",
-    "slug": "silver-mot-thr-37462790",
-    "brand": "Silver",
-    "model": "IM2CI0.502P3B3F",
-    "sku": "MOT.THR.37462790",
-    "category": "Motors",
-    "description": "Foot-mounted IE2 motor with a cast iron housing and a 71 frame. The 2-pole winding distinguishes this model from other Silver motors with the same output.",
+    "_id": "6b25a54281f555b96eeb4f67",
+    "name": "Delta C2000 Plus 4 kW Three phase VFD – VFD040C43A-21",
+    "slug": "delta-vfd040c43a-21",
+    "brand": "Delta",
+    "model": "VFD040C43A-21",
+    "sku": "IND.VAR.68485133",
+    "category": "Automation & VFDs",
+    "description": "The VFD040C43A-21 is a three phase variable frequency drive in the Delta C2000 Plus series. This 4 kW model is listed for 5 HP motors at 460 V. The stated current rating is 10.5 A.",
     "specifications": {
-      "Power": "0.5 HP",
-      "Poles": "2",
-      "Frame": "71",
-      "Phase": "Three",
-      "Mounting": "Foot",
-      "Efficiency": "IE2"
+      "Power": "4 kW",
+      "Phase": "Three phase",
+      "Series": "C2000 Plus",
+      "Motor rating": "5 HP",
+      "Voltage": "460 V",
+      "Current": "10.5 A"
     },
-    "price": 5095,
+    "price": 44099,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-thr-37462790.webp",
-        "alt": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/ind-var-68485133.webp",
+        "alt": "Delta C2000 Plus 4 kW Three phase VFD – VFD040C43A-21"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730f",
-    "name": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316",
-    "slug": "goldmedal-ele-min-67617196",
-    "brand": "Goldmedal",
-    "model": "04316",
-    "sku": "ELE.MIN.67617196",
-    "category": "MCBs",
-    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04316 carries a 32 A current rating.",
+    "_id": "6b25a54281f555b96eeb4f66",
+    "name": "Delta MS300 0.75 kW Three phase VFD – VFD2A7MS43ANSAA",
+    "slug": "delta-vfd2a7ms43ansaa",
+    "brand": "Delta",
+    "model": "VFD2A7MS43ANSAA",
+    "sku": "MOT.VAR.42302732",
+    "category": "Automation & VFDs",
+    "description": "The VFD2A7MS43ANSAA is a three phase variable frequency drive in the Delta MS300 series. This 0.75 kW model is listed for 1 HP motors at 415 V. The housing is rated IP20.",
     "specifications": {
-      "Current": "32 A",
-      "Poles": "Single Pole + Neutral",
-      "Series": "Atlantic",
-      "Curve": "C",
-      "Breaking capacity": "10 kA"
+      "Power": "0.75 kW",
+      "Phase": "Three phase",
+      "Series": "MS300",
+      "Motor rating": "1 HP",
+      "Voltage": "415 V",
+      "Protection": "IP20",
+      "Frequency": "50 Hz"
     },
-    "price": 538,
+    "price": 13719,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-67617196.webp",
-        "alt": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-var-42302732.webp",
+        "alt": "Delta MS300 0.75 kW Three phase VFD – VFD2A7MS43ANSAA"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730e",
-    "name": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311",
-    "slug": "goldmedal-ele-min-47617141",
-    "brand": "Goldmedal",
-    "model": "04311",
-    "sku": "ELE.MIN.47617141",
-    "category": "MCBs",
-    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04311 carries a 6 A current rating.",
+    "_id": "6b25a54281f555b96eeb4f65",
+    "name": "Delta MS300 2.2 kW Three phase VFD – VFD5A5MS43ANSAA",
+    "slug": "delta-vfd5a5ms43ansaa",
+    "brand": "Delta",
+    "model": "VFD5A5MS43ANSAA",
+    "sku": "MOT.VAR.42302751",
+    "category": "Automation & VFDs",
+    "description": "The VFD5A5MS43ANSAA is a three phase variable frequency drive in the Delta MS300 series. This 2.2 kW model is listed for 3 HP motors at 415 V. The housing is rated IP20.",
     "specifications": {
-      "Current": "6 A",
-      "Poles": "Single Pole + Neutral",
-      "Series": "Atlantic",
-      "Curve": "C",
-      "Breaking capacity": "10 kA"
+      "Power": "2.2 kW",
+      "Phase": "Three phase",
+      "Series": "MS300",
+      "Motor rating": "3 HP",
+      "Voltage": "415 V",
+      "Protection": "IP20",
+      "Frequency": "50 Hz"
     },
-    "price": 538,
+    "price": 17639,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-47617141.webp",
-        "alt": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-var-42302751.webp",
+        "alt": "Delta MS300 2.2 kW Three phase VFD – VFD5A5MS43ANSAA"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730d",
-    "name": "Goldmedal Allessio 16 A Single Pole MCB – 02303",
-    "slug": "goldmedal-ele-min-23276805",
-    "brand": "Goldmedal",
-    "model": "02303",
-    "sku": "ELE.MIN.23276805",
-    "category": "MCBs",
-    "description": "This single-pole Allessio breaker occupies one module. The 16 A variant is marked with product code 02303.",
+    "_id": "6b25a54281f555b96eeb4f64",
+    "name": "Delta MS300 1.5 kW Three phase VFD – VFD4A2MS43ANSAA",
+    "slug": "delta-vfd4a2ms43ansaa",
+    "brand": "Delta",
+    "model": "VFD4A2MS43ANSAA",
+    "sku": "MOT.VAR.72302745",
+    "category": "Automation & VFDs",
+    "description": "The VFD4A2MS43ANSAA is a three phase variable frequency drive in the Delta MS300 series. This 1.5 kW model is listed for 2 HP motors at 415 V. The housing is rated IP20.",
     "specifications": {
-      "Current": "16 A",
-      "Poles": "Single Pole",
-      "Series": "Allessio",
-      "Width": "1 module"
+      "Power": "1.5 kW",
+      "Phase": "Three phase",
+      "Series": "MS300",
+      "Motor rating": "2 HP",
+      "Voltage": "415 V",
+      "Protection": "IP20",
+      "Frequency": "50 Hz"
     },
-    "price": 399,
+    "price": 14699,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-23276805.webp",
-        "alt": "Goldmedal Allessio 16 A Single Pole MCB – 02303"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-var-72302745.webp",
+        "alt": "Delta MS300 1.5 kW Three phase VFD – VFD4A2MS43ANSAA"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730c",
-    "name": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR",
-    "slug": "goldmedal-ele-min-53276814",
-    "brand": "Goldmedal",
-    "model": "02304GR",
-    "sku": "ELE.MIN.53276814",
-    "category": "MCBs",
-    "description": "This single-pole Allessio breaker occupies one module. The 20 A variant is marked with product code 02304GR.",
+    "_id": "6b25a54281f555b96eeb4f63",
+    "name": "Schneider Electric Altivar Machine ATV320 1.1 kW Three phase VFD – ATV320U11N4W",
+    "slug": "schneider-electric-atv320u11n4w",
+    "brand": "Schneider Electric",
+    "model": "ATV320U11N4W",
+    "sku": "MOT.MOT.24805441",
+    "category": "Automation & VFDs",
+    "description": "Enclosed variable speed drive for three-phase machine applications. The ATV320U11N4W is the 1.1 kW version of the Altivar Machine range and weighs 6 kg.",
     "specifications": {
-      "Current": "20 A",
-      "Poles": "Single Pole",
-      "Series": "Allessio",
-      "Width": "1 module"
+      "Power": "1.1 kW",
+      "Phase": "Three phase",
+      "Series": "Altivar Machine ATV320",
+      "Frequency": "50 Hz",
+      "Weight": "6 kg",
+      "Type": "Enclosed variable speed drive"
     },
-    "price": 448,
+    "price": 47039,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-53276814.webp",
-        "alt": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-mot-24805441.webp",
+        "alt": "Schneider Electric Altivar Machine ATV320 1.1 kW Three phase VFD – ATV320U11N4W"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730b",
-    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
-    "slug": "damor-pum-fit-327250367",
-    "brand": "Damor",
-    "model": "Heavy Duty 30 m",
-    "sku": "PUM.FIT.327250367",
-    "category": "Cables",
-    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "_id": "6b25a54281f555b96eeb4f62",
+    "name": "Schneider Electric Altivar Machine ATV320 0.75 kW Three phase VFD – ATV320U07N4W",
+    "slug": "schneider-electric-atv320u07n4w",
+    "brand": "Schneider Electric",
+    "model": "ATV320U07N4W",
+    "sku": "MOT.MOT.24805433",
+    "category": "Automation & VFDs",
+    "description": "Enclosed variable speed drive for three-phase machine applications. The ATV320U07N4W is the 0.75 kW version of the Altivar Machine range and weighs 5.9 kg.",
     "specifications": {
-      "Nominal area": "2.5 mm²",
-      "Length": "30 m",
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Type": "Heavy Duty"
+      "Power": "0.75 kW",
+      "Phase": "Three phase",
+      "Series": "Altivar Machine ATV320",
+      "Frequency": "50 Hz",
+      "Weight": "5.9 kg",
+      "Type": "Enclosed variable speed drive"
     },
-    "price": 1959,
+    "price": 44099,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250367.webp",
-        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-mot-24805433.webp",
+        "alt": "Schneider Electric Altivar Machine ATV320 0.75 kW Three phase VFD – ATV320U07N4W"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce9730a",
-    "name": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
-    "slug": "damor-pum-fit-327250376",
-    "brand": "Damor",
-    "model": "Heavy Duty 30 m",
-    "sku": "PUM.FIT.327250376",
-    "category": "Cables",
-    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 1.5 mm².",
+    "_id": "6b25a54281f555b96eeb4f61",
+    "name": "Schneider Electric Altivar Machine ATV320 0.37 kW Three phase VFD – ATV320U04N4W",
+    "slug": "schneider-electric-atv320u04n4w",
+    "brand": "Schneider Electric",
+    "model": "ATV320U04N4W",
+    "sku": "MOT.MOT.54805418",
+    "category": "Automation & VFDs",
+    "description": "Enclosed variable speed drive for three-phase machine applications. The ATV320U04N4W is the 0.37 kW version of the Altivar Machine range and weighs 5.9 kg.",
     "specifications": {
-      "Nominal area": "1.5 mm²",
-      "Length": "30 m",
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Type": "Heavy Duty"
+      "Power": "0.37 kW",
+      "Phase": "Three phase",
+      "Series": "Altivar Machine ATV320",
+      "Frequency": "50 Hz",
+      "Weight": "5.9 kg",
+      "Type": "Enclosed variable speed drive"
     },
-    "price": 1665,
+    "price": 42139,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250376.webp",
-        "alt": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-mot-54805418.webp",
+        "alt": "Schneider Electric Altivar Machine ATV320 0.37 kW Three phase VFD – ATV320U04N4W"
       }
     ]
   },
   {
-    "_id": "6b259ff5e646d71bbce97309",
-    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m",
-    "slug": "damor-ele-htl-75452644",
-    "brand": "Damor",
-    "model": "Unarmoured 50 m",
-    "sku": "ELE.HTL.75452644",
-    "category": "Cables",
-    "description": "A 50 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "_id": "6b25a54281f555b96eeb4f60",
+    "name": "Delta MS300 1.5 kW Single phase VFD – VFD7A5MS21ANSAA",
+    "slug": "delta-vfd7a5ms21ansaa",
+    "brand": "Delta",
+    "model": "VFD7A5MS21ANSAA",
+    "sku": "MOT.VAR.102302706",
+    "category": "Automation & VFDs",
+    "description": "The VFD7A5MS21ANSAA is a single phase variable frequency drive in the Delta MS300 series. This 1.5 kW model is listed for 2 HP motors at 220 V. The housing is rated IP20.",
     "specifications": {
-      "Nominal area": "2.5 mm²",
-      "Length": "50 m",
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Type": "Unarmoured"
+      "Power": "1.5 kW",
+      "Phase": "Single phase",
+      "Series": "MS300",
+      "Motor rating": "2 HP",
+      "Voltage": "220 V",
+      "Protection": "IP20",
+      "Frequency": "50 Hz"
     },
-    "price": 2547,
+    "price": 13719,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-75452644.webp",
-        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m"
-      }
-    ]
-  },
-  {
-    "_id": "6b259ff5e646d71bbce97308",
-    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m",
-    "slug": "damor-ele-htl-105452631",
-    "brand": "Damor",
-    "model": "Unarmoured 30 m",
-    "sku": "ELE.HTL.105452631",
-    "category": "Cables",
-    "description": "A 30 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
-    "specifications": {
-      "Nominal area": "2.5 mm²",
-      "Length": "30 m",
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Type": "Unarmoured"
-    },
-    "price": 1371,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-105452631.webp",
-        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m"
-      }
-    ]
-  },
-  {
-    "_id": "6b259ff5e646d71bbce97307",
-    "name": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4",
-    "slug": "siemens-mot-gen-22805435",
-    "brand": "Siemens",
-    "model": "1LE7503-1CB23-5AA4",
-    "sku": "MOT.GEN.22805435",
-    "category": "Motors",
-    "description": "Four-pole induction motor in the SIMOTICS SD range. This 10 HP foot-mounted variant is identified by ordering code 1LE7503-1CB23-5AA4. Match the shaft and frame to the existing installation.",
-    "specifications": {
-      "Power": "10 HP",
-      "Poles": "4",
-      "Phase": "Three",
-      "Mounting": "Foot",
-      "Efficiency": "IE3",
-      "Series": "1LE7"
-    },
-    "price": 57819,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/mot-gen-22805435.webp",
-        "alt": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797629222/techlens/catalog/mot-var-102302706.webp",
+        "alt": "Delta MS300 1.5 kW Single phase VFD – VFD7A5MS21ANSAA"
       }
     ]
   },
@@ -286,6 +250,221 @@
       {
         "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-gen-22805404.webp",
         "alt": "Siemens SIMOTICS SD 3 HP Three Phase Severe Duty Motor – 1LE7503-1AB43-5AA4"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97307",
+    "name": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4",
+    "slug": "siemens-mot-gen-22805435",
+    "brand": "Siemens",
+    "model": "1LE7503-1CB23-5AA4",
+    "sku": "MOT.GEN.22805435",
+    "category": "Motors",
+    "description": "Four-pole induction motor in the SIMOTICS SD range. This 10 HP foot-mounted variant is identified by ordering code 1LE7503-1CB23-5AA4. Match the shaft and frame to the existing installation.",
+    "specifications": {
+      "Power": "10 HP",
+      "Poles": "4",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE3",
+      "Series": "1LE7"
+    },
+    "price": 57819,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/mot-gen-22805435.webp",
+        "alt": "Siemens SIMOTICS SD 10 HP Three Phase Severe Duty Motor – 1LE7503-1CB23-5AA4"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97308",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m",
+    "slug": "damor-ele-htl-105452631",
+    "brand": "Damor",
+    "model": "Unarmoured 30 m",
+    "sku": "ELE.HTL.105452631",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Unarmoured"
+    },
+    "price": 1371,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-105452631.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce97309",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m",
+    "slug": "damor-ele-htl-75452644",
+    "brand": "Damor",
+    "model": "Unarmoured 50 m",
+    "sku": "ELE.HTL.75452644",
+    "category": "Cables",
+    "description": "A 50 metre coil of flat cable for submersible pump connections. The unarmoured version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "50 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Unarmoured"
+    },
+    "price": 2547,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627847/techlens/catalog/ele-htl-75452644.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Unarmoured 50 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730a",
+    "name": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
+    "slug": "damor-pum-fit-327250376",
+    "brand": "Damor",
+    "model": "Heavy Duty 30 m",
+    "sku": "PUM.FIT.327250376",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 1.5 mm².",
+    "specifications": {
+      "Nominal area": "1.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Heavy Duty"
+    },
+    "price": 1665,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250376.webp",
+        "alt": "Damor 1.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730b",
+    "name": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m",
+    "slug": "damor-pum-fit-327250367",
+    "brand": "Damor",
+    "model": "Heavy Duty 30 m",
+    "sku": "PUM.FIT.327250367",
+    "category": "Cables",
+    "description": "A 30 metre coil of flat cable for submersible pump connections. The heavy duty version has three copper conductors, each with a nominal cross-section of 2.5 mm².",
+    "specifications": {
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m",
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Type": "Heavy Duty"
+    },
+    "price": 1959,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627846/techlens/catalog/pum-fit-327250367.webp",
+        "alt": "Damor 2.5 mm² 3 Core Copper Submersible Flat Cable – Heavy Duty 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730c",
+    "name": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR",
+    "slug": "goldmedal-ele-min-53276814",
+    "brand": "Goldmedal",
+    "model": "02304GR",
+    "sku": "ELE.MIN.53276814",
+    "category": "MCBs",
+    "description": "This single-pole Allessio breaker occupies one module. The 20 A variant is marked with product code 02304GR.",
+    "specifications": {
+      "Current": "20 A",
+      "Poles": "Single Pole",
+      "Series": "Allessio",
+      "Width": "1 module"
+    },
+    "price": 448,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-53276814.webp",
+        "alt": "Goldmedal Allessio 20 A Single Pole MCB – 02304GR"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730d",
+    "name": "Goldmedal Allessio 16 A Single Pole MCB – 02303",
+    "slug": "goldmedal-ele-min-23276805",
+    "brand": "Goldmedal",
+    "model": "02303",
+    "sku": "ELE.MIN.23276805",
+    "category": "MCBs",
+    "description": "This single-pole Allessio breaker occupies one module. The 16 A variant is marked with product code 02303.",
+    "specifications": {
+      "Current": "16 A",
+      "Poles": "Single Pole",
+      "Series": "Allessio",
+      "Width": "1 module"
+    },
+    "price": 399,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-23276805.webp",
+        "alt": "Goldmedal Allessio 16 A Single Pole MCB – 02303"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730e",
+    "name": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311",
+    "slug": "goldmedal-ele-min-47617141",
+    "brand": "Goldmedal",
+    "model": "04311",
+    "sku": "ELE.MIN.47617141",
+    "category": "MCBs",
+    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04311 carries a 6 A current rating.",
+    "specifications": {
+      "Current": "6 A",
+      "Poles": "Single Pole + Neutral",
+      "Series": "Atlantic",
+      "Curve": "C",
+      "Breaking capacity": "10 kA"
+    },
+    "price": 538,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-47617141.webp",
+        "alt": "Goldmedal Atlantic 6 A Single Pole + Neutral MCB – 04311"
+      }
+    ]
+  },
+  {
+    "_id": "6b259ff5e646d71bbce9730f",
+    "name": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316",
+    "slug": "goldmedal-ele-min-67617196",
+    "brand": "Goldmedal",
+    "model": "04316",
+    "sku": "ELE.MIN.67617196",
+    "category": "MCBs",
+    "description": "Atlantic C-curve breaker with a switched neutral and a 10 kA breaking capacity. Model 04316 carries a 32 A current rating.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "Single Pole + Neutral",
+      "Series": "Atlantic",
+      "Curve": "C",
+      "Breaking capacity": "10 kA"
+    },
+    "price": 538,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/ele-min-67617196.webp",
+        "alt": "Goldmedal Atlantic 32 A Single Pole + Neutral MCB – 04316"
       }
     ]
   },
@@ -365,6 +544,31 @@
     ]
   },
   {
+    "_id": "6b259ff5e646d71bbce97301",
+    "name": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F",
+    "slug": "silver-mot-thr-37462790",
+    "brand": "Silver",
+    "model": "IM2CI0.502P3B3F",
+    "sku": "MOT.THR.37462790",
+    "category": "Motors",
+    "description": "Foot-mounted IE2 motor with a cast iron housing and a 71 frame. The 2-pole winding distinguishes this model from other Silver motors with the same output.",
+    "specifications": {
+      "Power": "0.5 HP",
+      "Poles": "2",
+      "Frame": "71",
+      "Phase": "Three",
+      "Mounting": "Foot",
+      "Efficiency": "IE2"
+    },
+    "price": 5095,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797627845/techlens/catalog/mot-thr-37462790.webp",
+        "alt": "Silver 0.5 HP 2 Pole IE2 Three Phase Induction Motor – IM2CI0.502P3B3F"
+      }
+    ]
+  },
+  {
     "_id": "6b259ff5e646d71bbce97300",
     "name": "CG Power 5 HP IE4 Three Phase Induction Motor – PC132S",
     "slug": "cg-power-mot-gen-103415178",
@@ -440,29 +644,6 @@
     ]
   },
   {
-    "_id": "6b259aeadeb633ee010b3eba",
-    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m",
-    "slug": "royal-king-ele-sub-32297370",
-    "brand": "Royal King",
-    "model": "2.5 mm² × 3, 50 m",
-    "sku": "ELE.SUB.32297370",
-    "category": "Cables",
-    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 50 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
-    "specifications": {
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Nominal area": "2.5 mm²",
-      "Length": "50 m"
-    },
-    "price": 2351,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
-        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m"
-      }
-    ]
-  },
-  {
     "_id": "6b259aeadeb633ee010b3eb9",
     "name": "Royal King 1.5 mm² 3 Core Submersible Flat Cable – 30 m",
     "slug": "royal-king-ele-sub-35752984",
@@ -486,70 +667,27 @@
     ]
   },
   {
-    "_id": "6b259aeadeb633ee010b3eb8",
-    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m",
-    "slug": "royal-king-ele-sub-82297386",
-    "brand": "Royal King",
-    "model": "2.5 mm² × 3, 30 m",
-    "sku": "ELE.SUB.82297386",
-    "category": "Cables",
-    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "_id": "6b259aeadeb633ee010b3eb4",
+    "name": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor",
+    "slug": "mxvolt-mo-a-th-ge-433062",
+    "brand": "MXVOLT",
+    "model": "3 HP 4P Foot",
+    "sku": "MO.A..TH.GE.433062",
+    "category": "Motors",
+    "description": "General-purpose four-pole motor for base-mounted machinery. The cast iron housing provides a rigid mounting surface for shaft alignment.",
     "specifications": {
-      "Cores": "3",
-      "Conductor": "Copper",
-      "Nominal area": "2.5 mm²",
-      "Length": "30 m"
+      "Power": "3 HP",
+      "Phase": "Three",
+      "Poles": "4",
+      "Mounting": "Foot",
+      "Housing": "Cast iron",
+      "Winding": "Copper"
     },
-    "price": 1175,
+    "price": 9505,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
-        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eb7",
-    "name": "Hager NCN132N 32 A Single Pole C Curve MCB",
-    "slug": "hager-ncn132n",
-    "brand": "Hager",
-    "model": "NCN132N",
-    "sku": "NCN132N",
-    "category": "MCBs",
-    "description": "Hager NCN132N is a single-pole miniature circuit breaker rated at 32 A. The model number distinguishes this C-curve variant from other devices in the range.",
-    "specifications": {
-      "Current": "32 A",
-      "Poles": "1",
-      "Curve": "C"
-    },
-    "price": 1289,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/hager-ncn132n.webp",
-        "alt": "Hager NCN132N 32 A Single Pole C Curve MCB"
-      }
-    ]
-  },
-  {
-    "_id": "6b259aeadeb633ee010b3eb6",
-    "name": "Havells Reo 32 A Single Pole C Curve MCB",
-    "slug": "havells-reo-dhmxcspz032",
-    "brand": "Havells Reo",
-    "model": "DHMXCSPZ032",
-    "sku": "DHMXCSPZ032",
-    "category": "MCBs",
-    "description": "Single-pole Reo miniature circuit breaker with a C trip curve and rated breaking capacity of 6 kA.",
-    "specifications": {
-      "Current": "32 A",
-      "Poles": "1",
-      "Curve": "C",
-      "Breaking capacity": "6 kA"
-    },
-    "price": 195,
-    "images": [
-      {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/reo-dhmxcspz032.jpg",
-        "alt": "Havells Reo 32 A Single Pole C Curve MCB"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/mxvolt-3hp-4p-b3.webp",
+        "alt": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor"
       }
     ]
   },
@@ -579,27 +717,93 @@
     ]
   },
   {
-    "_id": "6b259aeadeb633ee010b3eb4",
-    "name": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor",
-    "slug": "mxvolt-mo-a-th-ge-433062",
-    "brand": "MXVOLT",
-    "model": "3 HP 4P Foot",
-    "sku": "MO.A..TH.GE.433062",
-    "category": "Motors",
-    "description": "General-purpose four-pole motor for base-mounted machinery. The cast iron housing provides a rigid mounting surface for shaft alignment.",
+    "_id": "6b259aeadeb633ee010b3eb6",
+    "name": "Havells Reo 32 A Single Pole C Curve MCB",
+    "slug": "havells-reo-dhmxcspz032",
+    "brand": "Havells Reo",
+    "model": "DHMXCSPZ032",
+    "sku": "DHMXCSPZ032",
+    "category": "MCBs",
+    "description": "Single-pole Reo miniature circuit breaker with a C trip curve and rated breaking capacity of 6 kA.",
     "specifications": {
-      "Power": "3 HP",
-      "Phase": "Three",
-      "Poles": "4",
-      "Mounting": "Foot",
-      "Housing": "Cast iron",
-      "Winding": "Copper"
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C",
+      "Breaking capacity": "6 kA"
     },
-    "price": 9505,
+    "price": 195,
     "images": [
       {
-        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/mxvolt-3hp-4p-b3.webp",
-        "alt": "MXVOLT 3 HP Three Phase Foot Mounted Induction Motor"
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/reo-dhmxcspz032.jpg",
+        "alt": "Havells Reo 32 A Single Pole C Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb7",
+    "name": "Hager NCN132N 32 A Single Pole C Curve MCB",
+    "slug": "hager-ncn132n",
+    "brand": "Hager",
+    "model": "NCN132N",
+    "sku": "NCN132N",
+    "category": "MCBs",
+    "description": "Hager NCN132N is a single-pole miniature circuit breaker rated at 32 A. The model number distinguishes this C-curve variant from other devices in the range.",
+    "specifications": {
+      "Current": "32 A",
+      "Poles": "1",
+      "Curve": "C"
+    },
+    "price": 1289,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/hager-ncn132n.webp",
+        "alt": "Hager NCN132N 32 A Single Pole C Curve MCB"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eb8",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m",
+    "slug": "royal-king-ele-sub-82297386",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 30 m",
+    "sku": "ELE.SUB.82297386",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 30 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "30 m"
+    },
+    "price": 1175,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 30 m"
+      }
+    ]
+  },
+  {
+    "_id": "6b259aeadeb633ee010b3eba",
+    "name": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m",
+    "slug": "royal-king-ele-sub-32297370",
+    "brand": "Royal King",
+    "model": "2.5 mm² × 3, 50 m",
+    "sku": "ELE.SUB.32297370",
+    "category": "Cables",
+    "description": "Flat three-core copper cable for submersible pump wiring. This coil supplies 50 metres with a nominal conductor area of 2.5 mm² per core. Photo shows the cable family.",
+    "specifications": {
+      "Cores": "3",
+      "Conductor": "Copper",
+      "Nominal area": "2.5 mm²",
+      "Length": "50 m"
+    },
+    "price": 2351,
+    "images": [
+      {
+        "url": "https://res.cloudinary.com/pq7j812h/image/upload/v1797626482/techlens/catalog/royal-king-fam217817.webp",
+        "alt": "Royal King 2.5 mm² 3 Core Submersible Flat Cable – 50 m"
       }
     ]
   },
